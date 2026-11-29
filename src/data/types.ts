@@ -18,6 +18,8 @@ export interface Account {
   password: string
   personId: string
   role: Role
+  /** Учётка «всегда первый вход»: после каждого входа Кипи проводит онбординг. */
+  onboarding?: boolean
 }
 
 export interface KpiLogEntry {
@@ -113,6 +115,10 @@ export interface Notification {
 export interface Session {
   personId: string
   role: Role
+  /** Идёт онбординг Кипи (первый вход). */
+  onboarding?: boolean
+  /** Текущий шаг онбординга — в сессии, потому что каждый экран рисует свой каркас. */
+  tourStep?: number
 }
 
 export interface Toast {

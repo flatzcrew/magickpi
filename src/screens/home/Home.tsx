@@ -169,7 +169,7 @@ export function Home() {
 
   return (
     <AppShell active="kipi" sidebar="expanded" layout="panels" launcher={false}>
-      <Panel title="Ассистент Кипи" summary="Ваш личный помощник на портале" width="55%" className={s.chat}>
+      <Panel tour="kipi-chat" title="Ассистент Кипи" summary="Ваш личный помощник на портале" width="55%" className={s.chat}>
         <div className={s.feed} ref={feed} aria-live="polite">
           {lines.map((l) => (
             <KipiMessage key={l.id} author={l.author} state={l.state} text={l.text} avatarInitials={person.initials} />
@@ -196,7 +196,7 @@ export function Home() {
           />
         </div>
       </Panel>
-      <Panel className={s.side}>
+      <Panel tour="kipi-side" className={s.side}>
         <h2 className={`${s.sideTitle} ui-heading-1-semibold`}>{role === 'manager' ? 'Ждёт вашего решения' : 'Мой месяц'}</h2>
         {role === 'manager' && (
           <div className={s.tiles}>

@@ -7,9 +7,9 @@ import { Button, TableCell } from '../../../components'
 import s from './parts.module.css'
 
 /** Карточка раздела (patterns.md «Тени»): обводка Surface/s3, Radius/8xl, Space/7xl. KpiSection 83:976, SmartSection 83:1620. */
-export function Section({ title, extra, actions, children }: { title: ReactNode; extra?: ReactNode; actions?: ReactNode; children: ReactNode }) {
+export function Section({ title, extra, actions, children, tour }: { title: ReactNode; extra?: ReactNode; actions?: ReactNode; children: ReactNode; tour?: string }) {
   return (
-    <section className={s.section}>
+    <section className={s.section} data-tour={tour}>
       <header className={s.sectionHeader}>
         <div className={s.sectionTitleWrap}>
           <h2 className={`${s.sectionTitle} ui-heading-2-medium`}>{title}</h2>

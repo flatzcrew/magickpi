@@ -111,7 +111,7 @@ export function Tasks() {
             Создать задачу
           </Button>
         </header>
-        <div className={s.body}>
+        <div className={s.body} data-tour="tasks">
           <Switcher
             size="md"
             className={s.switcher}

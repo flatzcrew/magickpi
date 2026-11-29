@@ -15,6 +15,7 @@ import { navigate, setQuery } from '../../router'
 import { useSession } from './session'
 import { Overlays } from '../overlays/Overlays'
 import { Toasts } from './Toasts'
+import { Onboarding } from '../onboarding/Onboarding'
 import s from './AppShell.module.css'
 
 export type NavValue = 'kipi' | 'matrix' | 'team' | 'tasks' | 'notifications'
@@ -166,7 +167,7 @@ export function AppShell({ active, launcher = true, layout = 'card', sidebar = '
 
   return (
     <div className={`${s.root} ${layout === 'panels' ? s.panels : ''}`}>
-      <div className={s.nav} onMouseEnter={pinned ? undefined : hoverOn} onMouseLeave={pinned ? undefined : hoverOff}>
+      <div className={s.nav} data-tour="menu" onMouseEnter={pinned ? undefined : hoverOn} onMouseLeave={pinned ? undefined : hoverOff}>
         <div
           className={`${s.navBox} ${open ? s.navBoxOpen : ''}`}
           onTransitionEnd={(e) => e.target === e.currentTarget && e.propertyName === 'width' && !open && setShowExpanded(false)}
@@ -177,6 +178,7 @@ export function AppShell({ active, launcher = true, layout = 'card', sidebar = '
       <main className={s.main}>{children}</main>
       {launcher && <KipiLauncher className={s.launcher} onClick={() => navigate('/kipi')} />}
       <Overlays />
+      <Onboarding />
       <Toasts />
     </div>
   )

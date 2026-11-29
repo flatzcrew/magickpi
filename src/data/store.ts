@@ -87,16 +87,26 @@ export async function login(loginName: string, password: string): Promise<string
   await wait()
   const account = ACCOUNTS.find((a) => a.login === loginName.trim().toLowerCase())
   if (!account || account.password !== password) return 'Неверный логин или пароль'
-  set({ session: { personId: account.personId, role: account.role } })
+  set({ session: { personId: account.personId, role: account.role, onboarding: account.onboarding, tourStep: 0 } })
   return null
 }
 export const logout = () => set({ session: null })
 
 /** Индекс прототипа: открыть кадр под нужной ролью без ввода пароля (тестовая учётка). */
 export function enterAs(role: Role | undefined) {
-  const account = ACCOUNTS.find((a) => a.role === role)
+  const account = ACCOUNTS.find((a) => a.role === role && !a.onboarding)
   set({ session: account ? { personId: account.personId, role: account.role } : null })
 }
+
+/** Индекс: войти учёткой онбординга (каждый вход — первый). */
+export function enterOnboarding(role: Role) {
+  const account = ACCOUNTS.find((a) => a.role === role && a.onboarding)!
+  set({ session: { personId: account.personId, role: account.role, onboarding: true, tourStep: 0 } })
+}
+
+/** Онбординг пройден или пропущен — до следующего входа учёткой онбординга. */
+export const finishOnboarding = () => set((s) => ({ session: s.session ? { ...s.session, onboarding: false, tourStep: 0 } : null }))
+export const setTourStep = (tourStep: number) => set((s) => ({ session: s.session ? { ...s.session, tourStep } : null }))
 
 export const toggleFail1c = () => set((s) => ({ fail1c: !s.fail1c }))
 export const resetData = () => {

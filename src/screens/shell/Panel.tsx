@@ -15,12 +15,14 @@ export interface PanelProps {
   /** Блоки шапки под заголовком (EmployeeCard, EmployeeHeader, Switcher…). */
   header?: ReactNode
   children?: ReactNode
+  /** Метка для онбординга Кипи (data-tour): что подсветить. */
+  tour?: string
   className?: string
 }
 
-export function Panel({ title, summary, width, header, children, className }: PanelProps) {
+export function Panel({ title, summary, width, header, children, className, tour }: PanelProps) {
   return (
-    <section className={`${s.panel} ${width ? s.fixed : ''} ${className ?? ''}`} style={width ? ({ '--panel-width': width } as CSSProperties) : undefined}>
+    <section data-tour={tour} className={`${s.panel} ${width ? s.fixed : ''} ${className ?? ''}`} style={width ? ({ '--panel-width': width } as CSSProperties) : undefined}>
       {(title || header) && (
         <header className={s.header}>
           {title && (

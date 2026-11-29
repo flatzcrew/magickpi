@@ -4,7 +4,7 @@
  * Служебное: «Сбой 1С» (действия не проходят — проверка ошибок и «Повторить») и сброс мок-данных.
  */
 import { Button, Link, LogomarkKpi, Tag, ToggleLabel } from '../components'
-import { enterAs, resetData, toast, toggleFail1c, useStore } from '../data/store'
+import { enterAs, enterOnboarding, resetData, toast, toggleFail1c, useStore } from '../data/store'
 import { navigate } from '../router'
 import { SCR_TITLES, screens } from './registry'
 import type { ScreenEntry } from './types'
@@ -36,6 +36,12 @@ export function ScreenIndex() {
           </Button>
           <Button type="secondary" size="md" onClick={() => open({ role: 'employee', route: '/kipi' } as ScreenEntry)}>
             Войти сотрудником
+          </Button>
+          <Button type="secondary" size="md" onClick={() => (enterOnboarding('manager'), navigate('/kipi'))}>
+            Онбординг руководителя
+          </Button>
+          <Button type="secondary" size="md" onClick={() => (enterOnboarding('employee'), navigate('/kipi'))}>
+            Онбординг сотрудника
           </Button>
           <ToggleLabel size="md" checked={fail1c} onChange={toggleFail1c} description="Действия не проходят: ошибки, «Повторить», «Изменено N из M»">
             Сбой 1С

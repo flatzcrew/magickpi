@@ -145,7 +145,7 @@ export function Team() {
 
   return (
     <AppShell active="team" layout="panels" launcher={false}>
-      <Panel title="Сотрудники" summary={`${plural(mine.length, 'сотрудник', 'сотрудника', 'сотрудников')} · ${red} в красной зоне`} width={LIST_WIDTH}>
+      <Panel tour="team-list" title="Сотрудники" summary={`${plural(mine.length, 'сотрудник', 'сотрудника', 'сотрудников')} · ${red} в красной зоне`} width={LIST_WIDTH}>
         <PanelList>
           <InputCell size="lg" leftIcon="search" placeholder="Поиск сотрудника" value={q} onChange={(e) => setQuery({ q: e.target.value || null }, { replace: true })} className={s.search} aria-label="Поиск сотрудника" />
           {found.map((p) => (

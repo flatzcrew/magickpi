@@ -61,7 +61,7 @@ export function MatrixKpi({ personId }: { personId: string }) {
   const canAssess = role === 'manager' && personId !== person.id && !period.closed
 
   return (
-    <Section title={period.closed ? `Месячный KPI · ${period.short}` : 'Месячный KPI'}>
+    <Section tour="matrix-kpi" title={period.closed ? `Месячный KPI · ${period.short}` : 'Месячный KPI'}>
       <div className={`${p.list} ${p.scroll}`}>
         <MatrixColumns />
         <div className={p.stack}>
@@ -174,6 +174,7 @@ export function MatrixSmart({ personId }: { personId: string }) {
 
   return (
     <Section
+      tour="matrix-smart"
       title="SMART-задачи"
       extra={
         <div className={s.tags}>
@@ -257,6 +258,7 @@ export function MatrixPage({ personId }: { personId: string }) {
               )}
               {matrix && (
                 <ResultBanner
+                  data-tour="matrix-result"
                   className={p.fill}
                   type="month-result"
                   title={

@@ -1,0 +1,122 @@
+/*
+ * Онбординг Кипи: слой над всем (выше окон z 20, меню z 30 и тостов z 40), клики по интерфейсу под ним не проходят.
+ * Затемнение — Overlay/high-em (чёрный 40%); в тёмной теме тот же чёрный — Overlay/high-em-inverse. Подсветка — «окно» без затемнения: огромная тень того же цвета
+ * вокруг рамки блока, Radius/5xl, тонкая обводка Outline/primary-high-em. Рамка и облако переезжают плавно.
+ * Облако — Surface/s0, Radius/5xl, тень Elevation/e4, padding Space/7xl; Кипи 96 слева от облака.
+ * Без токена: ширина облака 400, длительности анимаций.
+ */
+.layer {
+  --tour-dim: var(--overlay-high-em);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+:global([data-theme='dark']) .layer {
+  --tour-dim: var(--overlay-high-em-inverse);
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  background: var(--tour-dim);
+  animation: fade 0.2s ease;
+}
+
+.hole {
+  position: absolute;
+  border-radius: var(--radius-5xl);
+  box-shadow:
+    0 0 0 1px var(--outline-primary-high-em),
+    0 0 0 200vmax var(--tour-dim);
+  pointer-events: none;
+  transition:
+    top 0.3s ease,
+    left 0.3s ease,
+    width 0.3s ease,
+    height 0.3s ease;
+  animation: fade 0.2s ease;
+}
+
+.card {
+  position: absolute;
+  display: flex;
+  /* ширина по содержимому: у края экрана абсолютный блок иначе сжимается и облако мерится неверно */
+  width: max-content;
+  align-items: flex-end;
+  gap: var(--space-xl);
+  transition:
+    top 0.3s ease,
+    left 0.3s ease;
+}
+
+.kipi {
+  flex: none;
+}
+
+.bubble {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  box-sizing: border-box;
+  width: 400px;
+  padding: var(--space-7xl);
+  border-radius: var(--radius-5xl);
+  background: var(--surface-s0);
+  box-shadow: var(--elevation-e4);
+}
+
+/* Хвостик облака к Кипи: слева внизу. */
+.bubble::before {
+  content: '';
+  position: absolute;
+  bottom: var(--space-7xl);
+  left: calc(var(--space-md) * -1);
+  width: var(--space-3xl);
+  height: var(--space-3xl);
+  background: var(--surface-s0);
+  transform: rotate(45deg);
+  border-radius: var(--radius-xs);
+}
+
+.title {
+  margin: 0;
+  color: var(--text-high-em);
+}
+
+.text {
+  margin: 0;
+  color: var(--text-med-em);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding-top: var(--space-md);
+}
+
+.buttons {
+  display: flex;
+  margin-left: auto;
+  gap: var(--space-md);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hole,
+  .card {
+    transition: none;
+  }
+  .dim,
+  .hole {
+    animation: none;
+  }
+}
