@@ -1,0 +1,48 @@
+/* Чат (95:2136): Space/7xl по краям, лента растёт, подсказки и поле прижаты вниз. */
+.chat {
+  padding: var(--space-7xl);
+}
+
+.feed {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.side {
+  gap: var(--space-5xl);
+  padding: var(--space-7xl) var(--space-5xl);
+}
+
+.sideTitle {
+  margin: 0;
+  color: var(--text-high-em);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.fill[class] {
+  --result-banner-width: 100%;
+}
+
+/* Реплики во всю ширину ленты: Кипи слева, пользователь справа (ширина мастера 400 — переменная компонента). */
+.feed > [class] {
+  --kipi-message-width: 100%;
+}

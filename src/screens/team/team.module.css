@@ -1,0 +1,19 @@
+/* Карточки базы в колонке — FILL: фиксированные ширины мастеров (400/469) вынесены в переменные компонентов. */
+.card[class] {
+  width: 100%;
+  max-width: 100%;
+  --employee-card-width: 100%;
+  --employee-header-width: 100%;
+  --kpi-card-width: 100%;
+  --task-card-width: 100%;
+  --month-progress-width: 100%;
+}
+
+.search {
+  width: 100%;
+}
+
+/* Switcher во всю ширину панели (131:3906): пункты делят ширину поровну. */
+.switcher > * {
+  flex: 1;
+}

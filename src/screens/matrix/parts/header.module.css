@@ -1,0 +1,59 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-7xl);
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-7xl);
+  min-width: 0;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  min-width: 0;
+}
+
+.nameText {
+  color: var(--text-high-em);
+}
+
+.role {
+  color: var(--text-med-em);
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.month {
+  width: auto;
+}
+
+.period {
+  position: relative;
+}
+
+/* Datepicker под переключателем (238:7803): справа по краю, отступ Space/md, над контентом. */
+.popover {
+  position: absolute;
+  top: calc(100% + var(--space-md));
+  right: var(--space-zero);
+  z-index: 10;
+}

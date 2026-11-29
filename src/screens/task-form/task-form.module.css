@@ -1,0 +1,68 @@
+.subtitle {
+  margin: 0;
+  color: var(--text-high-em);
+}
+
+.tabs {
+  width: 100%;
+}
+
+.tabs > * {
+  flex: 1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.fill[class] {
+  --plan-row-width: 100%;
+}
+
+.footer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.buttons > * {
+  flex: 1;
+}
+
+/* Строка выбора — карточка-строка (patterns.md): обводка Surface/s3, Radius/5xl, Space/md. */
+.pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-md);
+  border: 1px solid var(--surface-s3);
+  border-radius: var(--radius-5xl);
+}
+
+.pickText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  min-width: 0;
+  color: var(--text-high-em);
+}
+
+.muted {
+  color: var(--text-med-em);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}

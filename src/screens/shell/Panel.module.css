@@ -1,0 +1,71 @@
+.panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  min-width: 0;
+  min-height: calc(100vh - var(--space-3xl));
+  padding: var(--space-5xl) var(--space-md) var(--space-md);
+  background: var(--surface-s0);
+  border-radius: var(--radius-8xl) var(--radius-8xl) 0 0;
+}
+
+.fixed {
+  flex: 0 1 var(--panel-width);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding: var(--space-zero) var(--space-xl);
+}
+
+.title,
+.summary,
+.emptyText {
+  margin: 0;
+}
+
+.title {
+  color: var(--text-high-em);
+}
+
+.summary,
+.emptyText {
+  color: var(--text-med-em);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Подчинённые (Frame 22 131:3878): подложка Surface/s1, Radius/8xl, Space/md. */
+.listMuted {
+  padding: var(--space-md);
+  background: var(--surface-s1);
+  border-radius: var(--radius-8xl);
+}
+
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xl);
+  padding: var(--space-7xl);
+  text-align: center;
+}
+
+.emptyText {
+  max-width: calc(var(--space-26xl) * 2);
+}

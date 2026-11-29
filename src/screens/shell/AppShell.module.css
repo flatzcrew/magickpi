@@ -1,0 +1,50 @@
+/* Каркас: колонка меню 96 (Space/3xl по бокам) + контент. Меню липнет при прокрутке. */
+.root {
+  display: flex;
+  align-items: flex-start;
+  min-height: 100vh;
+  background: var(--surface-s1);
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  flex: none;
+  display: flex;
+  height: 100vh;
+  padding: var(--space-3xl);
+}
+
+.sidebar {
+  height: 100%;
+}
+
+/* Контент — белая панель (EmployeeMatrix 83:898: y=16, до правого края), Radius/8xl. */
+.main {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(100vh - var(--space-3xl));
+  margin-top: var(--space-3xl);
+  background: var(--surface-s0);
+  border-radius: var(--radius-8xl) var(--radius-8xl) 0 var(--radius-8xl);
+}
+
+/* Панели (Screen/Team 107:4496): меню 80 (без правого отступа), панели через Space/md, на всю высоту. */
+.panels .nav {
+  padding-right: var(--space-zero);
+}
+
+.panels .main {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-md);
+  margin-left: var(--space-md);
+  background: none;
+  border-radius: 0;
+}
+
+.launcher {
+  position: fixed;
+  right: var(--space-12xl);
+  bottom: var(--space-12xl);
+}

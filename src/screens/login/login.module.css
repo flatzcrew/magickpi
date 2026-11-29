@@ -1,0 +1,68 @@
+/* 96:1923: две карточки Surface/s1, Radius/8xl, отступы Space/7xl, между ними Space/md. */
+.page {
+  display: flex;
+  gap: var(--space-md);
+  min-height: 100vh;
+  padding: var(--space-7xl);
+  background: var(--surface-s0);
+}
+
+.card {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--space-7xl);
+  background: var(--surface-s1);
+  border-radius: var(--radius-8xl);
+}
+
+.hello {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  color: var(--text-high-em);
+}
+
+.muted {
+  margin: 0;
+  color: var(--text-med-em);
+}
+
+/* Форма: ширина 400 = Space/26xl × 2.5, по центру. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+  width: 100%;
+  max-width: calc(var(--space-26xl) * 2.5);
+}
+
+.formHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  padding-bottom: var(--space-md);
+}
+
+.submit {
+  width: 100%;
+}
+
+.forgot {
+  align-self: center;
+}
+
+@media (max-width: 767px) {
+  .page {
+    flex-direction: column;
+  }
+}

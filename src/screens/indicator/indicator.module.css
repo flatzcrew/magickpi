@@ -1,0 +1,23 @@
+/* Вкладки во всю ширину секции: пункты делят ширину поровну. */
+.tabs {
+  width: 100%;
+}
+
+.tabs > * {
+  flex: 1;
+}
+
+.table {
+  width: 100%;
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* «Факт» / «План» в журнале — Tag neutral тёмный, как в 275:18805. */
+.kind {
+  flex: none;
+}

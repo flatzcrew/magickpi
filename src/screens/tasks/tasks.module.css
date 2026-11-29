@@ -1,0 +1,72 @@
+/* Main (91:2008): белая панель, внутри Space/5xl; шапка 56, ниже Space/10xl до вкладок. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10xl);
+  padding: var(--space-5xl) var(--space-5xl) var(--space-24xl);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3xl);
+  padding-left: var(--space-xl);
+}
+
+.title {
+  margin: 0;
+  color: var(--text-high-em);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7xl);
+}
+
+.switcher {
+  align-self: flex-start;
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+/* Группа сотрудника (136:5532) — карточка раздела: обводка Surface/s3, Radius/8xl, Space/5xl. */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-zero);
+  padding: var(--space-5xl);
+  border: 1px solid var(--surface-s3);
+  border-radius: var(--radius-8xl);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-top: var(--space-xl);
+}
+
+/* FILL: ширины мастеров (1040 / 720) вынесены в переменные компонентов. */
+.fill[class] {
+  --employee-group-header-width: 100%;
+  --task-row-width: 100%;
+  --batch-bar-width: 100%;
+}
+
+.reason {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.quote {
+  margin: 0;
+  color: var(--text-med-em);
+}

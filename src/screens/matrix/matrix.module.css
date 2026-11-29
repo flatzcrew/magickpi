@@ -1,0 +1,19 @@
+/* Страница контента (EmployeeMatrix 83:898): сверху Space/16xl, по бокам Space/14xl, снизу место под KipiLauncher. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10xl);
+  padding: var(--space-16xl) var(--space-14xl) var(--space-24xl);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}

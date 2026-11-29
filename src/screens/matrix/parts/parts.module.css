@@ -1,0 +1,115 @@
+/* Раздел: patterns.md «Тени» — без заливки, обводка Surface/s3, Radius/8xl, Space/7xl; шаг Space/xl. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding: var(--space-7xl);
+  border: 1px solid var(--surface-s3);
+  border-radius: var(--radius-8xl);
+  min-width: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding-left: var(--space-3xl);
+}
+
+.sectionTitleWrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: var(--text-high-em);
+}
+
+/* Колонки — ширины из макета: статус 144, значения по 96 (Space/22xl), раскрытие 40. */
+.columns {
+  display: flex;
+  align-items: stretch;
+}
+
+.colStatus {
+  flex: none;
+  width: var(--space-25xl);
+}
+
+.colName {
+  flex: 1;
+  min-width: 0;
+}
+
+.colValue {
+  flex: none;
+  width: var(--space-22xl);
+}
+
+.colSpacer {
+  flex: none;
+  width: var(--space-12xl);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--surface-s3);
+  border-radius: var(--radius-5xl);
+  overflow: hidden;
+}
+
+.groupMuted {
+  background: var(--surface-s1);
+}
+
+.assessment {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-xl) var(--space-xl) var(--space-3xl);
+  background: var(--surface-s1);
+  border-radius: var(--radius-5xl);
+}
+
+.assessmentName {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-high-em);
+}
+
+/* Стек внутри раздела (TaskList, KPI-таблица): Space/3xl между группами. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* FILL на экране: у строк базы ширина из Figma-мастера (1040/600) вынесена в переменную — на экране тянем на всю ширину. */
+.group > [class],
+.list > [class],
+.fill[class] {
+  --matrix-row-width: 100%;
+  --task-row-width: 100%;
+  --result-banner-width: 100%;
+}
+
+/* Таблица KPI на узком экране: строки не уже Space/26xl × 6 (960 = статус 144 + название + 6 × 96 + 40), остальное — прокрутка вбок. */
+.scroll {
+  overflow-x: auto;
+}
+
+.scroll > * {
+  min-width: calc(var(--space-26xl) * 6);
+}

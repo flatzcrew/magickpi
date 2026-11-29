@@ -1,0 +1,98 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14xl);
+  min-height: 100vh;
+  padding: var(--space-16xl) var(--space-14xl);
+  background: var(--surface-s1);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3xl);
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.title,
+.subtitle,
+.groupTitle {
+  margin: 0;
+}
+
+.title {
+  color: var(--text-high-em);
+}
+
+.subtitle {
+  color: var(--text-med-em);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--text-high-em);
+}
+
+/* Плитки: auto-fill по ширине, не меньше Space/26xl × 2 (320). */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-26xl) * 2), 1fr));
+  gap: var(--space-3xl);
+}
+
+/* Плитка — карточка-строка (patterns.md): обводка Surface/s3, Radius/5xl, без тени. */
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-7xl);
+  background: var(--surface-s0);
+  border: 1px solid var(--surface-s3);
+  border-radius: var(--radius-5xl);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.tile:hover {
+  border-color: var(--outline-primary-med-em);
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--outline-primary-high-em);
+  outline-offset: 2px;
+}
+
+.tileName {
+  color: var(--text-high-em);
+}
+
+.tileText {
+  flex: 1;
+  color: var(--text-med-em);
+}
+
+.tileRoute {
+  color: var(--text-low-em);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-7xl);
+  padding-top: var(--space-3xl);
+  border-top: 1px solid var(--outline-low-em);
+}

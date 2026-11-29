@@ -1,0 +1,84 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-high-em);
+}
+
+.muted {
+  margin: 0;
+  color: var(--text-med-em);
+}
+
+/* Поле только для чтения (216:5413, 234:7169): Surface/s2, Radius/small-component/lg, Space/xl. */
+.readField {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  min-width: 0;
+  padding: var(--space-md) var(--space-xl);
+  background: var(--surface-s2);
+  border-radius: var(--radius-small-component-lg);
+}
+
+.readLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--text-med-em);
+}
+
+.readValue {
+  padding-left: var(--space-5xl);
+  color: var(--text-high-em);
+}
+
+.readRow {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.taskLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--text-high-em);
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xl);
+}
+
+.optionText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+.marks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
