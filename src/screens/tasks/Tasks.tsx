@@ -107,13 +107,13 @@ export function Tasks() {
       <div className={s.page}>
         <header className={s.header}>
           <h1 className={`${s.title} ui-heading-4-bold`}>Задачи</h1>
-          <Button type="secondary" size="xl" onClick={() => setQuery({ create: '1', to: 'one' })}>
+          <Button type="secondary" size="lg" onClick={() => setQuery({ create: '1', to: 'one' })}>
             Создать задачу
           </Button>
         </header>
         <div className={s.body}>
           <Switcher
-            size="xl"
+            size="md"
             className={s.switcher}
             value={queue}
             onChange={(v) => setQuery({ tab: v === 'close' ? 'close' : null, sel: null })}

@@ -7,9 +7,9 @@
  */
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { Button, ButtonDanger, Icon, InfoNote, InputField, KipiAvatar, Modal, NotificationItem, Radio, RadioLabel, TaskStatus } from '../../components'
+import { Avatar, Button, ButtonDanger, Icon, InfoNote, InputField, KipiAvatar, List, Modal, NotificationItem, Radio, RadioLabel, TaskStatus } from '../../components'
 import type { TaskStatusStatus } from '../../components'
-import { MARKS } from '../../data/calc'
+import { fmtPct, MARKS, matrixResult, plural } from '../../data/calc'
 import { TODAY } from '../../data/mock'
 import { allowedStatuses, assess, assessmentGroup, markAllRead, readNotification, setStatus, statusText, useStore } from '../../data/store'
 import { closeOverlay, navigate, useRoute } from '../../router'
@@ -274,6 +274,58 @@ export function AssessmentModal({ personId, groupId }: { personId: string; group
         inputHint={(touched || comment) && cErr ? cErr : undefined}
       />
       <p className={`${s.muted} ui-caption-2-normal`}>Дата оценки: {TODAY.label}</p>
+    </Dialog>
+  )
+}
+
+/**
+ * Красная зона (правки 2026-11-29, гипотеза: кадра нет) — окно с плашки «Команда» на экране Кипи (?redzone=1).
+ * Подчинённые с результатом месяца ниже 80%: аватар, имя, должность и результат; строка ведёт в матрицу сотрудника.
+ */
+export function RedZoneModal() {
+  const { person } = useSession()
+  const people = useStore((st) => st.people)
+  const matrices = useStore((st) => st.matrices)
+  const tasks = useStore((st) => st.tasks)
+  const close = () => closeOverlay('redzone')
+  const red = people
+    .filter((p) => p.managerId === person.id)
+    .map((p) => {
+      const m = matrices.find((x) => x.personId === p.id && x.period === TODAY.open)
+      return { p, r: m ? matrixResult(m.groups, tasks, p.id, TODAY.open) : null }
+    })
+    .filter(({ r }) => r?.status === 'fail')
+  return (
+    <Dialog
+      heading="Красная зона"
+      description={red.length ? `${plural(red.length, 'сотрудник', 'сотрудника', 'сотрудников')} с результатом ниже 80% за месяц. Откройте матрицу, чтобы разобраться` : 'В красной зоне никого — все выше 80%'}
+      onClose={close}
+      actions={
+        <Button type="tertiary" size="md" onClick={close}>
+          Закрыть
+        </Button>
+      }
+    >
+      <div className={s.redList}>
+        {red.map(({ p, r }) => (
+          <List
+            key={p.id}
+            size="lg"
+            role="link"
+            tabIndex={0}
+            className={s.redRow}
+            lead={<Avatar type="text" size="md" initials={p.initials} />}
+            description={p.role}
+            trailText={fmtPct(r?.result)}
+            trailDescription="результат месяца"
+            rightIcons={['chevron-right']}
+            onClick={() => navigate(`/team/${p.id}`)}
+            onKeyDown={(e) => e.key === 'Enter' && navigate(`/team/${p.id}`)}
+          >
+            {p.name}
+          </List>
+        ))}
+      </div>
     </Dialog>
   )
 }

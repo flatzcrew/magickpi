@@ -10,7 +10,7 @@ import type { KipiMessageAuthor, KipiMessageState } from '../../components'
 import { fmtPct, matrixResult, plural } from '../../data/calc'
 import { TODAY } from '../../data/mock'
 import { getState, useStore } from '../../data/store'
-import { navigate } from '../../router'
+import { navigate, setQuery } from '../../router'
 import { AppShell } from '../shell/AppShell'
 import { Panel } from '../shell/Panel'
 import { useSession } from '../shell/session'
@@ -147,17 +147,23 @@ export function Home() {
   const toCloseMine = tasks.filter((t) => t.ownerId === person.id && t.period === TODAY.open && t.status === 'in-progress').length
   const owners = (list: { ownerId: string }[]) => `у ${plural(new Set(list.map((t) => t.ownerId)).size, 'сотрудника', 'сотрудников', 'сотрудников')}`
 
-  const tile = (label: string, value: string, sub: string, to: string) => (
+  // Плашки сводки (правки 2026-11-29): вся плашка — переход, стрелка Feature-icon показывает, что она кликабельна
+  const tile = (label: string, value: string, sub: string, open: () => void, wide = false) => (
     <DashboardInfo
       key={label}
+      className={`${s.tile} ${wide ? s.tileWide : ''}`}
+      role="link"
+      tabIndex={0}
+      aria-label={`${label}: ${value} ${sub}`}
+      onClick={open}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), open())}
       label={label}
       labelIcon={false}
       value={value}
       change={sub}
       changeIcon={false}
       changeTone="neutral"
-      featureIcon={false}
-      action={{ 'aria-label': `Открыть: ${label}`, onClick: () => navigate(to) }}
+      featureIcon="arrow-right-up"
     />
   )
 
@@ -194,9 +200,9 @@ export function Home() {
         <h2 className={`${s.sideTitle} ui-heading-1-semibold`}>{role === 'manager' ? 'Ждёт вашего решения' : 'Мой месяц'}</h2>
         {role === 'manager' && (
           <div className={s.tiles}>
-            {tile('На согласовании', plural(own('on-approval').length, 'задача', 'задачи', 'задач'), owners(own('on-approval')), '/tasks')}
-            {tile('Ждут закрытия', plural(own('done').length, 'задача', 'задачи', 'задач'), owners(own('done')), '/tasks?tab=close')}
-            {tile('Команда', plural(red.length, 'сотрудник', 'сотрудника', 'сотрудников'), 'в красной зоне', '/team')}
+            {tile('На согласовании', plural(own('on-approval').length, 'задача', 'задачи', 'задач'), owners(own('on-approval')), () => navigate('/tasks'))}
+            {tile('Ждут закрытия', plural(own('done').length, 'задача', 'задачи', 'задач'), owners(own('done')), () => navigate('/tasks?tab=close'))}
+            {tile('Команда', plural(red.length, 'сотрудник', 'сотрудника', 'сотрудников'), 'в красной зоне', () => (red.length ? setQuery({ redzone: '1' }) : navigate('/team')), true)}
           </div>
         )}
         <ResultBanner

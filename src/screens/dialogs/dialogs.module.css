@@ -95,3 +95,19 @@
   padding: var(--space-14xl) var(--space-7xl);
   text-align: center;
 }
+
+/* Красная зона: строки сотрудников столбцом, шаг Space/md; строка кликабельна. */
+.redList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.redRow {
+  border: 1px solid var(--surface-s3);
+  border-radius: var(--radius-3xl);
+  cursor: pointer;
+}
+.redRow:focus-visible {
+  outline: none;
+  box-shadow: var(--pressed-primary);
+}

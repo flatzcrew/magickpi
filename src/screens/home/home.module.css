@@ -42,6 +42,23 @@
   --result-banner-width: 100%;
 }
 
+/* Плашки сводки — во всю ячейку сетки и кликабельны целиком; «Команда» — на всю ширину блока. */
+.tile[class] {
+  --dashboard-info-width: 100%;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease;
+}
+.tile[class]:hover {
+  box-shadow: var(--elevation-e2);
+}
+.tile[class]:focus-visible {
+  outline: none;
+  box-shadow: var(--pressed-primary);
+}
+.tileWide {
+  grid-column: 1 / -1;
+}
+
 /* Реплики во всю ширину ленты: Кипи слева, пользователь справа (ширина мастера 400 — переменная компонента). */
 .feed > [class] {
   --kipi-message-width: 100%;
