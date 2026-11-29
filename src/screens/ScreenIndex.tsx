@@ -82,7 +82,8 @@ export function ScreenIndex() {
         <Link type="primary" size="md" href="/showcase">
           Витрина дизайн-системы
         </Link>
-        <Link type="secondary" size="md" href="https://kpi-bro.vercel.app/" target="_blank" rel="noreferrer">
+        {/* Storybook собирается в ту же сборку (npm run build:all → dist/storybook): одна версия с экранами. */}
+        <Link type="secondary" size="md" href="/storybook/" target="_blank" rel="noreferrer">
           Storybook
         </Link>
       </footer>
