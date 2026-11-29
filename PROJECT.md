@@ -13,7 +13,8 @@
 
 - Живая ссылка: https://magickpi-screens.vercel.app/ — постоянный адрес проекта, обновляется сам.
 - Путь деплоя: сервис Vercel, проект `magickpi-screens`, Production Branch — `screens` (Settings → Environments → Production → Branch Tracking). Пересборка — на каждый пуш в `screens`, 1–3 минуты.
-- Сборка: `vercel.json` в ветке — `npm run build` → `dist`, все пути отдают `index.html` (SPA: прямые ссылки на экраны и окна не дают 404). В `main` свой `vercel.json` — Storybook для kpi-bro.vercel.app.
+- Storybook: https://magickpi-screens.vercel.app/storybook/ — собирается в той же сборке, что и экраны, поэтому всегда одной версии с ними.
+- Сборка: `vercel.json` в ветке — `npm run build:all` (приложение → `dist`, Storybook → `dist/storybook`); все пути, кроме `/storybook/`, отдают `index.html` (SPA: прямые ссылки на экраны и окна не дают 404). kpi-bro.vercel.app сейчас тоже собирается из `screens` и показывает то же самое.
 - Доступ публичный: Vercel Authentication выключен (Deployment Protection).
 - Вход: `/` — индекс экранов с входом по роли; тестовые учётки — `src/data/mock.ts`.
 - Локально: `npm install` → `npm run dev`.
