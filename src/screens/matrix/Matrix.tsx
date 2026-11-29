@@ -12,7 +12,7 @@ import type { MouseEvent } from 'react'
 import { BatchBar, Button, InfoNote, KipiAvatar, MatrixRow, ResultBanner, Tag, TaskRow } from '../../components'
 import type { MatrixRowStatus } from '../../components'
 import { fmtPct, fmtValue, markLabel, matrixResult, smartRemaining, SMART_GROUP_PLAN } from '../../data/calc'
-import { setStatus, useStore } from '../../data/store'
+import { assessmentGroup, setStatus, useStore } from '../../data/store'
 import type { PeriodId } from '../../data/types'
 import type { Task } from '../../data/types'
 import { navigate, setQuery, useRoute } from '../../router'
@@ -39,6 +39,7 @@ export function MatrixKpi({ personId }: { personId: string }) {
   const tasks = useStore((st) => st.tasks)
   const assessments = useStore((st) => st.assessments)
   const { person, role } = useSession()
+  const { query } = useRoute()
   const period = usePeriod()
   const [collapsed, setCollapsed] = useState<string[]>(['autumn'])
   const [picked, setPicked] = useState<{ key: string; ids: string[] }>({ key: '', ids: [] })
@@ -49,9 +50,14 @@ export function MatrixKpi({ personId }: { personId: string }) {
   const key = `${personId}|${period.id as PeriodId}`
   const ksel = picked.key === key ? picked.ids : []
   const setKsel = (ids: string[]) => setPicked({ key, ids })
-  const toggleItems = (ids: string[], on: boolean) => setKsel(on ? [...new Set([...ksel, ...ids])] : ksel.filter((x) => !ids.includes(x)))
+  // Плашки KPI и SMART стоят в одном месте у низа экрана: выбор показателей снимает выбор задач, и наоборот
+  const toggleItems = (ids: string[], on: boolean) => {
+    if (query.get('sel')) setQuery({ sel: null }, { replace: true })
+    setKsel(on ? [...new Set([...ksel, ...ids])] : ksel.filter((x) => !ids.includes(x)))
+  }
   const { views } = matrixResult(matrix.groups, tasks, personId, period.id)
-  const assessment = assessments.find((a) => a.personId === personId && a.period === period.id)
+  // Оценка руководителя — у каждой группы KPI своя (правки 2026-11-29, как в кадре 83:729)
+  const assessmentOf = (groupId: string) => assessments.find((a) => a.personId === personId && a.period === period.id && assessmentGroup(a) === groupId)
   const canAssess = role === 'manager' && personId !== person.id && !period.closed
 
   return (
@@ -97,24 +103,25 @@ export function MatrixKpi({ personId }: { personId: string }) {
                       }}
                     />
                   ))}
+                <AssessmentRow
+                  value={(() => {
+                    const a = assessmentOf(g.group.id)
+                    return a ? `${markLabel(a.mark)}${a.comment ? ` — ${a.comment}` : ''}` : canAssess ? undefined : 'Оценки пока нет'
+                  })()}
+                  action={canAssess ? (assessmentOf(g.group.id) ? 'Изменить оценку' : 'Оценить') : undefined}
+                  onAction={() => setQuery({ assess: g.group.id })}
+                />
               </MatrixGroup>
             )
           })}
-          <MatrixGroup tone="muted">
-            <AssessmentRow
-              value={assessment ? `${markLabel(assessment.mark)}${assessment.comment ? ` — ${assessment.comment}` : ''}` : canAssess ? undefined : 'Оценки пока нет'}
-              action={canAssess ? (assessment ? 'Изменить оценку' : 'Оценить') : undefined}
-              onAction={() => setQuery({ assess: '1' })}
-            />
-          </MatrixGroup>
         </div>
       </div>
-      {canEdit && ksel.length > 0 && (
+      {canEdit && ksel.length > 0 && !query.get('sel') && (
         <BatchBar
           className={p.sticky}
           count={`Выбрано ${ksel.length}`}
           clearAction={{ label: 'Снять выбор', onClick: () => setKsel([]) }}
-          primaryAction={{ label: ksel.length > 1 ? 'Изменить показатели' : 'Изменить показатель', onClick: () => setQuery({ kedit: ksel.join(',') }) }}
+          primaryAction={{ label: 'Внести показатели', onClick: () => setQuery({ kedit: ksel.join(',') }) }}
         />
       )}
     </Section>

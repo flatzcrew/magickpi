@@ -117,7 +117,7 @@ export function TaskFormPanel() {
   const [picked, setPicked] = useState<string[]>(who)
 
   const close = () => closeOverlay('create', 'to', 'who', 'pick', 'self')
-  // Своя задача: у сотрудника всегда; у руководителя — из своей матрицы (?self=1), уходит на согласование выше
+  // Своя задача: у сотрудника всегда (на согласование); у руководителя — из своей матрицы (?self=1), сразу в работе
   const lead = role === 'manager' && query.get('self') !== '1'
   const owners = lead ? (to === 'one' ? who.slice(0, 1) : who) : [person.id]
   const remaining = (id: string) => smartRemaining(tasks, id, TODAY.open)
@@ -194,8 +194,8 @@ export function TaskFormPanel() {
       onClose={close}
       footer={
         <PanelFooter
-          note={lead ? (to === 'many' ? 'Задача сразу будет в работе у каждого — согласование не нужно' : 'Задача сразу будет в работе — согласование не нужно') : 'Задача уйдёт руководителю на согласование'}
-          primary={lead ? 'Создать' : 'Отправить на согласование'}
+          note={role === 'manager' ? (to === 'many' && lead ? 'Задача сразу будет в работе у каждого — согласование не нужно' : 'Задача сразу будет в работе — согласование не нужно') : 'Задача уйдёт руководителю на согласование'}
+          primary={role === 'manager' ? 'Создать' : 'Отправить на согласование'}
           onPrimary={submit}
           onSecondary={close}
           busy={busy}

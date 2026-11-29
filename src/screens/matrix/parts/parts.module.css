@@ -123,9 +123,13 @@
   cursor: pointer;
 }
 
-/* Плашка выбора (BatchBar 720) липнет к низу экрана, пока есть выбор (правки 2026-11-29). */
+/* Плашка выбора (BatchBar 720) закреплена у низа экрана, пока есть выбор — не зависит от того, где кончается раздел
+   (правки 2026-11-29: sticky уезжал вместе с коротким разделом). По центру экрана, ниже окон (z 20), левее KipiLauncher. */
 .sticky {
-  position: sticky;
+  position: fixed;
   bottom: var(--space-7xl);
-  max-width: 100%;
+  left: 50%;
+  z-index: 15;
+  max-width: calc(100vw - var(--space-24xl) * 2);
+  transform: translateX(-50%);
 }

@@ -86,7 +86,7 @@ export function KpiEditPanel({ personId, ids }: { personId: string; ids: string[
 
   return (
     <OverlayPanel
-      title={items.length > 1 ? `Изменить показатели: ${items.length}` : 'Изменить показатель'}
+      title={items.length > 1 ? `Внести показатели: ${items.length}` : 'Внести показатели'}
       onClose={close}
       footer={
         <PanelFooter

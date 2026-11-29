@@ -3,7 +3,7 @@
  *   ?task=ID        карточка задачи (SCR-05)          ?close=ID   закрытие задачи (SCR-07)
  *   ?create=1       новая задача (SCR-06)             ?edit=ID    изменить задачу (SCR-06)
  *   ?reject=ID      причина отклонения (SCR-14)       ?batch=1    смена статуса выбранных ?sel= (SCR-08)
- *   ?kpi=ID         карточка показателя (SCR-04)      ?assess=1   оценка за месяц (SCR-09)
+ *   ?kpi=ID         карточка показателя (SCR-04)      ?assess=GROUP оценка по KPI (SCR-09)
  *   ?notifications=1  уведомления (SCR-11)           ?kedit=ID,ID ручной ввод показателей (правки 2026-11-29)
  * Пока открыто любое окно, страница под ним не прокручивается — только содержимое окна.
  */
@@ -38,7 +38,7 @@ export function Overlays() {
     <>
       {kpi && owner && <IndicatorPanel personId={owner} itemId={kpi} />}
       {kedit && owner && <KpiEditPanel key={kedit} personId={owner} ids={kedit.split(',')} />}
-      {query.get('assess') && owner && <AssessmentModal personId={owner} />}
+      {query.get('assess') && owner && <AssessmentModal personId={owner} groupId={query.get('assess')!} />}
       {query.get('create') && <TaskFormPanel />}
       {query.get('edit') && <TaskEditPanel id={query.get('edit')!} />}
       {query.get('task') && <TaskCardPanel id={query.get('task')!} />}

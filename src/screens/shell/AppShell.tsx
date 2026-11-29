@@ -4,7 +4,8 @@
  * KipiLauncher в правом нижнем углу (181:22).
  * Оживление: пункты меню ведут на экраны, активный подсвечен по адресу, тема переключается и запоминается,
  * «Выйти» завершает сессию; поверх — окна по параметрам адреса и тосты.
- * Свёрнутое меню разворачивается по наведению поверх контента; кнопка у логотипа закрепляет его открытым (правки 2026-11-29).
+ * Свёрнутое меню разворачивается по наведению и сдвигает контент, как закреплённое (плавно, по ширине колонки);
+ * кнопка у логотипа закрепляет его открытым (правки 2026-11-29).
  */
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -77,6 +78,12 @@ export function AppShell({ active, launcher = true, layout = 'card', sidebar = '
     setHover(false)
   }
   useEffect(() => () => window.clearTimeout(hoverTimer.current), [])
+  const open = pinned || hover
+  // Развёрнутое содержимое держим, пока колонка плавно сужается, — иначе меню схлопнется раньше анимации
+  const [showExpanded, setShowExpanded] = useState(open)
+  useEffect(() => {
+    if (open) setShowExpanded(true)
+  }, [open])
 
   useEffect(() => {
     applyTheme(theme)
@@ -159,13 +166,13 @@ export function AppShell({ active, launcher = true, layout = 'card', sidebar = '
 
   return (
     <div className={`${s.root} ${layout === 'panels' ? s.panels : ''}`}>
-      <div className={`${s.nav} ${!pinned && hover ? s.navHover : ''}`} onMouseEnter={pinned ? undefined : hoverOn} onMouseLeave={pinned ? undefined : hoverOff}>
-        {renderSidebar(pinned, s.sidebar)}
-        {!pinned && hover && (
-          <div className={s.hoverLayer}>
-            {renderSidebar(true, s.sidebarFloating)}
-          </div>
-        )}
+      <div className={s.nav} onMouseEnter={pinned ? undefined : hoverOn} onMouseLeave={pinned ? undefined : hoverOff}>
+        <div
+          className={`${s.navBox} ${open ? s.navBoxOpen : ''}`}
+          onTransitionEnd={(e) => e.target === e.currentTarget && e.propertyName === 'width' && !open && setShowExpanded(false)}
+        >
+          {renderSidebar(showExpanded || open, s.sidebar)}
+        </div>
       </div>
       <main className={s.main}>{children}</main>
       {launcher && <KipiLauncher className={s.launcher} onClick={() => navigate('/kipi')} />}

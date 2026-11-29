@@ -1,7 +1,7 @@
 /*
  * SCR-04 · Карточка показателя — график (272:17842) · нет данных (282:15660) · журнал (275:18805).
  * Панель 640 поверх матрицы (?kpi=ID, вкладка ?ktab=log). Значения считаются из мок-слоя (data/calc).
- * Правки 2026-11-29: «Изменить» открывает ручной ввод (?kedit=ID, KpiEdit.tsx); приложенные файлы — отдельной секцией.
+ * Правки 2026-11-29: «Внести показатели» (под статусом и значениями, во всю ширину) открывает ручной ввод (?kedit=ID, KpiEdit.tsx); приложенные файлы — отдельной секцией.
  */
 import { Avatar, Button, FileItem, InfoNote, KpiStatus, ScaleChart, Switcher, Table, Tag } from '../../components'
 import { fmtPct, fmtValue, itemView } from '../../data/calc'
@@ -37,14 +37,6 @@ export function IndicatorPanel({ personId, itemId }: { personId: string; itemId:
   return (
     <OverlayPanel title={item.name} width={PANEL_WIDE} onClose={close}>
       <PanelSection>
-        {canEdit && (
-          <div className={s.head}>
-            <span />
-            <Button type="secondary" size="sm" leftIcon="edit" onClick={() => setQuery({ kedit: item.id, kpi: null, ktab: null })}>
-              Изменить
-            </Button>
-          </div>
-        )}
         {v.status === 'nodata' ? (
           <>
             <KpiStatus status="nodata" />
@@ -65,6 +57,11 @@ export function IndicatorPanel({ personId, itemId }: { personId: string; itemId:
               ]}
             />
           </>
+        )}
+        {canEdit && (
+          <Button type="secondary" size="lg" leftIcon="edit" className={s.editButton} onClick={() => setQuery({ kedit: item.id, kpi: null, ktab: null })}>
+            Внести показатели
+          </Button>
         )}
       </PanelSection>
       {item.files && item.files.length > 0 && (

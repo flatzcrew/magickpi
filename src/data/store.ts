@@ -5,7 +5,7 @@
 import { useSyncExternalStore } from 'react'
 import type { TaskStatusStatus } from '../components'
 import { ACCOUNTS, ASSESSMENTS, MATRICES, NOTIFICATIONS, PEOPLE, TASKS, TODAY } from './mock'
-import type { PeriodId, Role, State, Task, Toast, TaskFile } from './types'
+import type { Assessment, PeriodId, Role, State, Task, Toast, TaskFile } from './types'
 
 const KEY = 'kpi-screens-state-v1'
 
@@ -210,17 +210,16 @@ export function createTask(draft: TaskDraft, period: PeriodId): Promise<Task[]> 
         description: draft.description.trim(),
         plan,
         fact: null,
-        // Руководитель ставит задачу подчинённому — сразу в работе; свою задачу (и сотрудник свою) — на согласование выше.
-        status: role === 'manager' && ownerId !== author.id ? 'in-progress' : 'on-approval',
+        // Задача от руководителя (себе или подчинённому) уже согласована — сразу в работе; сотрудник себе — на согласование.
+        status: role === 'manager' ? 'in-progress' : 'on-approval',
         createdAt: '21 ноября',
         files: [],
         history: [{ who: author.name, what: `создал задачу, план ${plan}`, when: stamp() }],
       }))
       set((s) => ({ tasks: [...created, ...s.tasks] }))
-      if ((role === 'employee' || created.some((t) => t.ownerId === author.id)) && author.managerId) notify(author.managerId, 'history', `${author.name} отправил задачу «${draft.title.trim()}» на согласование`, `/tasks?task=${created[0].id}`)
+      if (role === 'employee' && author.managerId) notify(author.managerId, 'history', `${author.name} отправил задачу «${draft.title.trim()}» на согласование`, `/tasks?task=${created[0].id}`)
       created.forEach((t) => role === 'manager' && t.ownerId !== author.id && notify(t.ownerId, 'list', `${author.name} поставил вам задачу «${t.title}»`, `/matrix?task=${t.id}`))
-      const own = created.length === 1 && created[0].ownerId === author.id
-      toast({ state: 'success', title: role === 'manager' && !own ? (created.length > 1 ? `Задача поставлена ${created.length} сотрудникам` : 'Задача в работе') : 'Задача отправлена на согласование' })
+      toast({ state: 'success', title: role === 'manager' ? (created.length > 1 ? `Задача поставлена ${created.length} сотрудникам` : 'Задача в работе') : 'Задача отправлена на согласование' })
       return created
     },
     { title: 'Задача не создана', retry },
@@ -315,16 +314,25 @@ export function updateKpi(personId: string, period: PeriodId, patches: Record<st
 
 /* ---------- оценка ---------- */
 
-export function assess(personId: string, period: PeriodId, mark: number, comment: string): Promise<void> {
+/** Группа оценки; у старых записей без groupId — первая группа матрицы. */
+export function assessmentGroup(a: Assessment, s: Pick<State, 'matrices'> = state): string | undefined {
+  return a.groupId ?? s.matrices.find((m) => m.personId === a.personId && m.period === a.period)?.groups[0]?.id
+}
+
+/** Оценка руководителя по группе KPI (у каждой группы своя). */
+export function assess(personId: string, period: PeriodId, groupId: string, mark: number, comment: string): Promise<void> {
   return via1c(
     () => {
       set((s) => ({
-        assessments: [...s.assessments.filter((a) => !(a.personId === personId && a.period === period)), { personId, period, mark, comment: comment.trim(), date: TODAY.label }],
+        assessments: [
+          ...s.assessments.filter((a) => !(a.personId === personId && a.period === period && assessmentGroup(a, s) === groupId)),
+          { personId, period, groupId, mark, comment: comment.trim(), date: TODAY.label },
+        ],
       }))
       notify(personId, 'star', `${me()?.name} поставил оценку за месяц`, `/matrix`)
       toast({ state: 'success', title: 'Оценка сохранена' })
     },
-    { title: 'Оценка не сохранилась', retry: () => assess(personId, period, mark, comment) },
+    { title: 'Оценка не сохранилась', retry: () => assess(personId, period, groupId, mark, comment) },
   )
 }
 

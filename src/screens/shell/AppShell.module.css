@@ -62,22 +62,19 @@
   transform: translateX(-50%);
 }
 
-/* Меню по наведению (правки 2026-11-29): развёрнутое меню поверх свёрнутого и контента, у левого края колонки. */
-/* Поднимаем колонку только пока меню раскрыто по наведению: окна поверх экрана (z 20) в покое выше меню. */
-.navHover {
-  z-index: 30;
-}
-.hoverLayer {
-  position: absolute;
-  top: var(--space-3xl);
-  bottom: var(--space-3xl);
-  left: var(--space-3xl);
-  display: flex;
-}
-.sidebarFloating {
+/* Меню по наведению (правки 2026-11-29): колонка плавно расширяется с 64 до 304 (ширины Sidebar collapsed / expanded)
+   и сдвигает контент, как закреплённое меню. Содержимое шире колонки на время анимации обрезается. */
+.navBox {
+  width: var(--space-18xl);
   height: 100%;
-  background: var(--surface-s1);
-  box-shadow:
-    inset 0 0 0 1px var(--surface-s3),
-    var(--elevation-e4);
+  overflow: hidden;
+  transition: width 0.22s ease;
+}
+.navBoxOpen {
+  width: 304px; /* = --sidebar-width развёрнутого Sidebar, токена нет */
+}
+@media (prefers-reduced-motion: reduce) {
+  .navBox {
+    transition: none;
+  }
 }

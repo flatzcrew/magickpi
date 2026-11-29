@@ -42,15 +42,18 @@
   gap: var(--space-md);
 }
 
-/* Поле месяца — 148, как Month (83:935); весь блок кликабелен. */
+/* Поле месяца «резиновое» (правки 2026-11-29): ширина по тексту периода, не меньше 148 (Month 83:935); весь блок кликабелен. */
 .monthBox {
   cursor: pointer;
 }
-.month {
-  width: calc(var(--space-18xl) * 2 + var(--space-3xl) + var(--space-xs));
+.month[class] {
+  width: auto;
+  min-width: calc(var(--space-18xl) * 2 + var(--space-3xl) + var(--space-xs));
   cursor: pointer;
 }
 .month input {
+  field-sizing: content;
+  min-width: 0;
   cursor: pointer;
 }
 

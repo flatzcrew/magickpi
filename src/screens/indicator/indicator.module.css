@@ -29,12 +29,9 @@
   gap: var(--space-3xl);
 }
 
-/* Шапка карточки: статус слева, «Изменить» справа. */
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xl);
+/* «Внести показатели» — под статусом и значениями, во всю ширину панели. */
+.editButton {
+  width: 100%;
 }
 
 /* Приложенные файлы в карточке — только просмотр: кнопку удаления FileItem прячем. */

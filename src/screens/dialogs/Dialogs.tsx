@@ -2,7 +2,7 @@
  * Окна поверх экранов:
  *  SCR-14 · Отклонить задачу (245:11508) — ?reject=ID, причина обязательна (REQ-60).
  *  SCR-08 · Смена статуса (216:5413) — ?batch=1&sel=ID,ID; статусы — только допустимые для всех выбранных (FLOW-05).
- *  SCR-09 · Оценка за месяц (234:7169) — ?assess=1 на матрице подчинённого.
+ *  SCR-09 · Оценка руководителя (234:7169) — ?assess=ID группы KPI на матрице подчинённого (у каждой группы своя).
  *  SCR-11 · Уведомления (239:8383) — ?notifications=1.
  */
 import { useState } from 'react'
@@ -11,7 +11,7 @@ import { Button, ButtonDanger, Icon, InfoNote, InputField, KipiAvatar, Modal, No
 import type { TaskStatusStatus } from '../../components'
 import { MARKS } from '../../data/calc'
 import { TODAY } from '../../data/mock'
-import { allowedStatuses, assess, markAllRead, readNotification, setStatus, statusText, useStore } from '../../data/store'
+import { allowedStatuses, assess, assessmentGroup, markAllRead, readNotification, setStatus, statusText, useStore } from '../../data/store'
 import { closeOverlay, navigate, useRoute } from '../../router'
 import { OverlayPanel, PanelSection, useEscape } from '../shell/OverlayPanel'
 import { usePeriod, useSession } from '../shell/session'
@@ -215,11 +215,15 @@ export function BatchStatusModal() {
   )
 }
 
-export function AssessmentModal({ personId }: { personId: string }) {
+export function AssessmentModal({ personId, groupId }: { personId: string; groupId: string }) {
   const people = useStore((st) => st.people)
   const assessments = useStore((st) => st.assessments)
+  const matrices = useStore((st) => st.matrices)
   const period = usePeriod()
-  const existing = assessments.find((a) => a.personId === personId && a.period === period.id)
+  const groups = matrices.find((m) => m.personId === personId && m.period === period.id)?.groups ?? []
+  // ?assess=1 (старые ссылки) — первая группа
+  const group = groups.find((g) => g.id === groupId) ?? groups[0]
+  const existing = assessments.find((a) => a.personId === personId && a.period === period.id && assessmentGroup(a) === group?.id)
   const [mark, setMark] = useState<number | null>(existing?.mark ?? null)
   const [comment, setComment] = useState(existing?.comment ?? '')
   const [touched, setTouched] = useState(false)
@@ -230,10 +234,10 @@ export function AssessmentModal({ personId }: { personId: string }) {
 
   const submit = async () => {
     setTouched(true)
-    if (mark === null || cErr) return
+    if (mark === null || cErr || !group) return
     setBusy(true)
     try {
-      await assess(personId, period.id, mark, comment)
+      await assess(personId, period.id, group.id, mark, comment)
       close()
     } catch {
       /* тост */
@@ -243,7 +247,7 @@ export function AssessmentModal({ personId }: { personId: string }) {
   }
 
   return (
-    <Dialog heading="Оценка за месяц" description="Выберите какую оценку поставите сотруднику" onClose={close} actions={<Actions primary="Сохранить" onPrimary={submit} onCancel={close} busy={busy} />}>
+    <Dialog heading="Оценка руководителя" description={`Оценка по KPI «${group?.name ?? ''}» за месяц`} onClose={close} actions={<Actions primary="Сохранить" onPrimary={submit} onCancel={close} busy={busy} />}>
       <div className={s.readRow}>
         <ReadField icon="user-filled" label="Сотрудник" value={person?.name ?? ''} />
         <ReadField icon="calender-filled" label="Месяц" value={period.label} />

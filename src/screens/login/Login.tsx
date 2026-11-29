@@ -19,10 +19,10 @@ export function Login() {
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [forgot, setForgot] = useState(false)
-  // Кипи подпрыгивает раз в 30 секунд (прыжок — анимация KipiAvatar по смене bounceKey; reduced-motion гасит её в базе)
+  // Кипи подпрыгивает раз в 3 секунды (прыжок — анимация KipiAvatar по смене bounceKey; reduced-motion гасит её в базе)
   const [hop, setHop] = useState(0)
   useEffect(() => {
-    const t = window.setInterval(() => setHop((n) => n + 1), 30_000)
+    const t = window.setInterval(() => setHop((n) => n + 1), 3_000)
     return () => window.clearInterval(t)
   }, [])
 

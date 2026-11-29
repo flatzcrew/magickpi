@@ -176,9 +176,9 @@ export const TASKS: Task[] = [
 ]
 
 export const ASSESSMENTS: Assessment[] = [
-  { personId: 'sidorov', period: '2026-10', mark: 1, comment: 'Хорошо закрыл новые точки.', date: '31 октября 2026' },
-  { personId: 'orlov', period: '2026-10', mark: 0, comment: '', date: '31 октября 2026' },
-  { personId: 'belova', period: '2026-11', mark: 1, comment: 'Отличная работа по осенней акции.', date: '21 ноября 2026' },
+  { personId: 'sidorov', period: '2026-10', groupId: 'sales', mark: 1, comment: 'Хорошо закрыл новые точки.', date: '31 октября 2026' },
+  { personId: 'orlov', period: '2026-10', groupId: 'sales', mark: 0, comment: '', date: '31 октября 2026' },
+  { personId: 'belova', period: '2026-11', groupId: 'autumn', mark: 1, comment: 'Отличная работа по осенней акции.', date: '21 ноября 2026' },
 ]
 
 export const NOTIFICATIONS: Notification[] = [

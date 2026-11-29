@@ -89,6 +89,8 @@ export interface Task {
 export interface Assessment {
   personId: string
   period: PeriodId
+  /** Группа KPI, к которой относится оценка (правки 2026-11-29: оценка у каждого KPI). Нет — первая группа матрицы. */
+  groupId?: string
   /** +2 … −2 */
   mark: number
   comment: string
