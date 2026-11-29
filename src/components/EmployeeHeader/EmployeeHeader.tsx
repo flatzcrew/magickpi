@@ -22,6 +22,8 @@ export interface EmployeeHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>
   statusValue?: ReactNode
   /** showInfo — иконка Info справа (в Figma true). */
   showInfo?: boolean
+  /** Иконка справа вместо Info (например, chevron-right — строка ведёт в матрицу). */
+  infoIcon?: string
   /** Инициалы Avatar (по умолчанию — первые буквы двух слов name). */
   initials?: string
   /** Avatar Type=image вместо инициалов. */
@@ -46,6 +48,7 @@ export function EmployeeHeader({
   status = 'progress',
   statusValue,
   showInfo = true,
+  infoIcon = 'info',
   initials,
   avatarSrc,
   className,
@@ -68,7 +71,7 @@ export function EmployeeHeader({
           </div>
         </div>
       </div>
-      {showInfo && <Icon name="info" size={20} className={styles.info} />}
+      {showInfo && <Icon name={infoIcon} size={20} className={styles.info} />}
     </div>
   )
 }

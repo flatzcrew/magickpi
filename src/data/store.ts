@@ -5,7 +5,7 @@
 import { useSyncExternalStore } from 'react'
 import type { TaskStatusStatus } from '../components'
 import { ACCOUNTS, ASSESSMENTS, MATRICES, NOTIFICATIONS, PEOPLE, TASKS, TODAY } from './mock'
-import type { PeriodId, Role, State, Task, Toast } from './types'
+import type { PeriodId, Role, State, Task, Toast, TaskFile } from './types'
 
 const KEY = 'kpi-screens-state-v1'
 
@@ -145,7 +145,7 @@ export function allowedStatuses(statuses: TaskStatusStatus[]): TaskStatusStatus[
   return statuses.reduce<TaskStatusStatus[]>((acc, s, i) => (i === 0 ? per(s) : acc.filter((x) => per(s).includes(x))), [])
 }
 
-function applyStatus(id: string, status: TaskStatusStatus, reason?: string) {
+function applyStatus(id: string, status: TaskStatusStatus, reason?: string, fact?: number) {
   const t = taskById(id)
   if (!t) return
   const back = t.status === 'done' && status === 'in-progress'
@@ -154,25 +154,32 @@ function applyStatus(id: string, status: TaskStatusStatus, reason?: string) {
     (x) => ({
       status,
       rejectReason: status === 'rejected' ? reason : x.rejectReason,
-      fact: status === 'closed-plan' ? x.plan : x.fact,
+      fact: status === 'closed-plan' ? x.plan : status === 'closed-fact' && fact != null ? fact : x.fact,
     }),
-    back ? 'вернул на доработку' : status === 'rejected' ? `отклонил: ${reason}` : `перевёл в «${STATUS_TEXT[status]}»`,
+    back
+      ? 'вернул на доработку'
+      : status === 'rejected'
+        ? `отклонил: ${reason}`
+        : status === 'closed-fact' && fact != null
+          ? `закрыл по факту ${fact}`
+          : `перевёл в «${STATUS_TEXT[status]}»`,
   )
   notify(t.ownerId, status === 'rejected' ? 'cross' : 'check', `${me()?.name} ${back ? 'вернул на доработку' : status === 'rejected' ? 'отклонил' : `перевёл в «${STATUS_TEXT[status]}»`} задачу «${t.title}»`, `/matrix?task=${id}`)
 }
 
 /** Сменить статус пакетом. При сбое 1С меняется только первая половина — итог «Изменено N из M» (AP-11). */
-export async function setStatus(ids: string[], status: TaskStatusStatus, reason?: string): Promise<number> {
+/** facts — факт по задаче для «Закрыть по факту» (правки 2026-11-29: руководитель вписывает факт). */
+export async function setStatus(ids: string[], status: TaskStatusStatus, reason?: string, facts?: Record<string, number>): Promise<number> {
   await wait()
   const ok = state.fail1c ? (ids.length > 1 ? ids.slice(0, Math.ceil(ids.length / 2)) : []) : ids
-  ok.forEach((id) => applyStatus(id, status, reason))
+  ok.forEach((id) => applyStatus(id, status, reason, facts?.[id]))
   const rest = ids.filter((id) => !ok.includes(id))
   if (rest.length) {
     toast({
       state: 'danger',
       title: ids.length > 1 ? `Изменено ${ok.length} из ${ids.length}` : 'Статус не изменился',
       description: '1С не ответила по части задач — их статус прежний',
-      retry: () => void setStatus(rest, status, reason).catch(() => {}),
+      retry: () => void setStatus(rest, status, reason, facts).catch(() => {}),
     })
     if (!ok.length) throw new SyncError('1С не отвечает')
   } else {
@@ -203,25 +210,32 @@ export function createTask(draft: TaskDraft, period: PeriodId): Promise<Task[]> 
         description: draft.description.trim(),
         plan,
         fact: null,
-        status: role === 'manager' ? 'in-progress' : 'on-approval',
+        // Руководитель ставит задачу подчинённому — сразу в работе; свою задачу (и сотрудник свою) — на согласование выше.
+        status: role === 'manager' && ownerId !== author.id ? 'in-progress' : 'on-approval',
         createdAt: '21 ноября',
         files: [],
         history: [{ who: author.name, what: `создал задачу, план ${plan}`, when: stamp() }],
       }))
       set((s) => ({ tasks: [...created, ...s.tasks] }))
-      if (role === 'employee' && author.managerId) notify(author.managerId, 'history', `${author.name} отправил задачу «${draft.title.trim()}» на согласование`, `/tasks?task=${created[0].id}`)
-      created.forEach((t) => role === 'manager' && notify(t.ownerId, 'list', `${author.name} поставил вам задачу «${t.title}»`, `/matrix?task=${t.id}`))
-      toast({ state: 'success', title: role === 'manager' ? (created.length > 1 ? `Задача поставлена ${created.length} сотрудникам` : 'Задача в работе') : 'Задача отправлена на согласование' })
+      if ((role === 'employee' || created.some((t) => t.ownerId === author.id)) && author.managerId) notify(author.managerId, 'history', `${author.name} отправил задачу «${draft.title.trim()}» на согласование`, `/tasks?task=${created[0].id}`)
+      created.forEach((t) => role === 'manager' && t.ownerId !== author.id && notify(t.ownerId, 'list', `${author.name} поставил вам задачу «${t.title}»`, `/matrix?task=${t.id}`))
+      const own = created.length === 1 && created[0].ownerId === author.id
+      toast({ state: 'success', title: role === 'manager' && !own ? (created.length > 1 ? `Задача поставлена ${created.length} сотрудникам` : 'Задача в работе') : 'Задача отправлена на согласование' })
       return created
     },
     { title: 'Задача не создана', retry },
   )
 }
 
-export function editTask(id: string, patch: { title: string; description: string; plan: number }): Promise<void> {
+export function editTask(id: string, patch: { title: string; description: string; plan: number; files?: TaskFile[] }): Promise<void> {
   return via1c(
     () => {
-      patchTask(id, () => ({ title: patch.title.trim(), description: patch.description.trim(), plan: patch.plan }), `изменил задачу, план ${patch.plan}`)
+      const added = patch.files ?? []
+      patchTask(
+        id,
+        (t) => ({ title: patch.title.trim(), description: patch.description.trim(), plan: patch.plan, files: [...t.files, ...added] }),
+        `изменил задачу, план ${patch.plan}${added.length ? `, приложил ${added.length} файл(а)` : ''}`,
+      )
       toast({ state: 'success', title: 'Изменения сохранены' })
     },
     { title: 'Изменения не сохранились', retry: () => editTask(id, patch) },
@@ -245,12 +259,57 @@ export function closeTask(id: string, fact: number, files: { name: string; size:
       const t = taskById(id)!
       const role = state.session?.role
       const status: TaskStatusStatus = role === 'employee' ? 'done' : fact === t.plan ? 'closed-plan' : 'closed-fact'
-      patchTask(id, () => ({ status, fact, files }), role === 'employee' ? `отправил факт ${fact}${files.length ? ` и ${files.length} файл(а)` : ''}` : `закрыл по факту ${fact}`)
+      patchTask(id, (x) => ({ status, fact, files: [...x.files, ...files] }), role === 'employee' ? `отправил факт ${fact}${files.length ? ` и ${files.length} файл(а)` : ''}` : `закрыл по факту ${fact}`)
       const author = me()!
       if (role === 'employee' && author.managerId) notify(author.managerId, 'check', `${author.name} выполнил задачу «${t.title}»`, `/tasks?tab=close&task=${id}`)
       toast({ state: 'success', title: role === 'employee' ? 'Отправлено руководителю' : `Задача: «${STATUS_TEXT[status]}»` })
     },
     { title: 'Задача не закрыта', retry: () => closeTask(id, fact, files) },
+  )
+}
+
+/* ---------- ручной ввод KPI (правки 2026-11-29) ---------- */
+
+export interface KpiPatch {
+  weight: number
+  plan: number | null
+  /** У показателя SMART факт считается из задач — не передаётся. */
+  fact?: number | null
+}
+
+/** Вписать вес, план и факт показателей вручную (своя матрица или подчинённого) и приложить файлы. Пишется в журнал. */
+export function updateKpi(personId: string, period: PeriodId, patches: Record<string, KpiPatch>, files: TaskFile[] = []): Promise<void> {
+  return via1c(
+    () => {
+      const author = me()?.name ?? 'Система'
+      const date = TODAY.label
+      set((s) => ({
+        matrices: s.matrices.map((m) =>
+          m.personId !== personId || m.period !== period
+            ? m
+            : {
+                ...m,
+                groups: m.groups.map((g) => ({
+                  ...g,
+                  items: g.items.map((it) => {
+                    const p = patches[it.id]
+                    if (!p) return it
+                    const fact = it.smart || p.fact === undefined ? it.fact : p.fact
+                    const log = [
+                      ...(p.plan !== it.plan ? [{ what: 'План' as const, value: p.plan == null ? '—' : String(p.plan), date, source: 'Вручную', author }] : []),
+                      ...(fact !== it.fact ? [{ what: 'Факт' as const, value: fact == null ? '—' : String(fact), date, source: 'Вручную', author }] : []),
+                    ]
+                    return { ...it, weight: p.weight, plan: p.plan, fact, log: [...log, ...it.log], files: [...(it.files ?? []), ...files] }
+                  }),
+                })),
+              },
+        ),
+      }))
+      const n = Object.keys(patches).length
+      if (personId !== state.session?.personId) notify(personId, 'edit', `${author} изменил ${n > 1 ? `${n} показателя` : 'показатель'} в вашей матрице`, '/matrix')
+      toast({ state: 'success', title: n > 1 ? `Показатели сохранены: ${n}` : 'Показатель сохранён' })
+    },
+    { title: 'Показатель не сохранился', retry: () => updateKpi(personId, period, patches, files) },
   )
 }
 

@@ -113,7 +113,7 @@ const OPTION_TEXT: Partial<Record<TaskStatusStatus, string>> = {
   'in-progress': 'Задача согласована или возвращена на доработку — сотрудник работает',
   rejected: 'Отклонить задачу — сотрудник создаст новую',
   'closed-plan': 'Закрыть по плану — в результат идёт план задачи',
-  'closed-fact': 'Закрыть по факту — в результат идёт факт сотрудника',
+  'closed-fact': 'Закрыть по факту — в результат идёт факт, впишите его ниже',
 }
 
 export function BatchStatusModal() {
@@ -125,18 +125,32 @@ export function BatchStatusModal() {
   const allowed = allowedStatuses(chosen.map((t) => t.status))
   const [status, setStatusValue] = useState<TaskStatusStatus | null>(null)
   const [reason, setReason] = useState('')
+  // «Закрыть по факту» (правки 2026-11-29): факт по каждой задаче, по умолчанию — факт сотрудника или план
+  const [facts, setFacts] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState(false)
   const close = () => closeOverlay('batch')
   const current = status && allowed.includes(status) ? status : (allowed[0] ?? null)
   const owners = [...new Set(chosen.map((t) => t.ownerId))].map((id) => people.find((p) => p.id === id)?.name ?? '')
   const needReason = current === 'rejected'
   const rErr = needReason ? reasonError(reason) : undefined
+  const needFact = current === 'closed-fact'
+  const factOf = (t: (typeof chosen)[number]) => facts[t.id] ?? String(t.fact ?? t.plan)
+  const factErr = (t: (typeof chosen)[number]) => {
+    const v = factOf(t).trim()
+    return !v ? 'Укажите факт' : !/^\d+$/.test(v) ? 'Только целое число, без минуса' : Number(v) > t.plan * 2 ? `Не больше ${t.plan * 2}` : undefined
+  }
+  const fErr = needFact && chosen.some((t) => factErr(t))
 
   const submit = async () => {
-    if (!current || rErr) return
+    if (!current || rErr || fErr) return
     setBusy(true)
     try {
-      await setStatus(chosen.map((t) => t.id), current, needReason ? reason.trim() : undefined)
+      await setStatus(
+        chosen.map((t) => t.id),
+        current,
+        needReason ? reason.trim() : undefined,
+        needFact ? Object.fromEntries(chosen.map((t) => [t.id, Number(factOf(t))])) : undefined,
+      )
       closeOverlay('batch', 'sel')
     } catch {
       /* тост */
@@ -150,7 +164,7 @@ export function BatchStatusModal() {
       heading="Смена статуса"
       description="Выберите новый статус для выбранных задач"
       onClose={close}
-      actions={<Actions primary={chosen.length > 1 ? 'Перевести задачи' : 'Перевести задачу'} onPrimary={submit} onCancel={close} busy={busy} disabled={!current || !!rErr} />}
+      actions={<Actions primary={chosen.length > 1 ? 'Перевести задачи' : 'Перевести задачу'} onPrimary={submit} onCancel={close} busy={busy} disabled={!current || !!rErr || fErr} />}
     >
       <ReadField icon="user-filled" label={owners.length > 1 ? 'Сотрудники' : 'Сотрудник'} value={owners.join(', ') || '—'} />
       <h3 className={`${s.subtitle} ui-body-2-semibold`}>Задачи</h3>
@@ -172,6 +186,18 @@ export function BatchStatusModal() {
           {needReason && (
             <InputField type="textarea" inputLabel="Почему отклоняете" value={reason} onChange={(e) => setReason(e.target.value)} state={reason && rErr ? 'danger' : undefined} inputHint={reason ? rErr : 'Сотрудник увидит этот текст в карточке задачи'} />
           )}
+          {needFact &&
+            chosen.map((t) => (
+              <InputField
+                key={t.id}
+                inputLabel={chosen.length > 1 ? `Факт: ${t.title}` : 'Факт'}
+                inputMode="numeric"
+                value={factOf(t)}
+                onChange={(e) => setFacts((x) => ({ ...x, [t.id]: e.target.value }))}
+                state={factErr(t) ? 'danger' : undefined}
+                inputHint={factErr(t) ?? `План ${t.plan}${t.fact != null ? ` · сотрудник указал ${t.fact}` : ''}`}
+              />
+            ))}
           {chosen.some((t) => t.status === 'on-approval') && (
             <InfoNote state="warning" size="md">
               Задачи на согласовании нельзя закрыть — сначала переведите их в работу

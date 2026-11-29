@@ -1,13 +1,16 @@
 /*
  * SCR-04 · Карточка показателя — график (272:17842) · нет данных (282:15660) · журнал (275:18805).
  * Панель 640 поверх матрицы (?kpi=ID, вкладка ?ktab=log). Значения считаются из мок-слоя (data/calc).
+ * Правки 2026-11-29: «Изменить» открывает ручной ввод (?kedit=ID, KpiEdit.tsx); приложенные файлы — отдельной секцией.
  */
-import { Avatar, InfoNote, KpiStatus, ScaleChart, Switcher, Table, Tag } from '../../components'
+import { Avatar, Button, FileItem, InfoNote, KpiStatus, ScaleChart, Switcher, Table, Tag } from '../../components'
 import { fmtPct, fmtValue, itemView } from '../../data/calc'
 import { useStore } from '../../data/store'
 import { closeOverlay, setQuery, useRoute } from '../../router'
 import { OverlayPanel, PANEL_WIDE, PanelSection, PanelStack, PanelText, PanelValues } from '../shell/OverlayPanel'
 import { usePeriod } from '../shell/session'
+import { useCanEditKpi } from '../matrix/Matrix'
+import { fileIcon } from '../shell/Files'
 import s from './indicator.module.css'
 
 const LOG_COLUMNS = [
@@ -25,6 +28,7 @@ export function IndicatorPanel({ personId, itemId }: { personId: string; itemId:
   const tasks = useStore((st) => st.tasks)
   const period = usePeriod()
   const tab = query.get('ktab') === 'log' ? 'log' : 'chart'
+  const canEdit = useCanEditKpi(personId)
   const close = () => closeOverlay('kpi', 'ktab')
   const item = matrices.find((m) => m.personId === personId && m.period === period.id)?.groups.flatMap((g) => g.items).find((i) => i.id === itemId)
   if (!item) return null
@@ -33,6 +37,14 @@ export function IndicatorPanel({ personId, itemId }: { personId: string; itemId:
   return (
     <OverlayPanel title={item.name} width={PANEL_WIDE} onClose={close}>
       <PanelSection>
+        {canEdit && (
+          <div className={s.head}>
+            <span />
+            <Button type="secondary" size="sm" leftIcon="edit" onClick={() => setQuery({ kedit: item.id, kpi: null, ktab: null })}>
+              Изменить
+            </Button>
+          </div>
+        )}
         {v.status === 'nodata' ? (
           <>
             <KpiStatus status="nodata" />
@@ -55,6 +67,15 @@ export function IndicatorPanel({ personId, itemId }: { personId: string; itemId:
           </>
         )}
       </PanelSection>
+      {item.files && item.files.length > 0 && (
+        <PanelSection title="Файлы">
+          <PanelStack>
+            {item.files.map((f, i) => (
+              <FileItem key={`${f.name}${i}`} state="done" icon={fileIcon(f.name)} name={f.name} size={f.size} className={s.fileRo} />
+            ))}
+          </PanelStack>
+        </PanelSection>
+      )}
       <PanelSection title="О показателе">
         <PanelStack>
           <PanelText>{item.description}</PanelText>

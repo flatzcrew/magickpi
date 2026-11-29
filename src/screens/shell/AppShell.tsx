@@ -2,10 +2,11 @@
  * Каркас экрана портала — локальная композиция, общая для экранов (не компонент ДС).
  * По кадрам kpi-bro · web: колонка меню с Sidebar (свёрнутый 83:730 или развёрнутый 91:969), справа контент;
  * KipiLauncher в правом нижнем углу (181:22).
- * Оживление: пункты меню ведут на экраны, активный подсвечен по адресу, меню сворачивается, тема переключается,
+ * Оживление: пункты меню ведут на экраны, активный подсвечен по адресу, тема переключается и запоминается,
  * «Выйти» завершает сессию; поверх — окна по параметрам адреса и тосты.
+ * Свёрнутое меню разворачивается по наведению поверх контента; кнопка у логотипа закрепляет его открытым (правки 2026-11-29).
  */
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { KipiLauncher, NavDot, Sidebar } from '../../components'
 import { logout, useStore } from '../../data/store'
@@ -40,10 +41,22 @@ const readPref = () => {
   }
 }
 
+const THEME = 'kpi-screens-theme'
+const readTheme = () => {
+  try {
+    return localStorage.getItem(THEME) ?? 'system'
+  } catch {
+    return 'system'
+  }
+}
+
 function applyTheme(theme: string) {
   const dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  document.documentElement.dataset.themePref = theme
 }
+// Тема применяется при загрузке приложения (и на входе), а не только когда открыт каркас.
+applyTheme(readTheme())
 
 export function AppShell({ active, launcher = true, layout = 'card', sidebar = 'collapsed', children }: AppShellProps) {
   const { person, role } = useSession()
@@ -51,14 +64,31 @@ export function AppShell({ active, launcher = true, layout = 'card', sidebar = '
   const people = useStore((st) => st.people)
   const notifications = useStore((st) => st.notifications)
   const [pref, setPref] = useState(readPref)
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.themePref ?? 'system')
-  const expanded = (pref ?? sidebar) === 'expanded'
+  const [theme, setTheme] = useState(readTheme)
+  const pinned = (pref ?? sidebar) === 'expanded'
+  const [hover, setHover] = useState(false)
+  const hoverTimer = useRef<number | undefined>(undefined)
+  const hoverOn = () => {
+    window.clearTimeout(hoverTimer.current)
+    hoverTimer.current = window.setTimeout(() => setHover(true), 120)
+  }
+  const hoverOff = () => {
+    window.clearTimeout(hoverTimer.current)
+    setHover(false)
+  }
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), [])
 
   useEffect(() => {
     applyTheme(theme)
+    try {
+      localStorage.setItem(THEME, theme)
+    } catch {
+      /* только на эту сессию */
+    }
   }, [theme])
 
   const toggle = (next: 'collapsed' | 'expanded') => {
+    hoverOff()
     setPref(next)
     try {
       localStorage.setItem(PREF, next)
@@ -71,66 +101,71 @@ export function AppShell({ active, launcher = true, layout = 'card', sidebar = '
   const waiting = tasks.filter((t) => myIds.has(t.ownerId) && (t.status === 'on-approval' || t.status === 'done')).length
   const unread = notifications.filter((n) => n.to === person.id && !n.read).length
 
+  const renderSidebar = (expanded: boolean, className: string) => (
+      <Sidebar
+        className={className}
+        state={expanded ? 'expanded' : 'collapsed-compact'}
+        title="Magic KPI"
+        subtitle="ver. 1.0"
+        headerAction={
+          !expanded
+            ? { 'aria-label': 'Закрепить меню открытым', onClick: () => toggle('expanded') }
+            : pinned
+              ? { icon: 'panel', 'aria-label': 'Свернуть меню', onClick: () => toggle('collapsed') }
+              : { icon: 'panel', 'aria-label': 'Закрепить меню открытым', onClick: () => toggle('expanded') }
+        }
+        cta={false}
+        activeType="active-neutral"
+        value={active}
+        onChange={(v) => ROUTES[v] && navigate(ROUTES[v])}
+        sections={[
+          {
+            items: [
+              { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai' },
+              { value: 'matrix', label: 'Моя матрица', icon: 'pie-chart' },
+              ...(role === 'manager'
+                ? [
+                    { value: 'team', label: 'Сотрудники', icon: 'users' },
+                    expanded
+                      ? { value: 'tasks', label: 'Задачи', icon: 'list', tag: waiting ? String(waiting) : undefined }
+                      : { value: 'tasks', label: 'Задачи', icon: 'list', badge: waiting ? <NavDot label={`Ждут решения: ${waiting}`} /> : undefined },
+                  ]
+                : []),
+            ],
+          },
+        ]}
+        bottomItems={[
+          { value: 'settings', label: 'Настройки', icon: 'settings', disabled: true },
+          { value: 'help', label: 'Помощь', icon: 'help', disabled: true },
+          expanded
+            ? { value: 'notifications', label: 'Уведомления', icon: 'notification', tag: unread ? String(unread) : undefined, onClick: () => setQuery({ notifications: '1' }) }
+            : {
+                value: 'notifications',
+                label: 'Уведомления',
+                icon: 'notification',
+                badge: unread ? <NavDot label={`Непрочитанных: ${unread}`} /> : undefined,
+                onClick: () => setQuery({ notifications: '1' }),
+              },
+          { value: 'logout', label: 'Выйти', icon: 'logout', onClick: () => (logout(), navigate('/login')) },
+        ]}
+        profile={{ name: person.name, subtitle: person.role, initials: person.initials, icon: expanded ? 'chevron-right' : undefined }}
+        showProfile
+        onProfileClick={() => navigate('/matrix')}
+        themes={expanded ? undefined : false}
+        theme={theme}
+        onThemeChange={setTheme}
+      />
+  )
+
   return (
     <div className={`${s.root} ${layout === 'panels' ? s.panels : ''}`}>
-      <div className={s.nav}>
-        <Sidebar
-          className={s.sidebar}
-          state={expanded ? 'expanded' : 'collapsed-compact'}
-          title="Magic KPI"
-          subtitle="ver. 1.0"
-          headerAction={
-            expanded
-              ? { icon: 'panel', 'aria-label': 'Свернуть меню', onClick: () => toggle('collapsed') }
-              : { 'aria-label': 'Развернуть меню', onClick: () => toggle('expanded') }
-          }
-          cta={false}
-          activeType="active-neutral"
-          value={active}
-          onChange={(v) => ROUTES[v] && navigate(ROUTES[v])}
-          sections={[
-            {
-              items: [
-                { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai' },
-                { value: 'matrix', label: 'Моя матрица', icon: 'pie-chart' },
-                ...(role === 'manager'
-                  ? [
-                      { value: 'team', label: 'Сотрудники', icon: 'users' },
-                      expanded
-                        ? { value: 'tasks', label: 'Задачи', icon: 'list', tag: waiting ? String(waiting) : undefined }
-                        : { value: 'tasks', label: 'Задачи', icon: 'list', badge: waiting ? <NavDot label={`Ждут решения: ${waiting}`} /> : undefined },
-                    ]
-                  : []),
-              ],
-            },
-          ]}
-          bottomItems={
-            expanded
-              ? [
-                  { value: 'settings', label: 'Настройки', icon: 'settings', disabled: true },
-                  { value: 'help', label: 'Помощь', icon: 'help', disabled: true },
-                  { value: 'notifications', label: 'Уведомления', icon: 'notification', tag: unread ? String(unread) : undefined, onClick: () => setQuery({ notifications: '1' }) },
-                  { value: 'logout', label: 'Выйти', icon: 'logout', onClick: () => (logout(), navigate('/login')) },
-                ]
-              : [
-                  {
-                    value: 'notifications',
-                    label: 'Уведомления',
-                    icon: 'notification',
-                    badge: unread ? <NavDot label={`Непрочитанных: ${unread}`} /> : undefined,
-                    onClick: () => setQuery({ notifications: '1' }),
-                  },
-                ]
-          }
-          profile={{ name: person.name, subtitle: person.role, initials: person.initials, icon: expanded ? 'edit-note' : undefined }}
-          onProfileClick={() => navigate('/matrix')}
-          themes={expanded ? undefined : false}
-          theme={theme}
-          onThemeChange={(v) => {
-            document.documentElement.dataset.themePref = v
-            setTheme(v)
-          }}
-        />
+      <div className={`${s.nav} ${!pinned && hover ? s.navHover : ''}`} onMouseEnter={pinned ? undefined : hoverOn} onMouseLeave={pinned ? undefined : hoverOff}>
+        {renderSidebar(pinned, s.sidebar)}
+        {!pinned && hover && (
+          <div className={s.hoverLayer}>
+            {renderSidebar(true, s.sidebarFloating)}
+          </div>
+        )}
       </div>
       <main className={s.main}>{children}</main>
       {launcher && <KipiLauncher className={s.launcher} onClick={() => navigate('/kipi')} />}

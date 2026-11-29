@@ -139,7 +139,7 @@ export function Tasks() {
           )}
           {selected.length > 0 && owner && (
             <BatchBar
-              className={`${s.fill} ${s.batch}`}
+              className={s.batch}
               count={`Выбрано ${selected.length} у ${genitive(owner.name)}`}
               clearAction={{ label: 'Снять выбор', onClick: () => setQuery({ sel: null }, { replace: true }) }}
               primaryAction={{ label: 'Сменить статус', onClick: () => setQuery({ batch: '1' }) }}

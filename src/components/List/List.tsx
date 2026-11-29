@@ -63,6 +63,8 @@ export interface ListProps extends HTMLAttributes<HTMLDivElement> {
   image?: string
   /** Размер картинки: Lead-item-sm · md · lg. */
   imageSize?: ListImageSize
+  /** Свой элемент слева вместо картинки (например, Avatar с инициалами). */
+  lead?: ReactNode
   /** ↪ Primary-text. */
   children?: ReactNode
   /** ↪ Secondary-text — рядом с Primary («• Secondary»). */
@@ -98,6 +100,7 @@ export function List({
   leftIcon,
   image,
   imageSize = 'md',
+  lead,
   children,
   secondaryText,
   tag,
@@ -116,7 +119,7 @@ export function List({
 }: ListProps) {
   const nested = NESTED[size]
   const [primaryClass, secondaryClass, descClass] = TEXT_CLASS[size]
-  const hasLeft = Boolean(leftIcon || image)
+  const hasLeft = Boolean(leftIcon || image || lead)
   const hasTrail = trailText != null || trailSecondaryText != null || trailDescription != null
   const hasRight = Boolean(rightIcons?.length || tags?.length || iconButton || button)
 
@@ -132,6 +135,7 @@ export function List({
         <span className={styles.left}>
           {leftIcon && <Icon name={leftIcon} className={styles.leftIcon} />}
           {image && <img className={[styles.image, styles[`image-${imageSize}`]].join(' ')} src={image} alt="" />}
+          {!image && lead}
         </span>
       )}
 

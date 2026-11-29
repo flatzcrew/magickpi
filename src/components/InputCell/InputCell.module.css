@@ -146,6 +146,22 @@
 .left {
   gap: var(--cell-left-gap);
 }
+/* Правая иконка-кнопка (onRightIconClick): без своей рамки и фона, цвет иконки как у слота. */
+.rightButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+.rightButton:focus-visible {
+  outline: none;
+  box-shadow: var(--pressed-primary);
+}
+.rightButton:disabled {
+  cursor: default;
+}
 .image {
   width: var(--cell-image);
   height: var(--cell-image);

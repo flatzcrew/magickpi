@@ -75,10 +75,11 @@
   cursor: pointer;
 }
 
-/* BatchBar прилипает к низу экрана, пока есть выбор. */
+/* BatchBar прилипает к низу экрана, пока есть выбор; ширина мастера 720 (как на матрице), не под KipiLauncher (правки 2026-11-29). */
 .batch {
   position: sticky;
   bottom: var(--space-7xl);
+  max-width: 100%;
 }
 
 .empty {

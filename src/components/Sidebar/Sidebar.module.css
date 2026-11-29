@@ -184,7 +184,8 @@
   gap: var(--space-md);
   padding: var(--space-md);
   border-radius: var(--radius-3xl);
-  background: var(--surface-special-dark-s0-light-s1);
+  /* Подложка нижнего блока — серая, как в макете (91:969); тёмная тема — на ступень светлее фона. */
+  background: var(--surface-special-light-s2-dark-s3);
   backdrop-filter: var(--blur-8);
 }
 .bottomCard .profile {
@@ -211,7 +212,7 @@
   gap: var(--space-sm);
   padding: var(--space-xs);
   border-radius: var(--radius-small-component-2xl);
-  background: var(--surface-special-light-s2-dark-s3);
+  background: var(--surface-special-light-s3-dark-s4);
 }
 .collapsed-compact .theme {
   justify-content: center;
@@ -333,4 +334,18 @@
   width: 100%;
   gap: var(--space-3xl);
   padding: var(--space-3xl) var(--space-zero) var(--space-7xl);
+}
+
+/* Свёрнутая: аватар профиля — кнопка (переход в профиль), сверху нижнего блока, как в развёрнутой. */
+.cProfile {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: var(--radius-round);
+  cursor: pointer;
+}
+.cProfile:focus-visible {
+  outline: 2px solid var(--outline-primary-high-em);
+  outline-offset: 2px;
 }

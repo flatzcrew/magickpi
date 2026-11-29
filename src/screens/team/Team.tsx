@@ -69,7 +69,7 @@ function EmployeeMatrix({ person, tab }: { person: Person; tab: 'kpi' | 'smart' 
       title="Матрица сотрудника"
       header={
         <>
-          <EmployeeHeader className={s.card} name={person.name} role={person.role} initials={person.initials} showInfo onClick={() => navigate(`/team/${person.id}`)} />
+          <EmployeeHeader className={s.card} name={person.name} role={person.role} initials={person.initials} showInfo infoIcon="chevron-right" onClick={() => navigate(`/team/${person.id}`)} />
           <MonthProgress className={s.card} status={r?.status ?? 'nodata'} value={step} label="Месячный прогресс" valueText={r ? fmtPct(r.result) : '—'} period={period.label.toLowerCase()} />
           <Switcher
             size="lg"

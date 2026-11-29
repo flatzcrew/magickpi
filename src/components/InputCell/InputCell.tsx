@@ -50,6 +50,10 @@ export interface InputCellProps extends Omit<InputHTMLAttributes<HTMLInputElemen
   leftIcon?: string
   /** ↪ Right-icon + → Select-right-icon */
   rightIcon?: string
+  /** Клик по правой иконке (например, показать пароль): иконка становится кнопкой. */
+  onRightIconClick?: MouseEventHandler<HTMLButtonElement>
+  /** Подпись кнопки правой иконки (скринридер, подсказка). */
+  rightIconLabel?: string
   /** ↪ 🏞️ Image — src круглой картинки слева. */
   image?: string
   /** default-with-button: текст кнопки (Button tertiary). */
@@ -70,6 +74,8 @@ export function InputCell({
   secondaryText,
   leftIcon,
   rightIcon,
+  onRightIconClick,
+  rightIconLabel,
   image,
   buttonText = 'Отправить',
   onButtonClick,
@@ -113,11 +119,23 @@ export function InputCell({
           <span className={[styles.secondaryText, secondaryClass].join(' ')}>{secondaryText}</span>
         )}
       </span>
-      {rightIcon && (
-        <span className={styles.right}>
-          <Icon name={rightIcon} />
-        </span>
-      )}
+      {rightIcon &&
+        (onRightIconClick ? (
+          <button
+            type="button"
+            className={[styles.right, styles.rightButton].join(' ')}
+            aria-label={rightIconLabel}
+            title={rightIconLabel}
+            disabled={isDisabled}
+            onClick={onRightIconClick}
+          >
+            <Icon name={rightIcon} />
+          </button>
+        ) : (
+          <span className={styles.right}>
+            <Icon name={rightIcon} />
+          </span>
+        ))}
       {type === 'default-with-button' && (
         <span className={styles.buttonGroup}>
           <Button type="tertiary" size={BUTTON_SIZE[size]} disabled={isDisabled} onClick={onButtonClick}>

@@ -270,19 +270,22 @@ export function Sidebar({
           </div>
         </div>
         <div className={styles.cBottom}>
+          {/* Порядок как в развёрнутом: профиль сверху нижнего блока, под ним пункты. */}
+          {showProfile && profile && (
+            <button
+              type="button"
+              className={styles.cProfile}
+              aria-label={typeof profile.name === 'string' ? profile.name : 'Профиль'}
+              title={typeof profile.name === 'string' ? profile.name : undefined}
+              onClick={onProfileClick}
+            >
+              <Avatar type={profile.src ? 'image' : 'text'} size="md" src={profile.src} initials={profile.initials} />
+            </button>
+          )}
           {bottomItems.length > 0 && (
             <div className={styles.cSection}>
               <div className={styles.cNav}>{bottomItems.map((it) => compactItem(it, false))}</div>
             </div>
-          )}
-          {showProfile && profile && (
-            <Avatar
-              type={profile.src ? 'image' : 'text'}
-              size="md"
-              src={profile.src}
-              initials={profile.initials}
-              onClick={onProfileClick}
-            />
           )}
         </div>
       </nav>
@@ -313,6 +316,7 @@ export function Sidebar({
               size="md"
               image={profile.src}
               imageSize="lg"
+              lead={!profile.src && profile.initials ? <Avatar type="text" size="sm" initials={profile.initials} /> : undefined}
               description={profile.subtitle}
               rightIcons={profile.icon ? [profile.icon] : undefined}
               className={styles.profile}

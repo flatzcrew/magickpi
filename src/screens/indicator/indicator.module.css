@@ -21,3 +21,23 @@
 .kind {
   flex: none;
 }
+
+/* Ручной ввод (KpiEdit): вес, план, факт столбцом, шаг Space/3xl. */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
+}
+
+/* Шапка карточки: статус слева, «Изменить» справа. */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}
+
+/* Приложенные файлы в карточке — только просмотр: кнопку удаления FileItem прячем. */
+.fileRo button {
+  display: none;
+}

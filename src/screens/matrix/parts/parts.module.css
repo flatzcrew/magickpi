@@ -122,3 +122,10 @@
 .clickable {
   cursor: pointer;
 }
+
+/* Плашка выбора (BatchBar 720) липнет к низу экрана, пока есть выбор (правки 2026-11-29). */
+.sticky {
+  position: sticky;
+  bottom: var(--space-7xl);
+  max-width: 100%;
+}

@@ -42,6 +42,8 @@ export interface KpiItem {
   log: KpiLogEntry[]
   /** Показатель «SMART-задачи»: факт считается из закрытых задач. */
   smart?: boolean
+  /** Файлы, приложенные при ручном вводе (правки 2026-11-29). */
+  files?: TaskFile[]
 }
 
 export interface KpiGroup {
