@@ -185,7 +185,7 @@ export function MatrixSmart({ personId }: { personId: string }) {
       }
       actions={
         canCreate && (
-          <Button type="primary" size="lg" onClick={() => setQuery(manage ? { create: '1', to: 'one', who: personId } : role === 'manager' ? { create: '1', self: '1' } : { create: '1' })}>
+          <Button type="primary-gradient" size="lg" onClick={() => setQuery(manage ? { create: '1', to: 'one', who: personId } : role === 'manager' ? { create: '1', self: '1' } : { create: '1' })}>
             Создать задачу
           </Button>
         )

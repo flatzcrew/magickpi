@@ -37,11 +37,8 @@ export function ScreenIndex() {
           <Button type="secondary" size="md" onClick={() => open({ role: 'employee', route: '/kipi' } as ScreenEntry)}>
             Войти сотрудником
           </Button>
-          <Button type="secondary" size="md" onClick={() => (enterOnboarding('manager'), navigate('/kipi'))}>
+          <Button type="secondary" size="md" onClick={() => (enterOnboarding(), navigate('/kipi'))}>
             Онбординг руководителя
-          </Button>
-          <Button type="secondary" size="md" onClick={() => (enterOnboarding('employee'), navigate('/kipi'))}>
-            Онбординг сотрудника
           </Button>
           <ToggleLabel size="md" checked={fail1c} onChange={toggleFail1c} description="Действия не проходят: ошибки, «Повторить», «Изменено N из M»">
             Сбой 1С

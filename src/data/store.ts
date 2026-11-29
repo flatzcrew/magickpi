@@ -98,9 +98,9 @@ export function enterAs(role: Role | undefined) {
   set({ session: account ? { personId: account.personId, role: account.role } : null })
 }
 
-/** Индекс: войти учёткой онбординга (каждый вход — первый). */
-export function enterOnboarding(role: Role) {
-  const account = ACCOUNTS.find((a) => a.role === role && a.onboarding)!
+/** Индекс: войти учёткой онбординга руководителя (каждый вход — первый). */
+export function enterOnboarding() {
+  const account = ACCOUNTS.find((a) => a.onboarding)!
   set({ session: { personId: account.personId, role: account.role, onboarding: true, tourStep: 0 } })
 }
 

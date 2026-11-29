@@ -66,6 +66,7 @@ function EmployeeMatrix({ person, tab }: { person: Person; tab: 'kpi' | 'smart' 
 
   return (
     <Panel
+      tour="team-employee"
       title="Матрица сотрудника"
       header={
         <>

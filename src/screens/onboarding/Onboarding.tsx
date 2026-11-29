@@ -1,15 +1,15 @@
 /*
  * Онбординг Кипи при первом входе (F-67, flows/first-login.mmd). Гипотеза: кадра в Figma нет — собрано 2026-11-29.
  * Экран затемнён (Overlay/med-em), нужный блок интерфейса подсвечен «окном» вне затемнения, рядом Кипи с облаком-текстом.
- * Шаги под роль: руководителю — Кипи, сводка решений, меню, сотрудники, задачи, своя матрица; сотруднику — матрица,
- * показатели, SMART-задачи, чат. Каждый шаг сам открывает нужный экран. «Пропустить» и Esc — завершить сразу.
- * Запускается учётками novichok.ruk / novichok.sotr (каждый вход — первый) и с индекса. Тексты — content/strings.md, onboarding.*.
+ * Пример для руководителя (согласовано 2026-11-30): Кипи, сводка решений, меню, затем подсказки по разделам —
+ * сотрудники и карточка сотрудника, очереди задач и действия в них, создание задачи, матрица сотрудника, своя матрица.
+ * Каждый шаг сам открывает нужный экран. «Пропустить» и Esc — завершить сразу.
+ * Запускается учёткой novichok (руководитель, каждый вход — первый) и с индекса. Тексты — content/strings.md, onboarding.*.
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Button, KipiAvatar, PageIndicator } from '../../components'
 import { finishOnboarding, setTourStep, useStore } from '../../data/store'
-import type { Role } from '../../data/types'
 import { navigate, useRoute } from '../../router'
 import { useSession } from '../shell/session'
 import s from './onboarding.module.css'
@@ -22,26 +22,22 @@ interface Step {
   text: string
 }
 
-const steps = (role: Role, firstName: string): Step[] =>
-  role === 'manager'
-    ? [
-        { route: '/kipi', title: `Привет, ${firstName}! Я Кипи`, text: 'Я помогу разобраться в портале KPI: покажу, где команда, задачи и ваша матрица. Это займёт минуту.' },
-        { route: '/kipi', target: 'kipi-chat', title: 'Спросите меня', text: 'Кто в красной зоне, какие задачи ждут согласования, как считается результат — отвечу по данным из 1С и дам ссылку.' },
-        { route: '/kipi', target: 'kipi-side', title: 'Ждёт вашего решения', text: 'Сводка на сегодня: задачи на согласовании, задачи к закрытию и сотрудники в красной зоне. Нажмите на плашку — откроется нужный список.' },
-        { route: '/kipi', target: 'menu', title: 'Меню', text: 'Отсюда — в свою матрицу, к сотрудникам и задачам. Наведите на меню, чтобы раскрыть его, или закрепите кнопкой у логотипа.' },
-        { route: '/team', target: 'team-list', title: 'Сотрудники', text: 'Вся команда с результатом месяца. Выберите сотрудника — откроется его матрица: там согласуют задачи и ставят оценку.' },
-        { route: '/tasks', target: 'tasks', title: 'Задачи', text: 'Две очереди: на согласовании и ждут закрытия. Отметьте несколько задач одного сотрудника — и смените статус разом.' },
-        { route: '/matrix', target: 'matrix-result', title: 'Ваша матрица', text: 'Ваш результат за месяц. Ниже — показатели: нажмите на строку KPI, чтобы увидеть расчёт и внести показатели.' },
-        { route: '/kipi', title: 'Готово!', text: 'Если что-то забудете — спросите меня в чате. Я всегда здесь.' },
-      ]
-    : [
-        { route: '/matrix', title: `Привет, ${firstName}! Я Кипи`, text: 'Покажу, где ваш результат, показатели и задачи. Это займёт минуту.' },
-        { route: '/matrix', target: 'matrix-result', title: 'Результат месяца', text: 'Итог по всем KPI с учётом весов. Ниже 80% — красная зона, от 100% — план выполнен.' },
-        { route: '/matrix', target: 'matrix-kpi', title: 'Месячный KPI', text: 'Нажмите на показатель — увидите план, факт и шкалу расчёта. Если факт не пришёл из 1С, внесите его сами и приложите файл.' },
-        { route: '/matrix', target: 'matrix-smart', title: 'SMART-задачи', text: 'Ставьте себе задачи на месяц — руководитель их согласует. Сделали — закройте задачу и укажите факт.' },
-        { route: '/kipi', target: 'kipi-chat', title: 'Спросите меня', text: 'Как считается результат, какие задачи закрыть — отвечу по вашим данным.' },
-        { route: '/kipi', title: 'Готово!', text: 'Если что-то забудете — спросите меня в чате. Я всегда здесь.' },
-      ]
+/** Шаги онбординга руководителя: знакомство, Кипи, меню и подсказки по каждому разделу на живых экранах. */
+const steps = (firstName: string): Step[] => [
+  { route: '/kipi', title: `Привет, ${firstName}! Я Кипи`, text: 'Я помогу разобраться в портале KPI: пройдём по разделам — команда, задачи, матрицы. Это займёт пару минут.' },
+  { route: '/kipi', target: 'kipi-chat', title: 'Спросите меня', text: 'Кто в красной зоне, какие задачи ждут согласования, как считается результат — отвечу по данным из 1С и дам ссылку.' },
+  { route: '/kipi', target: 'kipi-side', title: 'Ждёт вашего решения', text: 'Сводка на сегодня: задачи на согласовании, к закрытию и сотрудники в красной зоне. Нажмите на плашку — откроется нужный список.' },
+  { route: '/kipi', target: 'menu', title: 'Меню', text: 'Отсюда — в свою матрицу, к сотрудникам и задачам. Наведите на меню, чтобы раскрыть его, или закрепите кнопкой у логотипа.' },
+  { route: '/team', target: 'team-list', title: 'Сотрудники', text: 'Вся команда с результатом месяца и статусом. Красные — ниже 80%. Найдите человека поиском или выберите в списке.' },
+  { route: '/team?emp=sidorov', target: 'team-employee', title: 'Карточка сотрудника', text: 'Прогресс месяца, KPI и SMART-задачи. Согласуйте задачи прямо отсюда, а стрелка в шапке откроет полную матрицу.' },
+  { route: '/tasks', target: 'tasks-queues', title: 'Две очереди задач', text: '«На согласовании» — новые задачи сотрудников. «Ждут закрытия» — выполненные, по ним нужно решение: по плану или по факту.' },
+  { route: '/tasks', target: 'tasks-group', title: 'Задачи по сотрудникам', text: 'Согласуйте или отклоните задачу кнопкой в строке. Отметьте несколько задач одного сотрудника — внизу появится плашка, смените статус разом.' },
+  { route: '/tasks', target: 'tasks-create', title: 'Новая задача', text: 'Поставьте задачу одному или сразу нескольким сотрудникам. Ваша задача сразу в работе — согласование не нужно.' },
+  { route: '/team/sidorov', target: 'matrix-kpi', title: 'Матрица сотрудника', text: 'Показатели месяца с весом, планом и фактом. Нажмите на строку — увидите расчёт и сможете внести показатели. Оценку ставят по каждой группе KPI.' },
+  { route: '/team/sidorov', target: 'matrix-smart', title: 'SMART-задачи сотрудника', text: 'Согласуйте, отклоните или закройте задачи. Видно, сколько плана группы уже распределено по задачам.' },
+  { route: '/matrix', target: 'matrix-result', title: 'Ваша матрица', text: 'Ваш собственный результат за месяц и показатели — так же, как у сотрудников.' },
+  { route: '/kipi', title: 'Готово!', text: 'Если что-то забудете — спросите меня в чате. Я всегда здесь.' },
+]
 
 interface Box {
   top: number
@@ -79,6 +75,11 @@ function place(hole: Box | null, card: { w: number; h: number }): CSSProperties 
   if (below + card.h <= vh - EDGE) return { top: below, left: clampLeft(hole.left) }
   const above = hole.top - GAP - card.h
   if (above >= EDGE) return { top: above, left: clampLeft(hole.left) }
+  // Почти помещается сбоку — ставим на сторону, где места больше, с небольшим заходом на край подсветки
+  const spaceRight = vw - (hole.left + hole.width) - GAP - EDGE
+  const spaceLeft = hole.left - GAP - EDGE
+  if (Math.max(spaceRight, spaceLeft) >= card.w * 0.8)
+    return spaceRight >= spaceLeft ? { top: clampTop(hole.top), left: vw - card.w - EDGE } : { top: clampTop(hole.top), left: EDGE }
   return { top: vh - card.h - EDGE, left: vw - card.w - EDGE }
 }
 
@@ -88,9 +89,10 @@ export function Onboarding() {
 }
 
 function Tour() {
-  const { person, role } = useSession()
-  const { path } = useRoute()
-  const list = steps(role, person.name.split(' ')[0])
+  const { person } = useSession()
+  // Шаг может открывать экран с параметрами (?emp=…) — сравниваем путь вместе с ними
+  const { href: path } = useRoute()
+  const list = steps(person.name.split(' ')[0])
   const stored = useStore((st) => st.session?.tourStep ?? 0)
   const i = Math.min(stored, list.length - 1)
   const setI = (next: number | ((x: number) => number)) => setTourStep(typeof next === 'function' ? next(i) : next)

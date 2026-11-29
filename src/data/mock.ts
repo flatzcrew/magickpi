@@ -8,9 +8,8 @@ import type { Account, Assessment, KpiGroup, Matrix, Notification, Person, Perio
 export const ACCOUNTS: Account[] = [
   { login: 'smirnov.a', password: 'kpi-demo', personId: 'smirnov', role: 'manager' },
   { login: 'sidorov.p', password: 'kpi-demo', personId: 'sidorov', role: 'employee' },
-  // Онбординг Кипи: каждый вход — как первый (те же люди и данные, что у учёток выше)
-  { login: 'novichok.ruk', password: 'kpi-demo', personId: 'smirnov', role: 'manager', onboarding: true },
-  { login: 'novichok.sotr', password: 'kpi-demo', personId: 'sidorov', role: 'employee', onboarding: true },
+  // Онбординг Кипи: руководитель, каждый вход — как первый (тот же человек и данные, что у smirnov.a)
+  { login: 'novichok', password: 'kpi-demo', personId: 'smirnov', role: 'manager', onboarding: true },
 ]
 
 export const PEOPLE: Person[] = [

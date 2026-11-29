@@ -25,7 +25,7 @@ function genitive(name: string) {
     .join(' ')
 }
 
-function TaskGroup({ person, tasks, queue, sel, onSel }: { person: Person; tasks: Task[]; queue: 'approval' | 'close'; sel: string[]; onSel: (ids: string[]) => void }) {
+function TaskGroup({ person, tasks, queue, sel, onSel, tour }: { person: Person; tasks: Task[]; queue: 'approval' | 'close'; sel: string[]; onSel: (ids: string[]) => void; tour?: string }) {
   const [busy, setBusy] = useState<string | null>(null)
   const ids = tasks.map((t) => t.id)
   const mineSel = sel.filter((id) => ids.includes(id))
@@ -40,7 +40,7 @@ function TaskGroup({ person, tasks, queue, sel, onSel }: { person: Person; tasks
     }
   }
   return (
-    <section className={s.group}>
+    <section className={s.group} data-tour={tour}>
       <EmployeeGroupHeader
         className={s.fill}
         name={person.name}
@@ -107,12 +107,13 @@ export function Tasks() {
       <div className={s.page}>
         <header className={s.header}>
           <h1 className={`${s.title} ui-heading-4-bold`}>Задачи</h1>
-          <Button type="secondary" size="lg" onClick={() => setQuery({ create: '1', to: 'one' })}>
+          <Button type="secondary" size="lg" data-tour="tasks-create" onClick={() => setQuery({ create: '1', to: 'one' })}>
             Создать задачу
           </Button>
         </header>
         <div className={s.body} data-tour="tasks">
           <Switcher
+            data-tour="tasks-queues"
             size="md"
             className={s.switcher}
             value={queue}
@@ -124,8 +125,8 @@ export function Tasks() {
           />
           {groups.length ? (
             <div className={s.groups}>
-              {groups.map((g) => (
-                <TaskGroup key={g.person.id} person={g.person} tasks={g.tasks} queue={queue} sel={sel} onSel={onSel} />
+              {groups.map((g, gi) => (
+                <TaskGroup tour={gi === 0 ? 'tasks-group' : undefined} key={g.person.id} person={g.person} tasks={g.tasks} queue={queue} sel={sel} onSel={onSel} />
               ))}
             </div>
           ) : (
