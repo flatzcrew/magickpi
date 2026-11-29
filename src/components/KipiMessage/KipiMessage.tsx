@@ -23,6 +23,8 @@ export interface KipiMessageProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   text?: ReactNode
   /** Author=user: картинка Avatar (Type=image). */
   avatarSrc?: string
+  /** Author=user: инициалы, если фото нет (Avatar Type=text). */
+  avatarInitials?: string
 }
 
 export function KipiMessage({
@@ -30,6 +32,7 @@ export function KipiMessage({
   state = 'default',
   text = 'Добрый день, Андрей! За ноябрь у команды 8 задач ждут вашего решения. С чего начнём?',
   avatarSrc,
+  avatarInitials,
   className,
   ...rest
 }: KipiMessageProps) {
@@ -55,7 +58,12 @@ export function KipiMessage({
           )}
         </p>
       </div>
-      {!isKipi && <Avatar type="image" size="sm" src={avatarSrc} className={styles.avatar} />}
+      {!isKipi &&
+        (!avatarSrc && avatarInitials ? (
+          <Avatar type="text" size="sm" initials={avatarInitials} className={styles.avatar} />
+        ) : (
+          <Avatar type="image" size="sm" src={avatarSrc} className={styles.avatar} />
+        ))}
     </div>
   )
 }

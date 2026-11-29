@@ -166,7 +166,7 @@ export function Home() {
       <Panel title="Ассистент Кипи" summary="Ваш личный помощник на портале" width="55%" className={s.chat}>
         <div className={s.feed} ref={feed} aria-live="polite">
           {lines.map((l) => (
-            <KipiMessage key={l.id} author={l.author} state={l.state} text={l.text} />
+            <KipiMessage key={l.id} author={l.author} state={l.state} text={l.text} avatarInitials={person.initials} />
           ))}
         </div>
         <div className={s.bottom}>
