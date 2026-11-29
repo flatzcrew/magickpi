@@ -1,17 +1,20 @@
 /*
  * Окна поверх экранов:
- *  SCR-08 · Смена статуса — Screen/BatchStatus (216:5413), поверх «Задач».
- *  SCR-09 · Оценка за месяц — Screen/Assessment (234:7169), поверх матрицы.
- *  SCR-10 · Выбор периода — Screen/PeriodPicker (238:7803), Datepicker под месяцем матрицы.
- *  SCR-11 · Уведомления — Screen/Notifications (239:8383), панель поверх «Задач».
- * Статика: значения из макетов, кнопки и выбор не работают.
+ *  SCR-14 · Отклонить задачу (245:11508) — ?reject=ID, причина обязательна (REQ-60).
+ *  SCR-08 · Смена статуса (216:5413) — ?batch=1&sel=ID,ID; статусы — только допустимые для всех выбранных (FLOW-05).
+ *  SCR-09 · Оценка за месяц (234:7169) — ?assess=1 на матрице подчинённого.
+ *  SCR-11 · Уведомления (239:8383) — ?notifications=1.
  */
+import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { Button, Datepicker, Icon, InfoNote, InputField, Modal, NotificationItem, Radio, RadioLabel, TaskStatus } from '../../components'
+import { Button, ButtonDanger, Icon, InfoNote, InputField, KipiAvatar, Modal, NotificationItem, Radio, RadioLabel, TaskStatus } from '../../components'
 import type { TaskStatusStatus } from '../../components'
-import { Matrix } from '../matrix/Matrix'
-import { Tasks, TasksBackdrop } from '../tasks/Tasks'
-import { OverlayPanel, PanelSection } from '../shell/OverlayPanel'
+import { MARKS } from '../../data/calc'
+import { TODAY } from '../../data/mock'
+import { allowedStatuses, assess, markAllRead, readNotification, setStatus, statusText, useStore } from '../../data/store'
+import { closeOverlay, navigate, useRoute } from '../../router'
+import { OverlayPanel, PanelSection, useEscape } from '../shell/OverlayPanel'
+import { usePeriod, useSession } from '../shell/session'
 import s from './dialogs.module.css'
 
 /** Поле только для чтения (Сотрудник / Месяц): иконка, подпись caption, значение body-2 на Surface/s2. Локальная композиция. */
@@ -27,27 +30,77 @@ function ReadField({ icon, label, value }: { icon: string; label: string; value:
   )
 }
 
-const actions = (primary: string): { children: ReactNode } => ({
-  children: (
+function Actions({ primary, onPrimary, onCancel, busy, disabled, danger }: { primary: string; onPrimary: () => void; onCancel: () => void; busy?: boolean; disabled?: boolean; danger?: boolean }) {
+  const P = danger ? ButtonDanger : Button
+  return (
     <>
-      <Button type="tertiary" size="md">
+      <Button type="tertiary" size="md" onClick={onCancel}>
         Отмена
       </Button>
-      <Button type="primary-gradient" size="md">
-        {primary}
-      </Button>
+      <P type="primary-gradient" size="md" onClick={onPrimary} disabled={busy || disabled}>
+        {busy ? 'Отправляем…' : primary}
+      </P>
     </>
-  ),
-})
+  )
+}
 
-/* onClose — пустой: ModalHeader рисует крестик только при обработчике; поведения нет. */
-const header = (heading: string, description: string) => ({ heading, description, headingSize: 'lg' as const, onClose: () => {} })
+function Dialog({ heading, description, onClose, actions, children }: { heading: string; description?: string; onClose: () => void; actions: ReactNode; children: ReactNode }) {
+  useEscape(onClose)
+  return (
+    <Modal size="large" onClose={onClose} header={{ heading, description, headingSize: 'lg', onClose }} actions={{ children: actions }}>
+      <div className={s.body}>{children}</div>
+    </Modal>
+  )
+}
+
+const REASON_MIN = 5
+const REASON_MAX = 300
+const reasonError = (v: string) => (v.trim().length < REASON_MIN ? 'Напишите причину — сотрудник увидит её в карточке задачи' : v.length > REASON_MAX ? `Не длиннее ${REASON_MAX} символов` : undefined)
+
+export function RejectModal({ id }: { id: string }) {
+  const tasks = useStore((st) => st.tasks)
+  const task = tasks.find((t) => t.id === id)
+  const [reason, setReason] = useState('')
+  const [touched, setTouched] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const close = () => closeOverlay('reject')
+  if (!task) return null
+  const err = touched ? reasonError(reason) : undefined
+  const submit = async () => {
+    setTouched(true)
+    if (reasonError(reason)) return
+    setBusy(true)
+    try {
+      await setStatus([task.id], 'rejected', reason.trim())
+      closeOverlay('reject', 'sel')
+    } catch {
+      /* тост */
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <Dialog heading="Отклонить задачу" onClose={close} actions={<Actions primary="Отклонить" danger onPrimary={submit} onCancel={close} busy={busy} />}>
+      <p className={`${s.muted} ui-body-1-normal`}>«{task.title}»</p>
+      <InputField
+        type="textarea"
+        inputLabel="Почему отклоняете"
+        placeholder="Сотрудник увидит этот текст в карточке задачи"
+        value={reason}
+        onChange={(e) => setReason(e.target.value)}
+        state={err ? 'danger' : undefined}
+        inputHint={err ?? `Отклонённую задачу не исправляют — сотрудник создаст новую · ${reason.length} / ${REASON_MAX}`}
+        autoFocus
+      />
+    </Dialog>
+  )
+}
 
 /** Вариант статуса: Radio + TaskStatus + пояснение. Локальная композиция (RadioLabel не принимает тег вместо подписи). */
-function StatusOption({ status, text, checked }: { status: TaskStatusStatus; text: string; checked?: boolean }) {
+function StatusOption({ status, text, checked, onSelect }: { status: TaskStatusStatus; text: string; checked: boolean; onSelect: () => void }) {
   return (
     <label className={s.option}>
-      <Radio size="md" defaultChecked={checked} name="status" />
+      <Radio size="md" checked={checked} onChange={onSelect} name="status" />
       <span className={s.optionText}>
         <TaskStatus status={status} />
         <span className={`${s.muted} ui-body-1-normal`}>{text}</span>
@@ -56,114 +109,196 @@ function StatusOption({ status, text, checked }: { status: TaskStatusStatus; tex
   )
 }
 
-export function BatchStatus() {
+const OPTION_TEXT: Partial<Record<TaskStatusStatus, string>> = {
+  'in-progress': 'Задача согласована или возвращена на доработку — сотрудник работает',
+  rejected: 'Отклонить задачу — сотрудник создаст новую',
+  'closed-plan': 'Закрыть по плану — в результат идёт план задачи',
+  'closed-fact': 'Закрыть по факту — в результат идёт факт сотрудника',
+}
+
+export function BatchStatusModal() {
+  const { query } = useRoute()
+  const tasks = useStore((st) => st.tasks)
+  const people = useStore((st) => st.people)
+  const ids = (query.get('sel') ?? '').split(',').filter(Boolean)
+  const chosen = tasks.filter((t) => ids.includes(t.id))
+  const allowed = allowedStatuses(chosen.map((t) => t.status))
+  const [status, setStatusValue] = useState<TaskStatusStatus | null>(null)
+  const [reason, setReason] = useState('')
+  const [busy, setBusy] = useState(false)
+  const close = () => closeOverlay('batch')
+  const current = status && allowed.includes(status) ? status : (allowed[0] ?? null)
+  const owners = [...new Set(chosen.map((t) => t.ownerId))].map((id) => people.find((p) => p.id === id)?.name ?? '')
+  const needReason = current === 'rejected'
+  const rErr = needReason ? reasonError(reason) : undefined
+
+  const submit = async () => {
+    if (!current || rErr) return
+    setBusy(true)
+    try {
+      await setStatus(chosen.map((t) => t.id), current, needReason ? reason.trim() : undefined)
+      closeOverlay('batch', 'sel')
+    } catch {
+      /* тост */
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
-    <>
-      <Tasks />
-      <Modal size="large" header={header('Смена статуса', 'Выберите новый статус для выбранных задач')} actions={actions('Перевести задачи')}>
-        <div className={s.body}>
-          <ReadField icon="user-filled" label="Сотрудник" value="Пётр Сидоров" />
-          <h3 className={`${s.subtitle} ui-body-2-semibold`}>Задачи</h3>
-          <div className={s.taskList}>
-            <div className={s.taskLine}>
-              <span className="ui-body-1-medium">Ввести 5 новых торговых точек в Заречном районе</span>
-              <TaskStatus status="on-approval" />
-            </div>
-            <div className={s.taskLine}>
-              <span className="ui-body-1-medium">Провести дегустацию в 3 магазинах сети</span>
-              <TaskStatus status="on-approval" />
-            </div>
+    <Dialog
+      heading="Смена статуса"
+      description="Выберите новый статус для выбранных задач"
+      onClose={close}
+      actions={<Actions primary={chosen.length > 1 ? 'Перевести задачи' : 'Перевести задачу'} onPrimary={submit} onCancel={close} busy={busy} disabled={!current || !!rErr} />}
+    >
+      <ReadField icon="user-filled" label={owners.length > 1 ? 'Сотрудники' : 'Сотрудник'} value={owners.join(', ') || '—'} />
+      <h3 className={`${s.subtitle} ui-body-2-semibold`}>Задачи</h3>
+      <div className={s.taskList}>
+        {chosen.map((t) => (
+          <div key={t.id} className={s.taskLine}>
+            <span className="ui-body-1-medium">{t.title}</span>
+            <TaskStatus status={t.status} />
           </div>
+        ))}
+        {!chosen.length && <InfoNote size="md">Задачи не выбраны — отметьте их в списке</InfoNote>}
+      </div>
+      {allowed.length > 0 ? (
+        <>
           <h3 className={`${s.subtitle} ui-body-2-semibold`}>Новый статус</h3>
-          <StatusOption status="in-progress" text="Задача согласована, сотрудник начинает работу" checked />
-          <StatusOption status="rejected" text="Отклонить задачу" />
+          {allowed.map((st) => (
+            <StatusOption key={st} status={st} text={OPTION_TEXT[st] ?? statusText(st)} checked={current === st} onSelect={() => setStatusValue(st)} />
+          ))}
+          {needReason && (
+            <InputField type="textarea" inputLabel="Почему отклоняете" value={reason} onChange={(e) => setReason(e.target.value)} state={reason && rErr ? 'danger' : undefined} inputHint={reason ? rErr : 'Сотрудник увидит этот текст в карточке задачи'} />
+          )}
+          {chosen.some((t) => t.status === 'on-approval') && (
+            <InfoNote state="warning" size="md">
+              Задачи на согласовании нельзя закрыть — сначала переведите их в работу
+            </InfoNote>
+          )}
+        </>
+      ) : (
+        chosen.length > 0 && (
           <InfoNote state="warning" size="md">
-            Задачи на согласовании нельзя закрыть — сначала переведите их в работу
+            У выбранных задач нет общего статуса: задачи на согласовании нельзя закрыть, а закрытые — менять. Выберите задачи в одном статусе
           </InfoNote>
-        </div>
-      </Modal>
-    </>
+        )
+      )}
+    </Dialog>
   )
 }
 
-const MARKS = ['+2 · Значительно превосходит ожидания', '+1 · Превосходит ожидания', '0 · Соответствует ожиданиям', '−1 · Частично соответствует', '−2 · Не соответствует']
+export function AssessmentModal({ personId }: { personId: string }) {
+  const people = useStore((st) => st.people)
+  const assessments = useStore((st) => st.assessments)
+  const period = usePeriod()
+  const existing = assessments.find((a) => a.personId === personId && a.period === period.id)
+  const [mark, setMark] = useState<number | null>(existing?.mark ?? null)
+  const [comment, setComment] = useState(existing?.comment ?? '')
+  const [touched, setTouched] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const close = () => closeOverlay('assess')
+  const person = people.find((p) => p.id === personId)
+  const cErr = comment.length > 500 ? 'Не длиннее 500 символов' : mark !== null && Math.abs(mark) === 2 && !comment.trim() ? 'Для оценки ±2 нужен комментарий' : undefined
 
-export function Assessment() {
+  const submit = async () => {
+    setTouched(true)
+    if (mark === null || cErr) return
+    setBusy(true)
+    try {
+      await assess(personId, period.id, mark, comment)
+      close()
+    } catch {
+      /* тост */
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
-    <>
-      <Matrix />
-      <Modal size="large" header={header('Оценка за месяц', 'Выберите какую оценку поставите сотруднику')} actions={actions('Сохранить')}>
-        <div className={s.body}>
-          <div className={s.readRow}>
-            <ReadField icon="user-filled" label="Сотрудник" value="Пётр Сидоров" />
-            <ReadField icon="calender-filled" label="Месяц" value="Ноябрь 2026" />
-          </div>
-          <div className={s.marks}>
-            {MARKS.map((mark, i) => (
-              <RadioLabel key={mark} size="md" name="mark" defaultChecked={i === MARKS.length - 1}>
-                {mark}
-              </RadioLabel>
-            ))}
-          </div>
-          <InputField type="textarea" inputLabel="Комментарий" placeholder="За что такая оценка (сотрудник увидит этот текст)." readOnly />
-          <p className={`${s.muted} ui-caption-2-normal`}>Дата оценки: 21 ноября 2026</p>
-        </div>
-      </Modal>
-    </>
+    <Dialog heading="Оценка за месяц" description="Выберите какую оценку поставите сотруднику" onClose={close} actions={<Actions primary="Сохранить" onPrimary={submit} onCancel={close} busy={busy} />}>
+      <div className={s.readRow}>
+        <ReadField icon="user-filled" label="Сотрудник" value={person?.name ?? ''} />
+        <ReadField icon="calender-filled" label="Месяц" value={period.label} />
+      </div>
+      <div className={s.marks} role="radiogroup" aria-label="Оценка">
+        {MARKS.map((m) => (
+          <RadioLabel key={m.value} size="md" name="mark" checked={mark === m.value} onChange={() => setMark(m.value)}>
+            {m.label}
+          </RadioLabel>
+        ))}
+      </div>
+      {touched && mark === null && (
+        <InfoNote state="danger" size="md">
+          Выберите оценку
+        </InfoNote>
+      )}
+      <InputField
+        type="textarea"
+        inputLabel="Комментарий"
+        placeholder="За что такая оценка (сотрудник увидит этот текст)."
+        value={comment}
+        onChange={(e) => setComment(e.target.value)}
+        state={(touched || comment) && cErr ? 'danger' : undefined}
+        inputHint={(touched || comment) && cErr ? cErr : undefined}
+      />
+      <p className={`${s.muted} ui-caption-2-normal`}>Дата оценки: {TODAY.label}</p>
+    </Dialog>
   )
 }
 
-const MONTHS = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь']
-
-export function PeriodPicker() {
+export function NotificationsPanel() {
+  const { person } = useSession()
+  const all = useStore((st) => st.notifications)
+  const mine = all.filter((n) => n.to === person.id)
+  const close = () => closeOverlay('notifications')
+  const open = (id: string, link?: string) => {
+    readNotification(id)
+    if (link) navigate(link)
+  }
   return (
-    <Matrix
-      periodPopover={
-        <Datepicker
-          type="single-sm"
-          month={new Date(2026, 10, 1)}
-          value={new Date(2026, 10, 12)}
-          dateField={false}
-          monthNames={MONTHS}
-          cancelLabel="Сбросить"
-          applyLabel="Применить"
-        />
-      }
-    />
-  )
-}
-
-const NOTIFICATIONS_TODAY = [
-  { icon: 'history', text: 'Пётр Сидоров отправил задачу «Ввести 5 новых торговых точек в Заречном районе» на согласование', time: '10:42' },
-  { icon: 'check', text: 'Мария Иванова выполнила задачу «Выкладка новинки в 10 точках»', time: '09:15' },
-  { icon: 'info', text: 'Загружен факт по показателю «Выручка по торговым точкам»', time: '08:30' },
-]
-
-export function Notifications() {
-  return (
-    <>
-      <TasksBackdrop />
-      <OverlayPanel title="Уведомления">
-        <PanelSection>
-          <div>
-            <Button type="secondary" size="sm">
-              Отметить всё прочитанными
-            </Button>
+    <OverlayPanel title="Уведомления" onClose={close}>
+      <PanelSection>
+        {mine.length ? (
+          <>
+            <div>
+              <Button type="secondary" size="sm" disabled={!mine.some((n) => !n.read)} onClick={() => markAllRead(person.id)}>
+                Отметить всё прочитанными
+              </Button>
+            </div>
+            {(['Сегодня', 'Вчера'] as const).map((day) => {
+              const list = mine.filter((n) => n.day === day)
+              return (
+                list.length > 0 && (
+                  <div key={day} className={s.notes}>
+                    <span className={`${s.muted} ui-caption-2-medium`}>{day}</span>
+                    {list.map((n) => (
+                      <NotificationItem
+                        key={n.id}
+                        read={n.read}
+                        icon={n.icon}
+                        text={n.text}
+                        time={n.time}
+                        role="button"
+                        tabIndex={0}
+                        className={s.note}
+                        onClick={() => open(n.id, n.link)}
+                        onKeyDown={(e) => e.key === 'Enter' && open(n.id, n.link)}
+                      />
+                    ))}
+                  </div>
+                )
+              )
+            })}
+          </>
+        ) : (
+          <div className={s.empty}>
+            <KipiAvatar size={96} state="idle" />
+            <p className={`${s.muted} ui-body-2-normal`}>Уведомлений пока нет</p>
           </div>
-          <span className={`${s.muted} ui-caption-2-medium`}>Сегодня</span>
-          <div className={s.notes}>
-            {NOTIFICATIONS_TODAY.map((n) => (
-              <NotificationItem key={n.time} read={false} icon={n.icon} text={n.text} time={n.time} />
-            ))}
-            <NotificationItem read icon="history" text="Через 2 дня закрытие ноября — подведите итоги" time="08:00" />
-          </div>
-          <span className={`${s.muted} ui-caption-2-medium`}>Вчера</span>
-          <div className={s.notes}>
-            <NotificationItem read icon="history" text="Денис Орлов отправил задачу «Провести дегустацию в 3 магазинах сети» на согласование" time="17:20" />
-            <NotificationItem read icon="star" text="Поставлена оценка за октябрь" time="12:05" />
-          </div>
-        </PanelSection>
-      </OverlayPanel>
-    </>
+        )}
+      </PanelSection>
+    </OverlayPanel>
   )
 }

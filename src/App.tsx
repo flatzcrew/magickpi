@@ -1,20 +1,38 @@
 import { Showcase } from './Showcase'
+import { useStore } from './data/store'
+import { useRoute } from './router'
+import { Home } from './screens/home/Home'
+import { Login } from './screens/login/Login'
+import { Matrix, MatrixPage } from './screens/matrix/Matrix'
 import { ScreenIndex } from './screens/ScreenIndex'
-import { screens } from './screens/registry'
+import { Tasks } from './screens/tasks/Tasks'
+import { Team } from './screens/team/Team'
+import { Toasts } from './screens/shell/Toasts'
 
 /*
- * Роутинг без зависимостей: путь читается при загрузке, переходы — обычные ссылки (SPA fallback у Vite).
- * `/` — индекс экранов из реестра, `/showcase` — тестовая страница базы, `/screens/*` — экраны из реестра.
+ * Роутинг приложения (directive_wire, Фаза 1). `/` — индекс экранов из реестра, `/showcase` — витрина базы,
+ * `/login` — вход; остальное требует сессии (иначе — вход с возвратом). Сотруднику «Сотрудники» и «Задачи» недоступны.
  */
 function App() {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  const { path, href } = useRoute()
+  const session = useStore((s) => s.session)
+
+  if (path === '/') return (<><ScreenIndex /><Toasts /></>)
   if (path === '/showcase') return <Showcase />
-  const screen = screens.find((entry) => entry.route === path)
-  if (screen) {
-    const Screen = screen.component
-    return <Screen />
+  if (path === '/login') return <Login />
+  if (!session) {
+    window.history.replaceState({}, '', `/login?next=${encodeURIComponent(href)}`)
+    return <Login />
   }
-  return <ScreenIndex />
+
+  const team = path.match(/^\/team\/([^/]+)$/)
+  const manager = session.role === 'manager'
+  if (path === '/kipi') return <Home />
+  if (path === '/matrix') return <Matrix />
+  if (manager && path === '/team') return <Team />
+  if (manager && team) return <MatrixPage personId={team[1]} />
+  if (manager && path === '/tasks') return <Tasks />
+  return <Home />
 }
 
 export default App

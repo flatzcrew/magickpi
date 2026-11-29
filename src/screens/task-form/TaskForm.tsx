@@ -1,61 +1,84 @@
 /*
- * SCR-06 · Создание задачи (панель руководителя) — одному (142:5033) · нескольким (110:7609) · добавить сотрудника (292:17040).
- * Панель 480 поверх «Задач». Статика: поля заполнены текстом из макета, ничего не отправляется.
+ * SCR-06 · Создание и изменение задачи — одному (142:5033) · нескольким (110:7609) · добавить сотрудника (292:17040) ·
+ * изменить (291:16131). Панель 480 поверх экрана.
+ * Логика (FLOW-04, FLOW-05): у руководителя задача сразу «В работе» у каждого (REQ-57), у сотрудника — себе
+ * «На согласовании». План каждого не больше остатка плана группы SMART (100).
+ * Адрес: ?create=1 [&to=one|many] [&who=id,id] [&pick=1] · ?edit=ID.
  */
+import { useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
 import { Avatar, Button, Checkbox, Chip, InfoNote, InputCell, InputField, PlanPerEmployeeRow, Switcher } from '../../components'
-import { Tasks, TasksBackdrop } from '../tasks/Tasks'
+import { smartRemaining } from '../../data/calc'
+import { TODAY } from '../../data/mock'
+import { createTask, editTask, useStore } from '../../data/store'
+import { closeOverlay, setQuery, useRoute } from '../../router'
 import { OverlayPanel, PanelSection } from '../shell/OverlayPanel'
+import { useSession } from '../shell/session'
 import s from './task-form.module.css'
 
-type Frame = 'one' | 'many' | 'add'
+const TITLE_MAX = 120
+const DESC_MAX = 500
 
 /** Низ панели: подсказка InfoNote (если есть) и две кнопки lg поровну. Общий для SCR-06 и SCR-07. */
-export const footer = (primary: string, note?: string, secondary = 'Отмена') => (
-  <div className={s.footer}>
-    {note && <InfoNote size="md">{note}</InfoNote>}
-    <div className={s.buttons}>
-      <Button type="primary-gradient" size="lg">
-        {primary}
-      </Button>
-      <Button type="tertiary" size="lg">
-        {secondary}
-      </Button>
+export function PanelFooter({ note, primary, secondary = 'Отмена', onPrimary, onSecondary, busy, disabled }: {
+  note?: ReactNode
+  primary: string
+  secondary?: string
+  onPrimary: () => void
+  onSecondary: () => void
+  busy?: boolean
+  disabled?: boolean
+}) {
+  return (
+    <div className={s.footer}>
+      {note && <InfoNote size="md">{note}</InfoNote>}
+      <div className={s.buttons}>
+        <Button type="primary-gradient" size="lg" onClick={onPrimary} disabled={busy || disabled}>
+          {busy ? 'Сохраняем…' : primary}
+        </Button>
+        <Button type="tertiary" size="lg" onClick={onSecondary}>
+          {secondary}
+        </Button>
+      </div>
     </div>
-  </div>
-)
+  )
+}
 
-const person = (name: string) => (
-  <Chip key={name} type="unselected" size="sm" rightIcon="cross">
-    {name}
-  </Chip>
-)
+const titleError = (v: string, touched: boolean) =>
+  !touched ? undefined : !v.trim() ? 'Назовите задачу' : v.length > TITLE_MAX ? `Не длиннее ${TITLE_MAX} символов` : undefined
 
-/** Основа формы: название, описание, «Кому». */
-export function TaskFields({ to }: { to?: 'one' | 'many' }) {
+/** Ошибка плана: пусто, не целое, ноль и минус, больше остатка группы SMART. */
+export function planError(raw: string, remaining: number): string | undefined {
+  if (!raw.trim()) return 'Укажите план'
+  if (!/^\d+$/.test(raw.trim())) return 'Только целое число'
+  const n = Number(raw)
+  if (n <= 0) return 'План больше нуля'
+  if (n > remaining) return remaining <= 0 ? 'План группы распределён — свободного плана нет' : `не хватает ${n - remaining} до плана группы`
+  return undefined
+}
+
+/** Название и описание. */
+function TaskFields({ title, description, onTitle, onDescription, touched }: { title: string; description: string; onTitle: (v: string) => void; onDescription: (v: string) => void; touched: boolean }) {
+  const tErr = titleError(title, touched)
+  const dErr = description.length > DESC_MAX ? `Не длиннее ${DESC_MAX} символов` : undefined
   return (
     <>
-      <InputField inputLabel="Название" value="Выкладка новогодней продукции на отдельной стойке" readOnly />
-      <InputField type="textarea" inputLabel="Описание" value="Стойка у входа, не менее 6 SKU, фото до и после" readOnly />
-      {to && (
-        <>
-          <h3 className={`${s.subtitle} ui-title-1-semibold`}>Кому</h3>
-          <Switcher
-            size="lg"
-            className={s.tabs}
-            value={to}
-            items={[
-              { value: 'one', label: 'Одному сотруднику' },
-              { value: 'many', label: 'Нескольким' },
-            ]}
-          />
-        </>
-      )}
+      <InputField inputLabel="Название" value={title} onChange={(e) => onTitle(e.target.value)} state={tErr ? 'danger' : undefined} inputHint={tErr} placeholder="Например, выкладка новинки в 10 точках" />
+      <InputField
+        type="textarea"
+        inputLabel="Описание"
+        value={description}
+        onChange={(e) => onDescription(e.target.value)}
+        state={dErr ? 'danger' : undefined}
+        inputHint={dErr ?? `${description.length} / ${DESC_MAX}`}
+        placeholder="Что сделать и как подтвердить результат"
+      />
     </>
   )
 }
 
 /** Выбор сотрудника (292:17040): аватар, имя и роль, чекбокс справа — карточка-строка. Локальная композиция. */
-function PickRow({ initials, name, role, checked }: { initials: string; name: string; role: string; checked?: boolean }) {
+function PickRow({ initials, name, role, checked, onToggle }: { initials: string; name: string; role: string; checked: boolean; onToggle: () => void }) {
   return (
     <label className={s.pick}>
       <Avatar type="text" size="md" initials={initials} />
@@ -63,84 +86,205 @@ function PickRow({ initials, name, role, checked }: { initials: string; name: st
         <span className="ui-body-2-medium">{name}</span>
         <span className={`${s.muted} ui-caption-2-normal`}>{role}</span>
       </span>
-      <Checkbox size="md" checked={checked} readOnly aria-label={name} />
+      <Checkbox size="md" checked={checked} onChange={onToggle} aria-label={name} />
     </label>
   )
 }
 
-function TaskFormPanel({ frame }: { frame: Frame }) {
-  if (frame === 'add') {
+export function TaskFormPanel() {
+  const { query } = useRoute()
+  const { person, role } = useSession()
+  const people = useStore((st) => st.people)
+  const tasks = useStore((st) => st.tasks)
+  const reports = useMemo(() => people.filter((p) => p.managerId === person.id), [people, person.id])
+  const to = (query.get('to') === 'many' ? 'many' : 'one') as 'one' | 'many'
+  const who = (query.get('who') ?? '').split(',').filter((id) => reports.some((p) => p.id === id))
+  const picking = query.get('pick') === '1'
+
+  const [title, setTitle] = useState('')
+  const [description, setDescription] = useState('')
+  const [plans, setPlans] = useState<Record<string, string>>({})
+  const [touched, setTouched] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [search, setSearch] = useState('')
+  const [picked, setPicked] = useState<string[]>(who)
+
+  const close = () => closeOverlay('create', 'to', 'who', 'pick')
+  const owners = role === 'manager' ? (to === 'one' ? who.slice(0, 1) : who) : [person.id]
+  const remaining = (id: string) => smartRemaining(tasks, id, TODAY.open)
+  const errors = Object.fromEntries(owners.map((id) => [id, planError(plans[id] ?? '', remaining(id))]))
+  const invalid = !!titleError(title, true) || description.length > DESC_MAX || owners.length === 0 || owners.some((id) => errors[id])
+
+  if (picking) {
+    const found = reports.filter((p) => p.name.toLowerCase().includes(search.trim().toLowerCase()))
+    const toggle = (id: string) => setPicked((x) => (to === 'one' ? [id] : x.includes(id) ? x.filter((y) => y !== id) : [...x, id]))
     return (
-      <OverlayPanel title="Добавить сотрудника" footer={footer('Сохранить')}>
+      <OverlayPanel
+        title={to === 'one' ? 'Выбрать сотрудника' : 'Добавить сотрудника'}
+        onClose={close}
+        footer={<PanelFooter primary="Сохранить" onPrimary={() => setQuery({ pick: null, who: picked.join(',') || null })} onSecondary={() => setQuery({ pick: null })} />}
+      >
+        {picked.length > 0 && (
+          <PanelSection>
+            <div className={s.chips}>
+              {picked.map((id) => (
+                <Chip key={id} type="unselected" size="sm" rightIcon="cross" onClick={() => toggle(id)}>
+                  {people.find((p) => p.id === id)?.name}
+                </Chip>
+              ))}
+            </div>
+          </PanelSection>
+        )}
         <PanelSection>
-          <div className={s.chips}>{['Пётр Сидоров', 'Ольга Сидорова', 'Павел Безумнов'].map(person)}</div>
-        </PanelSection>
-        <PanelSection>
-          <InputCell size="lg" leftIcon="search" value="Безу" readOnly aria-label="Поиск сотрудника" />
-          <PickRow initials="ПБ" name="Павел Безумнов" role="дворник" checked />
-          <PickRow initials="АБ" name="Алиса Безурокова" role="рекрутер" />
+          <InputCell size="lg" leftIcon="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Поиск сотрудника" aria-label="Поиск сотрудника" autoFocus />
+          {found.length ? (
+            found.map((p) => <PickRow key={p.id} initials={p.initials} name={p.name} role={p.role} checked={picked.includes(p.id)} onToggle={() => toggle(p.id)} />)
+          ) : (
+            <InfoNote size="md" icon="search">
+              Никого не нашли по «{search.trim()}». Проверьте имя — в списке только ваши подчинённые
+            </InfoNote>
+          )}
         </PanelSection>
       </OverlayPanel>
+    )
+  }
+
+  const submit = async () => {
+    setTouched(true)
+    if (invalid) return
+    setBusy(true)
+    try {
+      await createTask({ title, description, plans: Object.fromEntries(owners.map((id) => [id, Number(plans[id])])) }, TODAY.open)
+      close()
+    } catch {
+      /* ошибка 1С — тост, форма остаётся */
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const planRow = (id: string) => {
+    const p = people.find((x) => x.id === id)!
+    const err = touched || plans[id] ? errors[id] : undefined
+    return (
+      <PlanPerEmployeeRow
+        key={id}
+        className={s.fill}
+        name={p.name}
+        state={err ? 'error' : 'default'}
+        value={plans[id] ?? ''}
+        onValueChange={(v) => setPlans((x) => ({ ...x, [id]: v }))}
+        hint={err ?? `в группе SMART осталось ${remaining(id) - Number(plans[id] || 0)} из 100`}
+      />
     )
   }
 
   return (
     <OverlayPanel
       title="Новая задача"
-      footer={footer('Создать', frame === 'one' ? 'Задача сразу будет в работе — согласование не нужно' : 'Задача сразу будет в работе у каждого — согласование не нужно')}
+      onClose={close}
+      footer={
+        <PanelFooter
+          note={role === 'manager' ? (to === 'many' ? 'Задача сразу будет в работе у каждого — согласование не нужно' : 'Задача сразу будет в работе — согласование не нужно') : 'Задача уйдёт руководителю на согласование'}
+          primary={role === 'manager' ? 'Создать' : 'Отправить на согласование'}
+          onPrimary={submit}
+          onSecondary={close}
+          busy={busy}
+        />
+      }
     >
       <PanelSection>
-        <TaskFields to={frame} />
-        {frame === 'many' && (
+        <TaskFields title={title} description={description} onTitle={setTitle} onDescription={setDescription} touched={touched} />
+        {role === 'manager' ? (
           <>
+            <h3 className={`${s.subtitle} ui-title-1-semibold`}>Кому</h3>
+            <Switcher
+              size="lg"
+              className={s.tabs}
+              value={to}
+              onChange={(v) => setQuery({ to: v, who: v === 'one' ? who.slice(0, 1).join(',') || null : query.get('who') }, { replace: true })}
+              items={[
+                { value: 'one', label: 'Одному сотруднику' },
+                { value: 'many', label: 'Нескольким' },
+              ]}
+            />
             <div className={s.chips}>
-              {['Пётр Сидоров', 'Ольга Сидорова'].map(person)}
-              <Chip type="selected" size="sm" rightIcon="plus">
-                Добавить сотрудника
-              </Chip>
+              {owners.map((id) => (
+                <Chip key={id} type="unselected" size="sm" rightIcon="cross" onClick={() => setQuery({ who: who.filter((x) => x !== id).join(',') || null }, { replace: true })}>
+                  {people.find((p) => p.id === id)?.name}
+                </Chip>
+              ))}
+              {(to === 'many' || owners.length === 0) && (
+                <Chip type="selected" size="sm" rightIcon="plus" onClick={() => setQuery({ pick: '1' })}>
+                  {to === 'one' ? 'Выбрать сотрудника' : 'Добавить сотрудника'}
+                </Chip>
+              )}
             </div>
-            <h3 className={`${s.subtitle} ui-title-1-semibold`}>План для каждого</h3>
-            <PlanPerEmployeeRow className={s.fill} name="Пётр Сидоров" value="20" hint="в группе SMART осталось 0 из 100" />
-            <PlanPerEmployeeRow className={s.fill} state="error" name="Ольга Сидорова" value="20" hint="не хватает 10 до плана группы" />
+            {touched && owners.length === 0 && (
+              <InfoNote state="danger" size="md">
+                Выберите, кому поставить задачу
+              </InfoNote>
+            )}
+            {owners.length > 0 && (
+              <>
+                <h3 className={`${s.subtitle} ui-title-1-semibold`}>{to === 'many' ? 'План для каждого' : 'План'}</h3>
+                {owners.map(planRow)}
+              </>
+            )}
           </>
+        ) : (
+          planRow(person.id)
         )}
       </PanelSection>
     </OverlayPanel>
   )
 }
 
-function TaskFormScreen({ frame }: { frame: Frame }) {
+/** SCR-06 · Изменить задачу (291:16131): название, описание, план исполнителя с остатком группы. */
+export function TaskEditPanel({ id }: { id: string }) {
+  const tasks = useStore((st) => st.tasks)
+  const people = useStore((st) => st.people)
+  const task = tasks.find((t) => t.id === id)
+  const [title, setTitle] = useState(task?.title ?? '')
+  const [description, setDescription] = useState(task?.description ?? '')
+  const [plan, setPlan] = useState(String(task?.plan ?? ''))
+  const [busy, setBusy] = useState(false)
+  const close = () => closeOverlay('edit')
+  if (!task) return null
+  const owner = people.find((p) => p.id === task.ownerId)!
+  const remaining = smartRemaining(tasks, task.ownerId, task.period, task.id)
+  const pErr = planError(plan, remaining)
+  const invalid = !!titleError(title, true) || description.length > DESC_MAX || !!pErr
+
+  const submit = async () => {
+    if (invalid) return
+    setBusy(true)
+    try {
+      await editTask(task.id, { title, description, plan: Number(plan) })
+      close()
+    } catch {
+      /* тост */
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
-    <>
-      <TasksBackdrop />
-      <TaskFormPanel frame={frame} />
-    </>
+    <OverlayPanel title="Изменить задачу" onClose={close} footer={<PanelFooter primary="Сохранить" secondary="Отменить" onPrimary={submit} onSecondary={close} busy={busy} disabled={invalid} />}>
+      <PanelSection>
+        <TaskFields title={title} description={description} onTitle={setTitle} onDescription={setDescription} touched />
+      </PanelSection>
+      <PanelSection>
+        <h3 className={`${s.subtitle} ui-title-1-semibold`}>Исполнитель</h3>
+        <PlanPerEmployeeRow
+          className={s.fill}
+          name={owner.name}
+          state={pErr ? 'error' : 'default'}
+          value={plan}
+          onValueChange={setPlan}
+          hint={pErr ?? `в группе SMART осталось ${remaining - Number(plan || 0)} из 100`}
+        />
+      </PanelSection>
+    </OverlayPanel>
   )
 }
-
-/** SCR-06 · Изменить задачу (291:16131): поля + раздел «Сотрудники» с планом; под панелью — очередь с BatchBar. */
-export function TaskEdit() {
-  return (
-    <>
-      <Tasks />
-      <OverlayPanel title="Изменить задачу" footer={footer('Сохранить', undefined, 'Отменить')}>
-        <PanelSection>
-          <TaskFields />
-        </PanelSection>
-        <PanelSection>
-          <div className={s.sectionHead}>
-            <h3 className={`${s.subtitle} ui-title-1-semibold`}>Сотрудники</h3>
-            <Chip type="selected" size="sm" rightIcon="plus">
-              Добавить сотрудника
-            </Chip>
-          </div>
-          <PlanPerEmployeeRow className={s.fill} name="Пётр Сидоров" value="20" hint="в группе SMART осталось 0 из 100" />
-        </PanelSection>
-      </OverlayPanel>
-    </>
-  )
-}
-
-export const TaskFormOne = () => <TaskFormScreen frame="one" />
-export const TaskFormMany = () => <TaskFormScreen frame="many" />
-export const TaskFormAdd = () => <TaskFormScreen frame="add" />

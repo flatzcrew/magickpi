@@ -82,3 +82,16 @@
   flex-direction: column;
   gap: var(--space-xs);
 }
+
+.note {
+  cursor: pointer;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-14xl) var(--space-7xl);
+  text-align: center;
+}

@@ -3,4 +3,4 @@
 Роут: `/screens/home` (95:2136).
 Из базы: Sidebar (развёрнутый), KipiMessage, Chip, InputField (default-with-button), DashboardInfo, ResultBanner (my-matrix).
 Локальные блоки: панели из `shell/Panel` (чат 55% и сводки).
-Mock: реплики, подсказки и сводки — из макета; последняя реплика Кипи — «думает».
+Данные и поведение — `src/data/`, `screens/wire.md` (оживлено 2026-11-29).

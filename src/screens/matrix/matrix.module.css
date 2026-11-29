@@ -17,3 +17,14 @@
   flex-wrap: wrap;
   gap: var(--space-xs);
 }
+
+/* Пусто: Кипи 96 + подпись по центру. */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-10xl) var(--space-7xl);
+  text-align: center;
+  color: var(--text-med-em);
+}

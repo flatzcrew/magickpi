@@ -96,3 +96,18 @@
   padding-top: var(--space-3xl);
   border-top: 1px solid var(--outline-low-em);
 }
+
+/* Служебная панель прототипа: вход по роли, «Сбой 1С», сброс. */
+.service {
+  padding: var(--space-5xl);
+  background: var(--surface-s0);
+  border: 1px solid var(--surface-s3);
+  border-radius: var(--radius-5xl);
+}
+
+.serviceRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3xl);
+}

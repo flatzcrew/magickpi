@@ -48,3 +48,16 @@
   right: var(--space-12xl);
   bottom: var(--space-12xl);
 }
+
+/* Стопка тостов: снизу по центру над контентом, шаг Space/md. */
+.toasts {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-12xl);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  transform: translateX(-50%);
+}

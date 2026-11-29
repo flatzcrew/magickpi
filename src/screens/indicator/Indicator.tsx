@@ -1,23 +1,14 @@
 /*
- * SCR-04 · Карточка показателя — подсекция «KPI Card»: график (272:17842) · нет данных (282:15660) · журнал (275:18805).
- * Панель 640 поверх «Задач». Статика: вкладки не переключаются, значения — из макета.
+ * SCR-04 · Карточка показателя — график (272:17842) · нет данных (282:15660) · журнал (275:18805).
+ * Панель 640 поверх матрицы (?kpi=ID, вкладка ?ktab=log). Значения считаются из мок-слоя (data/calc).
  */
-import { InfoNote, KpiStatus, ScaleChart, Switcher, Table, Tag, Avatar } from '../../components'
-import { TasksBackdrop } from '../tasks/Tasks'
+import { Avatar, InfoNote, KpiStatus, ScaleChart, Switcher, Table, Tag } from '../../components'
+import { fmtPct, fmtValue, itemView } from '../../data/calc'
+import { useStore } from '../../data/store'
+import { closeOverlay, setQuery, useRoute } from '../../router'
 import { OverlayPanel, PANEL_WIDE, PanelSection, PanelStack, PanelText, PanelValues } from '../shell/OverlayPanel'
+import { usePeriod } from '../shell/session'
 import s from './indicator.module.css'
-
-type Frame = 'chart' | 'nodata' | 'log'
-
-const SCALE_NOTE = (
-  <>
-    Меньше 80% — результат 0%
-    <br />
-    От 80% до 105% — результат равен выполнению
-    <br />
-    От 105% — результат 117,5%
-  </>
-)
 
 const LOG_COLUMNS = [
   { key: 'what', title: 'Что', width: 'var(--space-20xl)' },
@@ -28,54 +19,37 @@ const LOG_COLUMNS = [
   { key: 'author', title: 'Автор', width: '1.4fr' },
 ]
 
-const kind = (label: string) => (
-  <Tag type="neutral" size="sm" className={s.kind}>
-    {label}
-  </Tag>
-)
+export function IndicatorPanel({ personId, itemId }: { personId: string; itemId: string }) {
+  const { query } = useRoute()
+  const matrices = useStore((st) => st.matrices)
+  const tasks = useStore((st) => st.tasks)
+  const period = usePeriod()
+  const tab = query.get('ktab') === 'log' ? 'log' : 'chart'
+  const close = () => closeOverlay('kpi', 'ktab')
+  const item = matrices.find((m) => m.personId === personId && m.period === period.id)?.groups.flatMap((g) => g.items).find((i) => i.id === itemId)
+  if (!item) return null
+  const v = itemView(item, tasks, personId, period.id)
 
-const LOG_ROWS = [
-  { id: '1', cells: { what: kind('Факт'), value: '980 000 ₽', month: 'Ноябрь', date: '22.11', source: '1С', author: 'Система' } },
-  { id: '2', cells: { what: kind('Факт'), value: '640 000 ₽', month: 'Ноябрь', date: '15.11', source: '1С', author: 'Система' } },
-  { id: '3', cells: { what: kind('Факт'), value: '410 000 ₽', month: 'Ноябрь', date: '08.11', source: '1С', author: 'Система' } },
-  {
-    id: '4',
-    cells: {
-      what: kind('План'),
-      value: '1 200 000 ₽',
-      month: 'Ноябрь',
-      date: '01.11',
-      source: 'Вручную',
-      author: (
-        <span className={s.author}>
-          <Avatar type="text" size="xxs" initials="ИК" />
-          И. Котова
-        </span>
-      ),
-    },
-  },
-]
-
-function IndicatorPanel({ frame }: { frame: Frame }) {
   return (
-    <OverlayPanel title="Выручка по торговым точкам" width={PANEL_WIDE}>
+    <OverlayPanel title={item.name} width={PANEL_WIDE} onClose={close}>
       <PanelSection>
-        {frame === 'nodata' ? (
+        {v.status === 'nodata' ? (
           <>
             <KpiStatus status="nodata" />
             <PanelText>Факт: нет данных · Процент выполнения: нет данных · Результат по шкале: нет данных</PanelText>
+            <InfoNote size="md">Факт ещё не пришёл из 1С — обычно он загружается до 25 числа</InfoNote>
           </>
         ) : (
           <>
-            <KpiStatus status="progress" type="1+1" value="82%" />
+            <KpiStatus status={v.status} type="1+1" value={fmtPct(v.completion)} />
             <PanelValues
               items={[
-                ['Вес', '40%'],
-                ['План', '1 200 000 ₽'],
-                ['Факт', '980 000 ₽'],
-                ['Процент выполнения', '82%'],
-                ['Результат по шкале', '82%'],
-                ['Результат с весом', '32,8%'],
+                ['Вес', `${item.weight}%`],
+                ['План', fmtValue(item, item.plan)],
+                ['Факт', fmtValue(item, v.fact)],
+                ['Процент выполнения', fmtPct(v.completion)],
+                ['Результат по шкале', fmtPct(v.score)],
+                ['Результат с весом', fmtPct(v.weighted)],
               ]}
             />
           </>
@@ -83,30 +57,61 @@ function IndicatorPanel({ frame }: { frame: Frame }) {
       </PanelSection>
       <PanelSection title="О показателе">
         <PanelStack>
-          <PanelText>
-            Сумма выручки всех торговых точек, закреплённых за сотрудником, за месяц учёта. Возвраты вычитаются, предзаказы считаются в месяце отгрузки.
-          </PanelText>
-          <PanelText>Единица измерения: рубли</PanelText>
-          <PanelText>Источник данных: Учёт продаж (1С)</PanelText>
+          <PanelText>{item.description}</PanelText>
+          <PanelText>Единица измерения: {item.unit}</PanelText>
+          <PanelText>Источник данных: {item.source}</PanelText>
         </PanelStack>
       </PanelSection>
       <PanelSection title="Как считается результат">
         <Switcher
           size="lg"
           className={s.tabs}
-          value="chart"
+          value={tab}
+          onChange={(t) => setQuery({ ktab: t === 'log' ? 'log' : null }, { replace: true })}
           items={[
             { value: 'chart', label: 'График результатов' },
             { value: 'log', label: 'Журнал загрузки' },
           ]}
         />
-        {frame === 'log' ? (
-          <Table className={s.table} columns={LOG_COLUMNS} rows={LOG_ROWS} cellSize="md" pagination={false} />
+        {tab === 'log' ? (
+          <Table
+            className={s.table}
+            columns={LOG_COLUMNS}
+            cellSize="md"
+            pagination={false}
+            rows={item.log.map((l, i) => ({
+              id: String(i),
+              cells: {
+                what: (
+                  <Tag type="neutral" size="sm" className={s.kind}>
+                    {l.what}
+                  </Tag>
+                ),
+                value: l.value,
+                month: period.label.split(' ')[0],
+                date: l.date,
+                source: l.source,
+                author:
+                  l.author === 'Система' ? (
+                    l.author
+                  ) : (
+                    <span className={s.author}>
+                      <Avatar type="text" size="xxs" initials={l.author.replace(/[^А-ЯЁA-Z]/g, '').slice(0, 2)} />
+                      {l.author}
+                    </span>
+                  ),
+              },
+            }))}
+          />
         ) : (
           <>
-            {frame === 'chart' ? <ScaleChart fact={82} you="Вы здесь: 82%" /> : <ScaleChart marker="hide" />}
+            {v.completion == null ? <ScaleChart marker="hide" /> : <ScaleChart fact={Math.min(v.completion, 130)} you={`Вы здесь: ${fmtPct(v.completion)}`} />}
             <InfoNote state="info" size="md">
-              {SCALE_NOTE}
+              Меньше 80% — результат 0%
+              <br />
+              От 80% до 105% — результат равен выполнению
+              <br />
+              От 105% — результат 117,5%
             </InfoNote>
           </>
         )}
@@ -114,16 +119,3 @@ function IndicatorPanel({ frame }: { frame: Frame }) {
     </OverlayPanel>
   )
 }
-
-function IndicatorScreen({ frame }: { frame: Frame }) {
-  return (
-    <>
-      <TasksBackdrop />
-      <IndicatorPanel frame={frame} />
-    </>
-  )
-}
-
-export const IndicatorChart = () => <IndicatorScreen frame="chart" />
-export const IndicatorNoData = () => <IndicatorScreen frame="nodata" />
-export const IndicatorLog = () => <IndicatorScreen frame="log" />

@@ -113,3 +113,12 @@
 .scroll > * {
   min-width: calc(var(--space-26xl) * 6);
 }
+
+.assessmentValue {
+  color: var(--text-med-em);
+}
+
+/* Строка матрицы открывает карточку показателя. */
+.clickable {
+  cursor: pointer;
+}

@@ -66,3 +66,9 @@
     flex-direction: column;
   }
 }
+
+/* «Показать пароль» — ссылка под полем (иконка глаза в поле базы не кликабельна). */
+.reveal {
+  align-self: flex-end;
+  margin-top: calc(var(--space-md) * -1);
+}

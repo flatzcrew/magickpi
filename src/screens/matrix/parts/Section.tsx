@@ -22,14 +22,7 @@ export function Section({ title, extra, actions, children }: { title: ReactNode;
   )
 }
 
-const COLUMNS: [string, 'start' | 'end' | 'center'][] = [
-  ['Вес', 'end'],
-  ['План', 'center'],
-  ['Факт', 'center'],
-  ['Выполнение', 'center'],
-  ['По шкале', 'center'],
-  ['С весом', 'center'],
-]
+const COLUMNS = ['Вес', 'План', 'Факт', 'Выполнение', 'По шкале', 'С весом']
 
 /** Шапка таблицы матрицы — Table-cell type=header (ColumnsHeader 83:979). */
 export function MatrixColumns() {
@@ -37,7 +30,7 @@ export function MatrixColumns() {
     <div className={s.columns}>
       <TableCell type="header" className={s.colStatus}>Статус</TableCell>
       <TableCell type="header" className={s.colName}>Показатель</TableCell>
-      {COLUMNS.map(([label]) => (
+      {COLUMNS.map((label) => (
         <TableCell key={label} type="header" className={s.colValue}>
           {label}
         </TableCell>
@@ -54,15 +47,15 @@ export function MatrixGroup({ tone = 'default', children }: { tone?: 'default' |
 
 /**
  * Строка «Оценка руководителя» — композиция, не вариант MatrixRow (решение 2026-11-25):
- * подпись UI/body-2 слева, Button secondary справа под колонкой «Выполнение».
+ * подпись UI/body-2 слева, значение и Button secondary справа.
  */
-export function AssessmentRow({ action = 'Оценить', value }: { action?: ReactNode; value?: ReactNode }) {
+export function AssessmentRow({ action, value, onAction }: { action?: ReactNode; value?: ReactNode; onAction?: () => void }) {
   return (
     <div className={s.assessment}>
       <span className={`${s.assessmentName} ui-body-2-medium`}>Оценка руководителя</span>
-      {value && <span className="ui-body-1-semibold">{value}</span>}
+      {value && <span className={`${s.assessmentValue} ui-body-1-semibold`}>{value}</span>}
       {action && (
-        <Button type="secondary" size="sm">
+        <Button type="secondary" size="sm" onClick={onAction}>
           {action}
         </Button>
       )}

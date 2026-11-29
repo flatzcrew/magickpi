@@ -17,3 +17,7 @@
 .switcher > * {
   flex: 1;
 }
+
+.pick {
+  cursor: pointer;
+}
