@@ -53,6 +53,8 @@ export interface ModalHeaderProps extends HTMLAttributes<HTMLElement> {
   dragger?: boolean
   /** id заголовка — для aria-labelledby у Modal. */
   headingId?: string
+  /** Выравнивание заголовка и описания: start (по умолчанию) · center (как в модалках экранов kpi-bro · web, 234:7802). */
+  align?: 'start' | 'center'
 }
 
 export function ModalHeader({
@@ -69,12 +71,13 @@ export function ModalHeader({
   backLabel = 'Назад',
   dragger = false,
   headingId,
+  align = 'start',
   className,
   ...rest
 }: ModalHeaderProps) {
   const large = spacing === 'large'
   return (
-    <header {...rest} className={[styles.root, styles[spacing], className].filter(Boolean).join(' ')}>
+    <header {...rest} className={[styles.root, styles[spacing], align === 'center' && styles.alignCenter, className].filter(Boolean).join(' ')}>
       {dragger && (
         <span className={styles.dragger}>
           <ModalDragger />

@@ -47,7 +47,13 @@ function Actions({ primary, onPrimary, onCancel, busy, disabled, danger }: { pri
 function Dialog({ heading, description, onClose, actions, children }: { heading: string; description?: string; onClose: () => void; actions: ReactNode; children: ReactNode }) {
   useEscape(onClose)
   return (
-    <Modal size="large" onClose={onClose} header={{ heading, description, headingSize: 'lg', onClose }} actions={{ children: actions }}>
+    // По кадрам модалок (234:7802): заголовок UI/heading-3/bold, заголовок и описание по центру, под шапкой Space/7xl
+    <Modal
+      size="large"
+      onClose={onClose}
+      header={{ heading: <span className="ui-heading-3-bold">{heading}</span>, description, headingSize: 'lg', align: 'center', className: s.dialogHeader, onClose }}
+      actions={{ children: actions }}
+    >
       <div className={s.body}>{children}</div>
     </Modal>
   )

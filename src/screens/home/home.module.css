@@ -1,5 +1,10 @@
-/* Чат (95:2136): Space/7xl по краям, лента растёт, подсказки и поле прижаты вниз. */
-.chat {
+/* Чат (95:2136): Space/7xl по краям; панель ровно в высоту экрана и липнет к верху — прокручивается только лента,
+   подсказки и поле ввода всегда видны внизу (правки 2026-11-30). */
+.chat[class] {
+  position: sticky;
+  top: var(--space-3xl);
+  height: calc(100vh - var(--space-3xl));
+  min-height: 0;
   padding: var(--space-7xl);
 }
 
@@ -8,6 +13,14 @@
   flex: 1;
   flex-direction: column;
   gap: var(--space-3xl);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Реплики не сжимаются, когда ленты не хватает, — она прокручивается. */
+.feed > * {
+  flex: none;
 }
 
 .bottom {

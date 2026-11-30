@@ -1,7 +1,9 @@
+/* Тело модалки: в кадрах отступ сверху Space/5xl (20), у мастера large — Space/7xl (24): поднимаем на Space/xs. */
 .body {
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
+  margin-top: calc(var(--space-xs) * -1);
 }
 
 .subtitle {
@@ -71,10 +73,11 @@
   gap: var(--space-xs);
 }
 
+/* Варианты оценки — шаг Space/xl, как Options в 234:7802. */
 .marks {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-xl);
 }
 
 .notes {
@@ -110,4 +113,9 @@
 .redRow:focus-visible {
   outline: none;
   box-shadow: var(--pressed-primary);
+}
+
+/* Шапка модалки как в кадрах (234:7802): снизу Space/7xl (в мастере large — Space/10xl). */
+.dialogHeader[class] {
+  padding-bottom: var(--space-7xl);
 }

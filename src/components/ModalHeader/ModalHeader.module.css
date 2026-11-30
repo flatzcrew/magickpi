@@ -87,3 +87,13 @@
   margin: 0;
   color: var(--text-low-em);
 }
+
+/* align=center: заголовок и описание по центру (инстансы Modal-header в kpi-bro · web, напр. 234:7802). */
+.alignCenter .textWrap {
+  align-items: center;
+  text-align: center;
+}
+.alignCenter .heading,
+.alignCenter .description {
+  justify-content: center;
+}

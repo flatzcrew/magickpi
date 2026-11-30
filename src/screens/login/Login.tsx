@@ -57,6 +57,7 @@ export function Login() {
             <h2 className={`${s.title} ui-heading-2-medium`}>Авторизация</h2>
           </div>
           <InputField
+            size="lg"
             inputLabel="Логин"
             placeholder="ivanov.i"
             autoComplete="username"
@@ -67,6 +68,7 @@ export function Login() {
             autoFocus
           />
           <InputField
+            size="lg"
             inputLabel="Пароль"
             htmlType={show ? 'text' : 'password'}
             autoComplete="current-password"
