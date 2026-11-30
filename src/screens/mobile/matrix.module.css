@@ -1,0 +1,152 @@
+/* N7 / N7b · матрица на телефоне. Лампа статуса — цвета светофора из семантики (Surface/*-high-em), «нет данных» серым. */
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+.name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.period {
+  display: flex;
+  justify-content: flex-start;
+}
+.period > * {
+  flex-wrap: nowrap;
+}
+.smart {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  color: var(--text-low-em);
+  cursor: pointer;
+  text-align: left;
+}
+.smart:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--surface-s3), var(--pressed-primary);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.groupHead {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.groupNums {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  min-width: 0;
+}
+.items {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-5xl);
+  background: var(--surface-s0);
+  box-shadow: inset 0 0 0 1px var(--surface-s3);
+  overflow: hidden;
+}
+.item + .item {
+  box-shadow: inset 0 1px 0 var(--outline-low-em);
+}
+.itemHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-xl);
+  border: 0;
+  background: none;
+  color: var(--text-high-em);
+  text-align: left;
+  cursor: pointer;
+}
+.itemHead:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--outline-primary-high-em);
+}
+.lamp {
+  width: var(--space-md);
+  height: var(--space-md);
+  border-radius: var(--radius-round);
+  flex: none;
+}
+.lamp-done {
+  background: var(--surface-success-high-em);
+}
+.lamp-progress {
+  background: var(--surface-warning-high-em);
+}
+.lamp-fail {
+  background: var(--surface-danger-high-em);
+}
+.lamp-nodata {
+  background: var(--surface-disabled-high-em);
+}
+.itemText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+.itemVal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex: none;
+}
+.itemBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding: 0 var(--space-xl) var(--space-xl);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin: 0;
+}
+.grid > div {
+  padding: var(--space-md) var(--space-xl);
+  border-radius: var(--radius-small-component-lg);
+  background: var(--surface-s1);
+}
+.grid dt {
+  color: var(--text-low-em);
+}
+.grid dd {
+  margin: 0;
+}
+.assess {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Итог месяца на 375: заголовок переносится, статус уходит на вторую строку (класс «текст не обрезается»). */
+.result[class] {
+  flex-wrap: wrap;
+  height: auto;
+  gap: var(--space-md);
+}
+.result[class] > :first-child {
+  white-space: normal;
+  min-width: 0;
+}
+
+/* Статус группы — в строке описания под названием, чтобы название группы не обрезалось. */
+.groupDesc {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-md);
+}

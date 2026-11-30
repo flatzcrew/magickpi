@@ -15,6 +15,8 @@ import { allowedStatuses, assess, assessmentGroup, markAllRead, readNotification
 import { closeOverlay, navigate, useRoute } from '../../router'
 import { OverlayPanel, PanelSection, useEscape } from '../shell/OverlayPanel'
 import { usePeriod, useSession } from '../shell/session'
+import { useMobile } from '../shell/useMobile'
+import { Sheet } from '../mobile/Sheet'
 import s from './dialogs.module.css'
 
 /** Поле только для чтения (Сотрудник / Месяц): иконка, подпись caption, значение body-2 на Surface/s2. Локальная композиция. */
@@ -45,7 +47,15 @@ function Actions({ primary, onPrimary, onCancel, busy, disabled, danger }: { pri
 }
 
 function Dialog({ heading, description, onClose, actions, children }: { heading: string; description?: ReactNode; onClose: () => void; actions: ReactNode; children: ReactNode }) {
+  const mobile = useMobile()
   useEscape(onClose)
+  // На телефоне окно — шторкой снизу с ручкой (мобильная доска: n3-d1, n5-d1, n6-d1)
+  if (mobile)
+    return (
+      <Sheet heading={heading} description={description} onClose={onClose} actions={actions}>
+        <div className={s.body}>{children}</div>
+      </Sheet>
+    )
   return (
     // По кадрам модалок (234:7802): заголовок UI/heading-3/bold, заголовок и описание по центру, под шапкой Space/7xl
     <Modal
@@ -127,6 +137,7 @@ const OPTION_TEXT: Partial<Record<TaskStatusStatus, string>> = {
 }
 
 export function BatchStatusModal() {
+  const mobile = useMobile()
   const { query } = useRoute()
   const tasks = useStore((st) => st.tasks)
   const people = useStore((st) => st.people)
@@ -174,7 +185,7 @@ export function BatchStatusModal() {
       heading="Смена статуса"
       description="Выберите новый статус для выбранных задач"
       onClose={close}
-      actions={<Actions primary={chosen.length > 1 ? 'Перевести задачи' : 'Перевести задачу'} onPrimary={submit} onCancel={close} busy={busy} disabled={!current || !!rErr || fErr} />}
+      actions={<Actions primary={mobile ? 'Перевести' : chosen.length > 1 ? 'Перевести задачи' : 'Перевести задачу'} onPrimary={submit} onCancel={close} busy={busy} disabled={!current || !!rErr || fErr} />}
     >
       <ReadField icon="user-filled" label={owners.length > 1 ? 'Сотрудники' : 'Сотрудник'} value={owners.join(', ') || '—'} />
       <h3 className={`${s.subtitle} ui-body-2-semibold`}>Задачи</h3>
@@ -293,6 +304,7 @@ export function AssessmentModal({ personId, groupId }: { personId: string; group
  * Подчинённые с результатом месяца ниже 80%: аватар, имя, должность и результат; строка ведёт в матрицу сотрудника.
  */
 export function RedZoneModal() {
+  const mobile = useMobile()
   const { person } = useSession()
   const people = useStore((st) => st.people)
   const matrices = useStore((st) => st.matrices)
@@ -338,7 +350,7 @@ export function RedZoneModal() {
             lead={<Avatar type="text" size="md" initials={p.initials} />}
             description={p.role}
             trailText={<span className={s.redValue}>{fmtPct(r?.result)}</span>}
-            trailDescription="результат месяца"
+            trailDescription={mobile ? undefined : 'результат месяца'}
             rightIcons={['chevron-right']}
             onClick={() => navigate(`/team/${p.id}`)}
             onKeyDown={(e) => e.key === 'Enter' && navigate(`/team/${p.id}`)}

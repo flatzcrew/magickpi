@@ -61,9 +61,47 @@
   align-self: center;
 }
 
+/*
+ * Телефон (мобильная доска N1: n1-d1…d3): одна колонка без карточек, отступы Space/3xl; Кипи сверху меньше —
+ * Space/16xl (56) вместо 96, заголовок UI/heading-1; логотип — в шапке обёртки, на экране не дублируется
+ * (вайрфрейм login mobile 18.11). Поля и «Войти» — на первом экране без прокрутки.
+ */
 @media (max-width: 767px) {
   .page {
     flex-direction: column;
+    justify-content: center;
+    gap: var(--space-7xl);
+    padding: var(--space-7xl) var(--space-3xl);
+    background: var(--surface-s1);
+  }
+  .card {
+    flex: none;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+  }
+  .hello {
+    gap: var(--space-md);
+  }
+  .hello > :first-child {
+    width: var(--space-16xl);
+    height: var(--space-16xl);
+  }
+  .hello > :first-child img {
+    width: 100%;
+    height: 100%;
+  }
+  .hello .title {
+    font-size: var(--typeface-size-heading-1);
+    line-height: var(--typeface-line-height-heading-1);
+    letter-spacing: var(--typeface-letter-spacing-xs);
+  }
+  .formHead {
+    display: none;
+  }
+  .form {
+    max-width: none;
+    gap: var(--space-xl);
   }
 }
 

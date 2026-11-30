@@ -1,0 +1,70 @@
+/* Шторка снизу: корпус по выжимке ДС; высота по содержимому, не выше 90% экрана, тело прокручивается. Без токена: 90%. */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 90%;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-radius: var(--radius-big-component-md) var(--radius-big-component-md) 0 0;
+  background: var(--surface-s0);
+  box-shadow: var(--elevation-e5);
+  animation: sheet-in 0.25s ease-out;
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+.grip {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-md) 0 var(--space-xs);
+  touch-action: none;
+  cursor: grab;
+}
+.header[class] {
+  box-shadow: none;
+  padding-top: var(--space-xs);
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-md) var(--space-3xl);
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-3xl) var(--space-3xl);
+}
+.actions > * {
+  width: 100%;
+}
+.plate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  padding: var(--space-md) var(--space-xl);
+  border-radius: var(--radius-small-component-lg);
+  background: var(--surface-s2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
+}
+
+.actions > :only-child {
+  grid-column: 1 / -1;
+}

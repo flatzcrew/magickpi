@@ -128,6 +128,8 @@ export interface Toast {
   description?: string
   /** «Повторить» — повтор того же действия. */
   retry?: () => void
+  /** Что не прошло (названия задач) — для шторки «Не всё прошло» на телефоне. */
+  items?: string[]
 }
 
 export interface State {

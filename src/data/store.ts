@@ -189,6 +189,7 @@ export async function setStatus(ids: string[], status: TaskStatusStatus, reason?
       state: 'danger',
       title: ids.length > 1 ? `Изменено ${ok.length} из ${ids.length}` : 'Статус не изменился',
       description: '1С не ответила по части задач — их статус прежний',
+      items: rest.map((id) => taskById(id)?.title ?? id),
       retry: () => void setStatus(rest, status, reason, facts).catch(() => {}),
     })
     if (!ok.length) throw new SyncError('1С не отвечает')

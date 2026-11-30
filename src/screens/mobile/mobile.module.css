@@ -1,0 +1,238 @@
+/*
+ * Мобильная раскладка (партия 1). Токены — по выжимке ДС: поля экрана Space/3xl, шаг карточек Space/md,
+ * между секциями Space/7xl, карточка-строка Radius/5xl + обводка Surface/s3 внутрь, шторка Radius/big-component/md сверху.
+ * Типографика — web-шкала (Typeface-1): мобильная шкала Typeface-1-Mobile не включена без решения владельца.
+ * Без токена: высота нижней панели считается от Mobile-nav-item xl (56) + отступы.
+ */
+.app {
+  --m-gutter: var(--space-3xl);
+  --m-nav-h: calc(var(--space-16xl) + var(--space-md) * 2);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--surface-s1);
+  color: var(--text-high-em);
+}
+
+/* ---------- Шапка ---------- */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: var(--space-16xl);
+  padding: env(safe-area-inset-top, 0px) var(--m-gutter) 0;
+  background: var(--surface-s1);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-left: calc(var(--space-xs) * -1);
+  padding: var(--space-xs);
+  border: 0;
+  background: none;
+  color: var(--text-primary-high-em);
+  border-radius: var(--radius-small-component-md);
+  cursor: pointer;
+  flex: none;
+}
+.back:focus-visible {
+  outline: none;
+  box-shadow: var(--pressed-primary);
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.titleSmall {
+  text-align: center;
+}
+.action {
+  flex: none;
+  display: flex;
+  gap: var(--space-xs);
+}
+
+/* ---------- Контент ---------- */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--m-gutter) calc(var(--m-nav-h) + var(--space-7xl));
+}
+.bare {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+.sectionTitle {
+  margin: 0;
+  color: var(--text-low-em);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Низ над навигацией: поле Кипи, плашка выбора */
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--m-nav-h);
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--m-gutter);
+  background: var(--surface-s1);
+}
+
+/* ---------- Нижняя панель ---------- */
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 12;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  padding: var(--space-md) var(--space-xs) calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface-special-light-s0-dark-s2);
+  box-shadow: 0 -1px 0 var(--surface-s3);
+  backdrop-filter: var(--blur-24);
+}
+.navSlot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.navSlot > button {
+  max-width: 100%;
+}
+.navCount[class] {
+  position: absolute;
+  top: calc(var(--space-xs) * -1);
+  left: 55%;
+  pointer-events: none;
+}
+.navDot[class] {
+  position: absolute;
+  top: var(--space-xs);
+  left: 58%;
+}
+.navCenter {
+  gap: var(--space-xxs);
+  margin-top: calc(var(--space-7xl) * -1);
+}
+.navCenterLabel {
+  color: var(--text-low-em);
+}
+.navCenterOn {
+  color: var(--text-high-em);
+}
+
+/* ---------- Карточки-строки (patterns «карточка-строка»: без тени, обводка Surface/s3 внутрь, Radius/5xl) ---------- */
+.row[class] {
+  border-radius: var(--radius-5xl);
+  background: var(--surface-s0);
+  box-shadow: inset 0 0 0 1px var(--surface-s3);
+  cursor: pointer;
+}
+.row[class]:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--surface-s3), var(--pressed-primary);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  border-radius: var(--radius-5xl);
+  background: var(--surface-s0);
+  box-shadow: inset 0 0 0 1px var(--surface-s3);
+}
+.cardRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.muted {
+  color: var(--text-low-em);
+}
+.empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-19xl) var(--space-7xl);
+  text-align: center;
+  color: var(--text-med-em);
+}
+.fill[class] {
+  width: 100%;
+  --switcher-width: 100%;
+  --batch-bar-width: 100%;
+  --result-banner-width: 100%;
+  --dashboard-info-width: 100%;
+}
+
+/* Пара кнопок одной ширины, главная справа (класс правки «кнопки в паре — поровну») */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+.pair > * {
+  width: 100%;
+}
+
+/* Тосты «готово» — над навигацией, по ширине экрана с полями */
+.toasts {
+  position: fixed;
+  left: var(--m-gutter, var(--space-3xl));
+  right: var(--m-gutter, var(--space-3xl));
+  bottom: calc(var(--space-16xl) + var(--space-md) * 3);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.toasts > * {
+  max-width: 100%;
+}
+
+/* Переключатель очередей на 375: поля сегмента Space/xs вместо Space/md — «На согласовании · 5» помещается без обрезки. */
+.seg[class] > * {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-left: var(--space-xs);
+  padding-right: var(--space-xs);
+}
+
+/* Описание в карточке-строке переносится, а не обрезается многоточием (длинные должности: «руководитель группы мерчендайзеров»). */
+.row[class] [class*='description'] {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}

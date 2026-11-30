@@ -1,0 +1,58 @@
+/* Панель справа на телефоне — отдельный экран во весь экран: «‹ Назад», заголовок, тело с прокруткой, низ закреплён. */
+.page {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-s1);
+  animation: page-in 0.22s ease-out;
+}
+@keyframes page-in {
+  from {
+    transform: translateX(var(--space-7xl));
+    opacity: 0;
+  }
+}
+.top {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-16xl);
+  padding: env(safe-area-inset-top, 0px) var(--space-3xl) 0;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+  margin-left: calc(var(--space-xs) * -1);
+  border: 0;
+  background: none;
+  color: var(--text-primary-high-em);
+  border-radius: var(--radius-small-component-md);
+  cursor: pointer;
+}
+.back:focus-visible {
+  outline: none;
+  box-shadow: var(--pressed-primary);
+}
+.title {
+  margin: 0;
+  padding: 0 var(--space-3xl) var(--space-md);
+}
+.body[class] {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 var(--space-md) var(--space-7xl);
+}
+.footer {
+  padding: var(--space-md) var(--space-3xl) calc(var(--space-md) + env(safe-area-inset-bottom, 0px));
+  background: var(--surface-s1);
+  box-shadow: 0 -1px 0 var(--surface-s3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    animation: none;
+  }
+}

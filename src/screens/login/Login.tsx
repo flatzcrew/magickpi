@@ -61,6 +61,9 @@ export function Login() {
             inputLabel="Логин"
             placeholder="ivanov.i"
             autoComplete="username"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             value={name}
             onChange={(e) => (setName(e.target.value), setError(null))}
             state={nameErr || error ? 'danger' : undefined}

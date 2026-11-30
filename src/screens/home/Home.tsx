@@ -23,7 +23,7 @@ interface Line {
   text: ReactNode
 }
 
-const SUGGEST = {
+export const SUGGEST = {
   manager: ['Покажи задачи на согласовании', 'Найди сотрудника', 'Кто в команде в красной зоне?', 'Как считается мой результат?'],
   employee: ['Как считается мой результат?', 'Какие у меня задачи?', 'Что мне нужно закрыть?'],
 }
@@ -35,7 +35,7 @@ const go = (to: string, label: string) => (
 )
 
 /** Ответ Кипи по мок-данным: null — не понял вопрос. */
-function answer(q: string, personId: string, role: 'manager' | 'employee'): ReactNode | null {
+export function answer(q: string, personId: string, role: 'manager' | 'employee'): ReactNode | null {
   const { people, tasks, matrices } = getState()
   const text = q.toLowerCase()
   const mine = people.filter((p) => p.managerId === personId)

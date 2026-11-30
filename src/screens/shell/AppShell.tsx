@@ -16,6 +16,8 @@ import { useSession } from './session'
 import { Overlays } from '../overlays/Overlays'
 import { Toasts } from './Toasts'
 import { Onboarding } from '../onboarding/Onboarding'
+import { useMobile } from './useMobile'
+import { MobileShell } from '../mobile/MobileShell'
 import s from './AppShell.module.css'
 
 export type NavValue = 'kipi' | 'matrix' | 'team' | 'tasks' | 'notifications'
@@ -43,8 +45,8 @@ const readPref = () => {
   }
 }
 
-const THEME = 'kpi-screens-theme'
-const readTheme = () => {
+export const THEME = 'kpi-screens-theme'
+export const readTheme = () => {
   try {
     return localStorage.getItem(THEME) ?? 'system'
   } catch {
@@ -52,7 +54,7 @@ const readTheme = () => {
   }
 }
 
-function applyTheme(theme: string) {
+export function applyTheme(theme: string) {
   const dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
   document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   document.documentElement.dataset.themePref = theme
@@ -60,7 +62,14 @@ function applyTheme(theme: string) {
 // Тема применяется при загрузке приложения (и на входе), а не только когда открыт каркас.
 applyTheme(readTheme())
 
-export function AppShell({ active, launcher = true, layout = 'card', sidebar = 'collapsed', children }: AppShellProps) {
+/** На телефоне (< 768) экраны веба вне мобильной партии открываются в мобильном каркасе: без сайдбара, с нижней панелью. */
+export function AppShell(props: AppShellProps) {
+  const mobile = useMobile()
+  if (mobile) return <MobileShell active={props.active === 'notifications' ? 'profile' : props.active}>{props.children}</MobileShell>
+  return <DesktopShell {...props} />
+}
+
+function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'collapsed', children }: AppShellProps) {
   const { person, role } = useSession()
   const tasks = useStore((st) => st.tasks)
   const people = useStore((st) => st.people)

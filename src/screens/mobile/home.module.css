@@ -1,0 +1,59 @@
+/* N2 · Кипи: лента чата; сводка — сообщение-карточка со строками-переходами (List md), отступ слева под аватар Кипи. */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding-bottom: calc(var(--space-19xl) * 2);
+}
+.msg[class] {
+  --kipi-message-width: 100%;
+}
+.cardLine {
+  padding-left: calc(var(--space-12xl) + var(--space-xs));
+}
+.msgCard {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-5xl);
+  background: var(--surface-s0);
+  box-shadow: inset 0 0 0 1px var(--surface-s3);
+}
+.msgTitle {
+  padding: var(--space-md) var(--space-xs) var(--space-xs);
+  color: var(--text-low-em);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.msgRow[class] {
+  cursor: pointer;
+  border-radius: var(--radius-xl);
+  box-shadow: inset 0 -1px 0 var(--outline-low-em);
+}
+.msgRow[class]:last-child {
+  box-shadow: none;
+}
+.msgRow[class]:focus-visible {
+  outline: none;
+  box-shadow: var(--pressed-primary);
+}
+.red {
+  color: var(--text-danger-high-em);
+}
+.mine {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.chips {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chips > * {
+  flex: none;
+}
+.end {
+  height: 1px;
+}

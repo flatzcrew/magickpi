@@ -11,6 +11,7 @@ import { OverlayPanel, PANEL_WIDE, PanelSection, PanelStack, PanelText, PanelVal
 import { usePeriod } from '../shell/session'
 import { useCanEditKpi } from '../matrix/Matrix'
 import { fileIcon } from '../shell/Files'
+import { useMobile } from '../shell/useMobile'
 import s from './indicator.module.css'
 
 const LOG_COLUMNS = [
@@ -29,6 +30,8 @@ export function IndicatorPanel({ personId, itemId }: { personId: string; itemId:
   const period = usePeriod()
   const tab = query.get('ktab') === 'log' ? 'log' : 'chart'
   const canEdit = useCanEditKpi(personId)
+  // Телефон (мобильная доска n8-d2): значения сеткой 2 × 3, вкладки поменьше — подписи не обрезаются
+  const mobile = useMobile()
   const close = () => closeOverlay('kpi', 'ktab')
   const item = matrices.find((m) => m.personId === personId && m.period === period.id)?.groups.flatMap((g) => g.items).find((i) => i.id === itemId)
   if (!item) return null
@@ -47,6 +50,7 @@ export function IndicatorPanel({ personId, itemId }: { personId: string; itemId:
           <>
             <KpiStatus status={v.status} type="1+1" value={fmtPct(v.completion)} />
             <PanelValues
+              columns={mobile ? 2 : undefined}
               items={[
                 ['Вес', `${item.weight}%`],
                 ['План', fmtValue(item, item.plan)],
@@ -82,7 +86,7 @@ export function IndicatorPanel({ personId, itemId }: { personId: string; itemId:
       </PanelSection>
       <PanelSection title="Как считается результат">
         <Switcher
-          size="lg"
+          size={mobile ? 'sm' : 'lg'}
           className={s.tabs}
           value={tab}
           onChange={(t) => setQuery({ ktab: t === 'log' ? 'log' : null }, { replace: true })}
