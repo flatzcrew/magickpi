@@ -1,7 +1,7 @@
 /*
  * Мобильная раскладка (партия 1). Токены — по выжимке ДС: поля экрана Space/3xl, шаг карточек Space/md,
  * между секциями Space/7xl, карточка-строка Radius/5xl + обводка Surface/s3 внутрь, шторка Radius/big-component/md сверху.
- * Типографика — web-шкала (Typeface-1): мобильная шкала Typeface-1-Mobile не включена без решения владельца.
+ * Типографика — мобильная шкала Typeface-1-Mobile (включается токенами при ширине < 768). Фокус с клавиатуры — FocusRing 2px Outline/primary-high-em внутрь (patterns.md).
  * Без токена: высота нижней панели считается от Mobile-nav-item xl (56) + отступы.
  */
 .app {
@@ -41,8 +41,8 @@
   flex: none;
 }
 .back:focus-visible {
-  outline: none;
-  box-shadow: var(--pressed-primary);
+  outline: 2px solid var(--outline-primary-high-em);
+  outline-offset: -2px;
 }
 .title {
   flex: 1;
@@ -157,8 +157,8 @@
   cursor: pointer;
 }
 .row[class]:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 1px var(--surface-s3), var(--pressed-primary);
+  outline: 2px solid var(--outline-primary-high-em);
+  outline-offset: -2px;
 }
 .card {
   display: flex;

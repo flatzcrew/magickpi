@@ -111,8 +111,8 @@
   cursor: pointer;
 }
 .redRow:focus-visible {
-  outline: none;
-  box-shadow: var(--pressed-primary);
+  outline: 2px solid var(--outline-primary-high-em);
+  outline-offset: -2px;
 }
 
 /* Шапка модалки как в кадрах (234:7802): снизу Space/7xl (в мастере large — Space/10xl). */

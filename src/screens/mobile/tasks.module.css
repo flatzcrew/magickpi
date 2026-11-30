@@ -45,6 +45,6 @@
   overflow: hidden;
 }
 .open:focus-visible {
-  outline: none;
-  box-shadow: var(--pressed-primary);
+  outline: 2px solid var(--outline-primary-high-em);
+  outline-offset: -2px;
 }

@@ -34,8 +34,8 @@
   box-shadow: none;
 }
 .msgRow[class]:focus-visible {
-  outline: none;
-  box-shadow: var(--pressed-primary);
+  outline: 2px solid var(--outline-primary-high-em);
+  outline-offset: -2px;
 }
 .red {
   color: var(--text-danger-high-em);

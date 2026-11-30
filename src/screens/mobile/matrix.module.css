@@ -26,8 +26,8 @@
   text-align: left;
 }
 .smart:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 1px var(--surface-s3), var(--pressed-primary);
+  outline: 2px solid var(--outline-primary-high-em);
+  outline-offset: -2px;
 }
 .tags {
   display: flex;
@@ -69,8 +69,8 @@
   cursor: pointer;
 }
 .itemHead:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 2px var(--outline-primary-high-em);
+  outline: 2px solid var(--outline-primary-high-em);
+  outline-offset: -2px;
 }
 .lamp {
   width: var(--space-md);

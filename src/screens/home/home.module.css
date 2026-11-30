@@ -65,8 +65,8 @@
   box-shadow: var(--elevation-e2);
 }
 .tile[class]:focus-visible {
-  outline: none;
-  box-shadow: var(--pressed-primary);
+  outline: 2px solid var(--outline-primary-high-em);
+  outline-offset: 0; /* снаружи: внутренний слой DashboardInfo перекрывает кольцо внутри */
 }
 .tileWide {
   grid-column: 1 / -1;
