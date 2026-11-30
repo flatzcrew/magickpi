@@ -18,3 +18,14 @@
 - Доступ публичный: Vercel Authentication выключен (Deployment Protection).
 - Вход: `/` — индекс экранов с входом по роли; тестовые учётки — `src/data/mock.ts`.
 - Локально: `npm install` → `npm run dev`.
+
+## Дашборд юзер-тестов (`directive_dashboard`, 2026-11-30)
+
+- Путь: прототип на Vercel (https) → сбор на своём сервере через туннель ngrok (https).
+- Сбор: https://sulfide-studied-trio.ngrok-free.dev (`/health` → `{"ok":true}`). На сервере — служба `ut-collect` (Node, порт 8787, данные `/opt/ut-dashboard/data/events.jsonl`) и служба `ut-tunnel` (ngrok с постоянным адресом); обе поднимаются после перезагрузки.
+- Дашборд: http://213.155.13.218/dashboard/ (nginx на сервере, статика `/opt/ut-dashboard/app`). Источник конфига — `dashboard/app/config.js` в рабочей среде, гипотезы — `dashboard/hypotheses.json`.
+- Трекер: `public/track.js`, подключён в `index.html` (`data-endpoint` → адрес сбора). Метки кликов `data-track`: `home.pending`, `home.toclose`, `home.redzone`, `redzone.open-matrix`.
+- Сценарии (руководитель, вход `smirnov.a` / пароль из `src/data/mock.ts`): `approve-tasks` — найти задачи на согласовании; `red-zone` — разобрать сотрудника в красной зоне; `own-result` — понять свой результат. Ссылка U-теста: `https://magickpi-screens.vercel.app/login?ut_task=<id>`.
+- Гипотезы h1–h4 с порогами (из PRD, O1/O2) — на сервере в `data/hypotheses.json`.
+- Доступ к серверу — по SSH-ключу агента; пароль сервера и токен ngrok в файлах не хранятся.
+- Обновить сценарии/гипотезы: поправить `dashboard/app/config.js` / `hypotheses.json` и залить на сервер в `/opt/ut-dashboard/app/` и `/opt/ut-dashboard/data/`.
