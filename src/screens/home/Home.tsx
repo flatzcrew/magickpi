@@ -148,9 +148,10 @@ export function Home() {
   const owners = (list: { ownerId: string }[]) => `у ${plural(new Set(list.map((t) => t.ownerId)).size, 'сотрудника', 'сотрудников', 'сотрудников')}`
 
   // Плашки сводки (правки 2026-11-29): вся плашка — переход, стрелка Feature-icon показывает, что она кликабельна
-  const tile = (label: string, value: string, sub: string, open: () => void, wide = false) => (
+  const tile = (label: string, value: string, sub: string, open: () => void, wide = false, track?: string) => (
     <DashboardInfo
       key={label}
+      data-track={track}
       className={`${s.tile} ${wide ? s.tileWide : ''}`}
       role="link"
       tabIndex={0}
@@ -200,9 +201,9 @@ export function Home() {
         <h2 className={`${s.sideTitle} ui-heading-1-semibold`}>{role === 'manager' ? 'Ждёт вашего решения' : 'Мой месяц'}</h2>
         {role === 'manager' && (
           <div className={s.tiles}>
-            {tile('На согласовании', plural(own('on-approval').length, 'задача', 'задачи', 'задач'), owners(own('on-approval')), () => navigate('/tasks'))}
-            {tile('Ждут закрытия', plural(own('done').length, 'задача', 'задачи', 'задач'), owners(own('done')), () => navigate('/tasks?tab=close'))}
-            {tile('Команда', plural(red.length, 'сотрудник', 'сотрудника', 'сотрудников'), 'в красной зоне', () => (red.length ? setQuery({ redzone: '1' }) : navigate('/team')), true)}
+            {tile('На согласовании', plural(own('on-approval').length, 'задача', 'задачи', 'задач'), owners(own('on-approval')), () => navigate('/tasks'), false, 'home.pending')}
+            {tile('Ждут закрытия', plural(own('done').length, 'задача', 'задачи', 'задач'), owners(own('done')), () => navigate('/tasks?tab=close'), false, 'home.toclose')}
+            {tile('Команда', plural(red.length, 'сотрудник', 'сотрудника', 'сотрудников'), 'в красной зоне', () => (red.length ? setQuery({ redzone: '1' }) : navigate('/team')), true, 'home.redzone')}
           </div>
         )}
         <ResultBanner

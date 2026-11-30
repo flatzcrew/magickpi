@@ -334,6 +334,7 @@ export function RedZoneModal() {
             role="link"
             tabIndex={0}
             className={s.redRow}
+            data-track="redzone.open-matrix"
             lead={<Avatar type="text" size="md" initials={p.initials} />}
             description={p.role}
             trailText={<span className={s.redValue}>{fmtPct(r?.result)}</span>}
