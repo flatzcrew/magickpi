@@ -18,14 +18,14 @@ import { usePeriod, useSession } from '../shell/session'
 import s from './dialogs.module.css'
 
 /** Поле только для чтения (Сотрудник / Месяц): иконка, подпись caption, значение body-2 на Surface/s2. Локальная композиция. */
-function ReadField({ icon, label, value }: { icon: string; label: string; value: string }) {
+function ReadField({ icon, label, value }: { icon?: string; label: string; value: string }) {
   return (
     <div className={s.readField}>
       <span className={s.readLabel}>
-        <Icon name={icon} size={16} />
+        {icon && <Icon name={icon} size={16} />}
         <span className="ui-caption-2-normal">{label}</span>
       </span>
-      <span className={`${s.readValue} ui-body-2-semibold`}>{value}</span>
+      <span className={`${s.readValue} ${icon ? '' : s.readValuePlain} ui-body-2-semibold`}>{value}</span>
     </div>
   )
 }
@@ -44,14 +44,18 @@ function Actions({ primary, onPrimary, onCancel, busy, disabled, danger }: { pri
   )
 }
 
-function Dialog({ heading, description, onClose, actions, children }: { heading: string; description?: string; onClose: () => void; actions: ReactNode; children: ReactNode }) {
+function Dialog({ heading, description, onClose, actions, children }: { heading: string; description?: ReactNode; onClose: () => void; actions: ReactNode; children: ReactNode }) {
   useEscape(onClose)
   return (
     // По кадрам модалок (234:7802): заголовок UI/heading-3/bold, заголовок и описание по центру, под шапкой Space/7xl
     <Modal
       size="large"
       onClose={onClose}
-      header={{ heading: <span className="ui-heading-3-bold">{heading}</span>, description, headingSize: 'lg', align: 'center', className: s.dialogHeader, onClose }}
+      header={{
+        heading: <span className="ui-heading-3-bold">{heading}</span>,
+        // Подзаголовок крупнее мастера (UI/para → UI/body-2, правки 2026-11-30): мелкий текст терялся
+        description: description != null ? <span className="ui-body-2-normal">{description}</span> : undefined,
+        headingSize: 'lg', align: 'center', className: s.dialogHeader, onClose }}
       actions={{ children: actions }}
     >
       <div className={s.body}>{children}</div>
@@ -87,7 +91,7 @@ export function RejectModal({ id }: { id: string }) {
   }
   return (
     <Dialog heading="Отклонить задачу" onClose={close} actions={<Actions primary="Отклонить" danger onPrimary={submit} onCancel={close} busy={busy} />}>
-      <p className={`${s.muted} ui-body-1-normal`}>«{task.title}»</p>
+      <ReadField label="Задача" value={task.title} />
       <InputField
         type="textarea"
         inputLabel="Почему отклоняете"
@@ -304,7 +308,17 @@ export function RedZoneModal() {
   return (
     <Dialog
       heading="Красная зона"
-      description={red.length ? `${plural(red.length, 'сотрудник', 'сотрудника', 'сотрудников')} с результатом ниже 80% за месяц. Откройте матрицу, чтобы разобраться` : 'В красной зоне никого — все выше 80%'}
+      description={
+        red.length ? (
+          <>
+            {plural(red.length, 'сотрудник', 'сотрудника', 'сотрудников')} с результатом ниже 80% за месяц.
+            <br />
+            Откройте матрицу, чтобы разобраться
+          </>
+        ) : (
+          'В красной зоне никого — все выше 80%'
+        )
+      }
       onClose={close}
       actions={
         <Button type="tertiary" size="md" onClick={close}>
@@ -322,7 +336,7 @@ export function RedZoneModal() {
             className={s.redRow}
             lead={<Avatar type="text" size="md" initials={p.initials} />}
             description={p.role}
-            trailText={fmtPct(r?.result)}
+            trailText={<span className={s.redValue}>{fmtPct(r?.result)}</span>}
             trailDescription="результат месяца"
             rightIcons={['chevron-right']}
             onClick={() => navigate(`/team/${p.id}`)}

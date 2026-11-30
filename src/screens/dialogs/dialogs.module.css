@@ -119,3 +119,13 @@
 .dialogHeader[class] {
   padding-bottom: var(--space-7xl);
 }
+
+/* Поле без иконки (задача в «Отклонить»): значение без отступа под иконку. */
+.readValuePlain[class] {
+  padding-left: var(--space-zero);
+}
+
+/* Красная зона: результат сотрудника красным — та же логика, что у статуса «не выполнен». */
+.redValue {
+  color: var(--text-danger-high-em);
+}
