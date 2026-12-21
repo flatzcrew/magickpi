@@ -97,6 +97,7 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'onChang
   /** ✅ Профиль: expanded — строка List сверху нижнего блока; collapsed — Avatar при showProfile. `false` скрывает. */
   profile?: SidebarProfile | false
   /** collapsed-compact: ✅ showProfile (в ките false). */
+  profileAtTop?: boolean
   showProfile?: boolean
   onProfileClick?: MouseEventHandler<HTMLElement>
   /** Переключатель темы (Switcher sm); `false` скрывает. */
@@ -120,6 +121,7 @@ export function Sidebar({
   activeType,
   bottomItems = DEMO_BOTTOM,
   profile = DEMO_PROFILE,
+  profileAtTop = false,
   showProfile = false,
   onProfileClick,
   themes = DEMO_THEMES,
@@ -136,6 +138,21 @@ export function Sidebar({
     item.onClick?.(e)
     onChange?.(item.value)
   }
+
+  const profileRow = profile && (
+      <List
+        size="md"
+        image={profile.src}
+        imageSize="lg"
+        lead={!profile.src && profile.initials ? <Avatar type="text" size="sm" initials={profile.initials} /> : undefined}
+        description={profile.subtitle}
+        rightIcons={profile.icon ? [profile.icon] : undefined}
+        className={styles.profile}
+        onClick={onProfileClick}
+      >
+        {profile.name}
+      </List>
+    )
 
   const defaultHeader = (
     <div className={styles.brand}>
@@ -265,13 +282,14 @@ export function Sidebar({
             )}
           </div>
           {ctaNode && <div className={styles.ctas}>{ctaNode}</div>}
+          {profileAtTop && showProfile && profile && <div className={styles.profileTop}><Avatar type="text" size="md" initials={profile.initials} /></div>}
           <div className={styles.cSection}>
             <div className={styles.cNav}>{sections.flatMap((sec) => sec.items).map((it) => compactItem(it, it.value === current))}</div>
           </div>
         </div>
         <div className={styles.cBottom}>
           {/* Порядок как в развёрнутом: профиль сверху нижнего блока, под ним пункты. */}
-          {showProfile && profile && (
+          {showProfile && !profileAtTop && profile && (
             <button
               type="button"
               className={styles.cProfile}
@@ -297,6 +315,7 @@ export function Sidebar({
       <div className={styles.top}>
         <div className={styles.header}>{header ?? defaultHeader}</div>
         {ctaNode && <div className={styles.ctas}>{ctaNode}</div>}
+        {profileAtTop && <div className={styles.profileTop}>{profileRow}</div>}
         <div className={styles.topSection}>
           {sections.map((section, i) => (
             <div key={i} className={styles.section}>
@@ -311,20 +330,7 @@ export function Sidebar({
 
       <div className={styles.bottom}>
         <div className={styles.bottomCard}>
-          {profile && (
-            <List
-              size="md"
-              image={profile.src}
-              imageSize="lg"
-              lead={!profile.src && profile.initials ? <Avatar type="text" size="sm" initials={profile.initials} /> : undefined}
-              description={profile.subtitle}
-              rightIcons={profile.icon ? [profile.icon] : undefined}
-              className={styles.profile}
-              onClick={onProfileClick}
-            >
-              {profile.name}
-            </List>
-          )}
+          {!profileAtTop && profileRow}
           {themeNode}
           {bottomItems.length > 0 && <div className={styles.bottomList}>{bottomItems.map(bottomItem)}</div>}
         </div>

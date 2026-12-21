@@ -3,7 +3,7 @@ import { useStore } from './data/store'
 import { useRoute } from './router'
 import { Home } from './screens/home/Home'
 import { Login } from './screens/login/Login'
-import { Matrix, MatrixPage } from './screens/matrix/Matrix'
+import { MatrixPage } from './screens/matrix/Matrix'
 import { MobileHome } from './screens/mobile/MobileHome'
 import { MobileGroup, MobileMatrix } from './screens/mobile/MobileMatrix'
 import { MobileProfile } from './screens/mobile/MobileProfile'
@@ -21,7 +21,7 @@ import { Toasts } from './screens/shell/Toasts'
  * свои адреса телефона — /profile, /tasks/:id, …/kpi/:gid — на вебе открывают ближайший экран веба.
  */
 function App() {
-  const { path, href } = useRoute()
+  const { path, href, query } = useRoute()
   const session = useStore((s) => s.session)
   const mobile = useMobile()
 
@@ -52,8 +52,8 @@ function App() {
   }
 
   if (path === '/kipi') return <Home />
-  if (path === '/matrix' || (group && !group[1])) return <Matrix />
-  if (manager && path === '/team') return <Team />
+  if (path === '/matrix' || (group && !group[1])) return <MatrixPage personId={me} />
+  if (manager && path === '/team') return <MatrixPage personId={query.get('emp') ?? me} />
   if (manager && team) return <MatrixPage personId={team[1]} />
   if (manager && group?.[1]) return <MatrixPage personId={group[1]} />
   if (manager && (path === '/tasks' || empTasks)) return <Tasks />

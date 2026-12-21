@@ -1,23 +1,39 @@
-/* Карточки базы в колонке — FILL: фиксированные ширины мастеров (400/469) вынесены в переменные компонентов. */
-.card[class] {
-  width: 100%;
-  max-width: 100%;
-  --employee-card-width: 100%;
-  --employee-header-width: 100%;
-  --kpi-card-width: 100%;
-  --task-card-width: 100%;
-  --month-progress-width: 100%;
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  min-width: 0;
+  color: var(--text-high-em);
 }
-
-.search {
-  width: 100%;
-}
-
-/* Switcher во всю ширину панели (131:3906): пункты делят ширину поровну. */
-.switcher > * {
+.tree h2, .tree ul { margin: 0; padding: 0; list-style: none; }
+.tree ul ul { padding-left: var(--space-3xl); }
+.row, .person, .toggle { display: flex; align-items: center; }
+.row { border-radius: var(--radius-3xl); }
+.row:hover { background: var(--surface-s1); }
+.row[data-selected='true'] { background: var(--surface-primary-base-em); box-shadow: inset 0 0 0 1px var(--outline-primary-high-em); }
+.toggle { flex: 0 0 var(--space-10xl); justify-content: center; }
+.person {
   flex: 1;
-}
-
-.pick {
+  min-width: 0;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-md) var(--space-xl) 0;
+  color: inherit;
+  background: none;
+  border: none;
+  text-align: left;
   cursor: pointer;
+}
+.identity { display: grid; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.identity > :last-child { color: var(--text-med-em); }
+.person > :last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (min-width: 768px) {
+  .tree {
+    position: sticky;
+    top: var(--space-3xl);
+    max-height: calc(100dvh - var(--space-10xl));
+    overflow: auto;
+    padding: var(--space-7xl) var(--space-3xl);
+    border-right: 1px solid var(--outline-low-em);
+  }
+  .tree > ul { overflow: auto; }
 }

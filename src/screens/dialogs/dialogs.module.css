@@ -99,22 +99,6 @@
   text-align: center;
 }
 
-/* Красная зона: строки сотрудников столбцом, шаг Space/md; строка кликабельна. */
-.redList {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-.redRow {
-  border: 1px solid var(--surface-s3);
-  border-radius: var(--radius-3xl);
-  cursor: pointer;
-}
-.redRow:focus-visible {
-  outline: 2px solid var(--outline-primary-high-em);
-  outline-offset: -2px;
-}
-
 /* Шапка модалки как в кадрах (234:7802): снизу Space/7xl (в мастере large — Space/10xl). */
 .dialogHeader[class] {
   padding-bottom: var(--space-7xl);
@@ -123,9 +107,4 @@
 /* Поле без иконки (задача в «Отклонить»): значение без отступа под иконку. */
 .readValuePlain[class] {
   padding-left: var(--space-zero);
-}
-
-/* Красная зона: результат сотрудника красным — та же логика, что у статуса «не выполнен». */
-.redValue {
-  color: var(--text-danger-high-em);
 }

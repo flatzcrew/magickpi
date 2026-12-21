@@ -1,6 +1,6 @@
 /*
  * N2 · Кипи на телефоне — только чат (r3-n2-a). Первые сообщения Кипи — сводка: приветствие и сообщение-карточка
- * «Ждёт вашего решения» со строками-переходами: на согласовании · ждут закрытия · в красной зоне · Моя матрица (r3-n2-b).
+ * «Ждёт вашего решения» со строками-переходами: на согласовании · ждут закрытия · Моя матрица (r3-n2-b).
  * Нулевые строки не показываются; если решать нечего — Кипи говорит, что всё разобрано, в карточке только матрица (r3-n2-c, r2-n2-d).
  * Подсказки и поле ввода прибиты к низу над навигацией (r2-n2-b). Ответы — та же логика, что в вебе (home/Home.tsx).
  */
@@ -9,7 +9,7 @@ import type { ReactNode } from 'react'
 import { Chip, InputField, KipiMessage, KpiStatus, List } from '../../components'
 import type { KipiMessageAuthor, KipiMessageState } from '../../components'
 import { fmtPct, plural } from '../../data/calc'
-import { navigate, setQuery } from '../../router'
+import { navigate } from '../../router'
 import { answer, SUGGEST } from '../home/Home'
 import { useSession } from '../shell/session'
 import { MobileShell } from './MobileShell'
@@ -36,7 +36,6 @@ function SummaryCard() {
       {role === 'manager' && d.any && <span className={`${h.msgTitle} ui-caption-2-medium`}>Ждёт вашего решения</span>}
       {role === 'manager' && d.pending > 0 && row('p', 'На согласовании', plural(d.pending, 'задача', 'задачи', 'задач'), () => navigate('/tasks'))}
       {role === 'manager' && d.toClose > 0 && row('c', 'Ждут закрытия', plural(d.toClose, 'задача', 'задачи', 'задач'), () => navigate('/tasks?tab=close'))}
-      {role === 'manager' && d.red > 0 && row('r', 'В красной зоне', <span className={h.red}>{plural(d.red, 'сотрудник', 'сотрудника', 'сотрудников')}</span>, () => setQuery({ redzone: '1' }))}
       {row('m', 'Моя матрица', fmtPct(d.me?.result), () => navigate('/matrix'), d.me && <KpiStatus status={d.me.status} type="1" />)}
     </div>
   )
@@ -45,7 +44,7 @@ function SummaryCard() {
 export function MobileHome() {
   const { person, role } = useSession()
   const d = useDecisions()
-  const first = person.name.split(' ')[0]
+  const first = person.name.split(' ')[1]
   const [draft, setDraft] = useState('')
   const [lines, setLines] = useState<Line[]>(() => [
     {
@@ -57,7 +56,7 @@ export function MobileHome() {
           ? `Добрый день, ${first}! Вот ваш результат за месяц. Спросите про расчёт или задачи.`
           : d.any
             ? `Добрый день, ${first}! Вот что ждёт вашего решения за ноябрь:`
-            : `Добрый день, ${first}! Всё разобрано: задач на согласовании и к закрытию нет, в красной зоне никого.`,
+            : `Добрый день, ${first}! Всё разобрано: задач на согласовании и к закрытию нет.`,
     },
     { id: 1, author: 'kipi', state: 'default', text: <SummaryCard /> },
     ...(role === 'manager' && d.any ? [{ id: 2, author: 'kipi' as const, state: 'default' as const, text: 'С чего начнём?' }] : []),

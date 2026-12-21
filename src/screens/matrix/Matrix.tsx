@@ -3,17 +3,14 @@
  * Живая: значения из мок-слоя, группы раскрываются, строка открывает карточку показателя, месяц переключается,
  * закрытый период — только просмотр (FLOW-07). SMART-задачи — действия по роли и статусу (FLOW-04, FLOW-05).
  * Адрес: /matrix — своя, /team/:id — сотрудника; ?period=2026-10 · ?sel=ID,ID (выбор задач руководителем).
- * Правки 2026-11-29: показатели выбираются чекбоксами и правятся вручную (?kedit=ID,ID — вес, план, факт, файлы) в своей
- * матрице и у подчинённых; «Создать задачу» есть и в своей матрице руководителя и не блокируется распределённым планом;
- * плашки выбора липнут к низу экрана.
  */
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { BatchBar, Button, InfoNote, KipiAvatar, MatrixRow, ResultBanner, Tag, TaskRow } from '../../components'
 import type { MatrixRowStatus } from '../../components'
-import { fmtPct, fmtValue, markLabel, matrixResult, smartRemaining, SMART_GROUP_PLAN } from '../../data/calc'
+import { fmtPct, fmtNum, markLabel, matrixResult, smartRemaining, SMART_GROUP_PLAN } from '../../data/calc'
 import { assessmentGroup, setStatus, useStore } from '../../data/store'
-import type { PeriodId } from '../../data/types'
+import { TeamTree } from '../team/Team'
 import type { Task } from '../../data/types'
 import { navigate, setQuery, useRoute } from '../../router'
 import { AppShell } from '../shell/AppShell'
@@ -30,6 +27,9 @@ export function useCanEditKpi(personId: string) {
   return !period.closed && (personId === person.id || role === 'manager')
 }
 
+const weight = (value: number) => value.toFixed(1).replace('.', ',')
+const percentage = (value: number | null) => fmtPct(value).replace('%', '')
+
 const rowStatus = (st: string): MatrixRowStatus => (st === 'nodata' ? 'progress' : (st as MatrixRowStatus))
 /** Клик по строке, но не по кнопке, чекбоксу или ссылке внутри неё. */
 export const fromRow = (e: MouseEvent) => !(e.target as HTMLElement).closest('button, input, label, a')
@@ -39,29 +39,17 @@ export function MatrixKpi({ personId }: { personId: string }) {
   const tasks = useStore((st) => st.tasks)
   const assessments = useStore((st) => st.assessments)
   const { person, role } = useSession()
-  const { query } = useRoute()
   const period = usePeriod()
   const [collapsed, setCollapsed] = useState<string[]>(['autumn'])
-  const [picked, setPicked] = useState<{ key: string; ids: string[] }>({ key: '', ids: [] })
-  const canEdit = useCanEditKpi(personId)
   const matrix = matrices.find((m) => m.personId === personId && m.period === period.id)
   if (!matrix) return null
-  // Выбор показателей сбрасывается при смене человека или месяца
-  const key = `${personId}|${period.id as PeriodId}`
-  const ksel = picked.key === key ? picked.ids : []
-  const setKsel = (ids: string[]) => setPicked({ key, ids })
-  // Плашки KPI и SMART стоят в одном месте у низа экрана: выбор показателей снимает выбор задач, и наоборот
-  const toggleItems = (ids: string[], on: boolean) => {
-    if (query.get('sel')) setQuery({ sel: null }, { replace: true })
-    setKsel(on ? [...new Set([...ksel, ...ids])] : ksel.filter((x) => !ids.includes(x)))
-  }
   const { views } = matrixResult(matrix.groups, tasks, personId, period.id)
   // Оценка руководителя — у каждой группы KPI своя (правки 2026-11-29, как в кадре 83:729)
   const assessmentOf = (groupId: string) => assessments.find((a) => a.personId === personId && a.period === period.id && assessmentGroup(a) === groupId)
   const canAssess = role === 'manager' && personId !== person.id && !period.closed
 
   return (
-    <Section tour="matrix-kpi" title={period.closed ? `Месячный KPI · ${period.short}` : 'Месячный KPI'}>
+    <Section tour="matrix-kpi" title={period.closed ? `Матрица · ${period.short}` : 'Матрица'}>
       <div className={`${p.list} ${p.scroll}`}>
         <MatrixColumns />
         <div className={p.stack}>
@@ -70,36 +58,35 @@ export function MatrixKpi({ personId }: { personId: string }) {
             return (
               <MatrixGroup key={g.group.id} tone={gi === 0 ? 'default' : 'muted'}>
                 <MatrixRow
+                  compact
                   level="group"
-                  checked={g.items.length > 0 && g.items.every((v) => ksel.includes(v.item.id))}
-                  onCheckedChange={canEdit ? (on) => toggleItems(g.items.map((v) => v.item.id), on) : undefined}
+                  statusLabel={Math.round(g.score)}
                   expanded={open}
                   onExpandedChange={() => setCollapsed((c) => (open ? [...c, g.group.id] : c.filter((x) => x !== g.group.id)))}
                   name={g.group.name}
                   status={rowStatus(g.status)}
-                  values={{ weight: `${g.group.weight}%`, plan: '—', fact: '—', completion: '—', score: fmtPct(g.score), weighted: fmtPct(g.weighted) }}
+                  values={{ weight: weight(g.group.weight), plan: '—', fact: '—', completion: '—', score: percentage(g.score), weighted: percentage(g.weighted) }}
                 />
                 {open &&
                   g.items.map((v) => (
                     <MatrixRow
                       key={v.item.id}
+                      compact
                       level="item"
-                      checked={ksel.includes(v.item.id)}
-                      onCheckedChange={canEdit ? (on) => toggleItems([v.item.id], on) : undefined}
                       className={p.clickable}
                       onClick={(e) => fromRow(e) && setQuery({ kpi: v.item.id })}
                       onKeyDown={(e) => e.key === 'Enter' && setQuery({ kpi: v.item.id })}
                       name={v.item.name}
                       status={rowStatus(v.status)}
                       noData={v.status === 'nodata'}
-                      statusLabel={fmtPct(v.completion)}
+                      statusLabel={v.completion == null ? '—' : Math.round(v.completion)}
                       values={{
-                        weight: `${v.item.weight}%`,
-                        plan: fmtValue(v.item, v.item.plan),
-                        fact: fmtValue(v.item, v.fact),
-                        completion: fmtPct(v.completion),
-                        score: fmtPct(v.score),
-                        weighted: fmtPct(v.weighted),
+                        weight: weight(v.item.weight),
+                        plan: fmtNum(v.item.plan),
+                        fact: fmtNum(v.fact),
+                        completion: percentage(v.completion),
+                        score: percentage(v.score),
+                        weighted: percentage(v.weighted),
                       }}
                     />
                   ))}
@@ -116,14 +103,6 @@ export function MatrixKpi({ personId }: { personId: string }) {
           })}
         </div>
       </div>
-      {canEdit && ksel.length > 0 && !query.get('sel') && (
-        <BatchBar
-          className={p.sticky}
-          count={`Выбрано ${ksel.length}`}
-          clearAction={{ label: 'Снять выбор', onClick: () => setKsel([]) }}
-          primaryAction={{ label: 'Внести показатели', onClick: () => setQuery({ kedit: ksel.join(',') }) }}
-        />
-      )}
     </Section>
   )
 }
@@ -234,60 +213,62 @@ export function MatrixPage({ personId }: { personId: string }) {
   const people = useStore((st) => st.people)
   const matrices = useStore((st) => st.matrices)
   const tasks = useStore((st) => st.tasks)
-  const { person: me } = useSession()
+  const { person: me, role } = useSession()
   const period = usePeriod()
   const owner = people.find((x) => x.id === personId)
   const matrix = matrices.find((m) => m.personId === personId && m.period === period.id)
-  const own = personId === me.id
+  const { query } = useRoute()
+  const smartTab = query.get('tab') === 'smart'
+  useEffect(() => {
+    if (smartTab) document.querySelector('[data-tour="matrix-smart"]')?.scrollIntoView()
+  }, [smartTab, personId])
+  const showTree = role === 'manager' && people.some(p => p.managerId === me.id)
+  const result = matrix && matrixResult(matrix.groups, tasks, personId, period.id)
 
   return (
-    <AppShell active={own ? 'matrix' : 'team'}>
-      <div className={s.page}>
-        {owner ? (
-          <>
-            <MatrixHeader
-              back={own ? undefined : 'Сотрудники'}
-              onBack={() => navigate('/team')}
-              person={<PersonTitle initials={owner.initials} name={owner.name} role={owner.role} />}
-            />
-            <div className={s.content}>
-              {period.closed && (
-                <InfoNote size="md" icon="lock">
-                  Период закрыт — {period.short} только для просмотра, действия недоступны
-                </InfoNote>
-              )}
-              {matrix && (
-                <ResultBanner
-                  data-tour="matrix-result"
-                  className={p.fill}
-                  type="month-result"
-                  title={
-                    /* В кадре 83:729 заголовок крупнее мастера: UI/heading-1/medium (оверрайд инстанса Summary 181:10) */
-                    <span className="ui-heading-1-medium">{`Результат за ${period.short}: ${fmtPct(matrixResult(matrix.groups, tasks, personId, period.id).result)}`}</span>
-                  }
-                  status={matrixResult(matrix.groups, tasks, personId, period.id).status}
-                />
-              )}
-              <MatrixKpi personId={personId} />
-              <MatrixSmart personId={personId} />
+    <AppShell active={showTree ? 'team' : 'matrix'}>
+      <div className={showTree ? s.layout : undefined}>
+        {showTree && <TeamTree selected={personId} />}
+        <div className={s.page} data-tour="team-employee">
+          {owner ? (
+            <>
+              <MatrixHeader
+                person={<PersonTitle initials={owner.initials} name={owner.name} role={owner.role} />}
+              />
+              <div className={s.content}>
+                {period.closed && (
+                  <InfoNote size="md" icon="lock">
+                    Период закрыт — {period.short} только для просмотра, действия недоступны
+                  </InfoNote>
+                )}
+                {result && (
+                  <ResultBanner
+                    data-tour="matrix-result"
+                    className={p.fill}
+                    type="month-result"
+                    title={
+                      /* В кадре 83:729 заголовок крупнее мастера: UI/heading-1/medium (оверрайд инстанса Summary 181:10) */
+                      <span className="ui-heading-1-medium">Результат за {period.short}: <span data-status={result.status} className={s.percent}>{fmtPct(result.result).replace('%', ' %')}</span></span>
+                    }
+                    showStatus={false}
+                  />
+                )}
+                {!matrix && <InfoNote size="md">Матрица за {period.short} ещё не поступила из 1С</InfoNote>}
+                <MatrixKpi key={personId} personId={personId} />
+                <MatrixSmart personId={personId} />
+              </div>
+            </>
+          ) : (
+            <div className={s.empty}>
+              <KipiAvatar size={96} state="error" />
+              <p className="ui-body-2-semibold">Сотрудник не найден</p>
+              <Button type="secondary" size="sm" onClick={() => navigate('/team')}>
+                К списку сотрудников
+              </Button>
             </div>
-          </>
-        ) : (
-          <div className={s.empty}>
-            <KipiAvatar size={96} state="error" />
-            <p className="ui-body-2-semibold">Сотрудник не найден</p>
-            <Button type="secondary" size="sm" onClick={() => navigate('/team')}>
-              К списку сотрудников
-            </Button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </AppShell>
   )
-}
-
-/** /matrix — своя матрица. */
-export function Matrix() {
-  const { person } = useSession()
-  return <MatrixPage personId={person.id} />
 }

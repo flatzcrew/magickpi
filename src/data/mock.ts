@@ -13,19 +13,19 @@ export const ACCOUNTS: Account[] = [
 ]
 
 export const PEOPLE: Person[] = [
-  { id: 'smirnov', name: 'Андрей Смирнов', role: 'руководитель отдела продаж', initials: 'АС' },
-  { id: 'sidorov', name: 'Пётр Сидоров', role: 'торговый представитель', initials: 'ПС', managerId: 'smirnov' },
-  { id: 'orlov', name: 'Денис Орлов', role: 'торговый представитель', initials: 'ДО', managerId: 'smirnov' },
-  { id: 'belova', name: 'Мария Белова', role: 'руководитель группы мерчендайзеров', initials: 'МБ', managerId: 'smirnov' },
-  { id: 'bezumnov', name: 'Павел Безумнов', role: 'водитель-экспедитор', initials: 'ПБ', managerId: 'smirnov' },
-  { id: 'osidorova', name: 'Ольга Сидорова', role: 'торговый представитель', initials: 'ОС', managerId: 'smirnov' },
-  { id: 'bezurokova', name: 'Алиса Безурокова', role: 'мерчендайзер', initials: 'АБ', managerId: 'smirnov' },
-  { id: 'mongolov', name: 'Олег Монголов', role: 'мерчендайзер', initials: 'ОМ', managerId: 'belova' },
-  { id: 'chipinkosova', name: 'Ирина Чипинкосова', role: 'мерчендайзер', initials: 'ИЧ', managerId: 'belova' },
-  { id: 'zubenko', name: 'Михаил Зубенко', role: 'мерчендайзер', initials: 'МЗ', managerId: 'belova' },
+  { id: 'smirnov', name: 'Смирнов Андрей В.', role: 'Руководитель отдела продаж', initials: 'СА' },
+  { id: 'sidorov', name: 'Сидоров Пётр С.', role: 'Торговый представитель', initials: 'СП', managerId: 'smirnov' },
+  { id: 'orlov', name: 'Орлов Денис А.', role: 'Торговый представитель', initials: 'ОД', managerId: 'smirnov' },
+  { id: 'belova', name: 'Белова Мария Н.', role: 'Руководитель группы мерчендайзеров', initials: 'БМ', managerId: 'smirnov' },
+  { id: 'bezumnov', name: 'Безумнов Павел М.', role: 'Водитель-экспедитор', initials: 'БП', managerId: 'smirnov' },
+  { id: 'osidorova', name: 'Сидорова Ольга И.', role: 'Торговый представитель', initials: 'СО', managerId: 'smirnov' },
+  { id: 'bezurokova', name: 'Безурокова Алиса П.', role: 'Мерчендайзер', initials: 'БА', managerId: 'smirnov' },
+  { id: 'mongolov', name: 'Монголов Олег Е.', role: 'Мерчендайзер', initials: 'МО', managerId: 'belova' },
+  { id: 'chipinkosova', name: 'Чипинкосова Ирина Д.', role: 'Мерчендайзер', initials: 'ЧИ', managerId: 'belova' },
+  { id: 'zubenko', name: 'Зубенко Михаил А.', role: 'Мерчендайзер', initials: 'ЗМ', managerId: 'belova' },
 ]
 
-/** Множители факта к плану по людям: кто выполняет, кто в красной зоне. */
+/** Множители факта к плану по людям: выполнение по показателям. */
 const PACE: Record<string, number[]> = {
   smirnov: [0.92, 1.05, 0.85, 1, 1.02, 0.9],
   sidorov: [0.82, 1.08, 0, 1, 1.1, 0.96],
@@ -124,56 +124,56 @@ const DESC = {
 export const TASKS: Task[] = [
   {
     id: 't1', ownerId: 'sidorov', period: '2026-11', title: 'Ввести 5 новых торговых точек в Заречном районе', description: DESC.points,
-    plan: 25, fact: null, status: 'on-approval', createdAt: '3 ноября', files: [], history: [h('Пётр Сидоров', 'создал задачу, план 25', '03.11, 17:40')],
+    plan: 25, fact: null, status: 'on-approval', createdAt: '3 ноября', files: [], history: [h('Сидоров Пётр С.', 'создал задачу, план 25', '03.11, 17:40')],
   },
   {
     id: 't2', ownerId: 'sidorov', period: '2026-11', title: 'Провести дегустацию в 3 магазинах сети', description: DESC.tasting,
-    plan: 25, fact: null, status: 'on-approval', createdAt: '4 ноября', files: [], history: [h('Пётр Сидоров', 'создал задачу, план 25', '04.11, 09:12')],
+    plan: 25, fact: null, status: 'on-approval', createdAt: '4 ноября', files: [], history: [h('Сидоров Пётр С.', 'создал задачу, план 25', '04.11, 09:12')],
   },
   {
     id: 't3', ownerId: 'sidorov', period: '2026-11', title: 'Провести дегустацию в трёх магазинах сети', description: DESC.tasting,
     plan: 25, fact: null, status: 'in-progress', createdAt: '3 ноября', files: [],
-    history: [h('Андрей Смирнов', 'перевёл в «В работе»', '04.11, 10:12'), h('Пётр Сидоров', 'создал задачу, план 25', '03.11, 17:40')],
+    history: [h('Смирнов Андрей В.', 'перевёл в «В работе»', '04.11, 10:12'), h('Сидоров Пётр С.', 'создал задачу, план 25', '03.11, 17:40')],
   },
   {
     id: 't4', ownerId: 'sidorov', period: '2026-11', title: 'Выкладка новинки в 10 точках', description: 'Выложить новинку на полку в 10 точках по планограмме, приложить фото до и после.',
     plan: 25, fact: 25, status: 'done', createdAt: '2 ноября',
     files: [{ name: 'Фото_выкладка_1.jpg', size: '2,4 МБ' }, { name: 'Отчёт.xlsx', size: '48 КБ' }],
-    history: [h('Пётр Сидоров', 'отправил факт 25 и 2 файла', '20.11, 18:05'), h('Андрей Смирнов', 'перевёл в «В работе»', '03.11, 09:30')],
+    history: [h('Сидоров Пётр С.', 'отправил факт 25 и 2 файла', '20.11, 18:05'), h('Смирнов Андрей В.', 'перевёл в «В работе»', '03.11, 09:30')],
   },
   {
     id: 't5', ownerId: 'orlov', period: '2026-11', title: 'Обновить ценники в 12 точках после переоценки', description: 'Заменить ценники на всю линейку после переоценки 1 ноября, фото каждой полки.',
-    plan: 30, fact: null, status: 'on-approval', createdAt: '5 ноября', files: [], history: [h('Денис Орлов', 'создал задачу, план 30', '05.11, 11:20')],
+    plan: 30, fact: null, status: 'on-approval', createdAt: '5 ноября', files: [], history: [h('Орлов Денис А.', 'создал задачу, план 30', '05.11, 11:20')],
   },
   {
     id: 't6', ownerId: 'orlov', period: '2026-11', title: 'Проверить остатки в 8 точках перед акцией', description: 'Сверить остатки акционных SKU и заказать недостающее.',
     plan: 30, fact: 24, status: 'done', createdAt: '6 ноября', files: [{ name: 'Остатки.xlsx', size: '36 КБ' }],
-    history: [h('Денис Орлов', 'отправил факт 24 и 1 файл', '21.11, 16:40')],
+    history: [h('Орлов Денис А.', 'отправил факт 24 и 1 файл', '21.11, 16:40')],
   },
   {
     id: 't7', ownerId: 'belova', period: '2026-11', title: 'Собрать заявки на новогоднюю выкладку', description: 'Собрать заявки от 20 точек на новогодние стойки до 30 ноября.',
-    plan: 40, fact: null, status: 'on-approval', createdAt: '5 ноября', files: [], history: [h('Мария Белова', 'создала задачу, план 40', '05.11, 14:02')],
+    plan: 40, fact: null, status: 'on-approval', createdAt: '5 ноября', files: [], history: [h('Белова Мария Н.', 'создала задачу, план 40', '05.11, 14:02')],
   },
   {
     id: 't8', ownerId: 'belova', period: '2026-11', title: 'Обучить нового мерчендайзера стандарту выкладки', description: 'Провести два выхода в поле с новым сотрудником и сдать чек-лист.',
-    plan: 20, fact: null, status: 'on-approval', createdAt: '6 ноября', files: [], history: [h('Мария Белова', 'создала задачу, план 20', '06.11, 10:15')],
+    plan: 20, fact: null, status: 'on-approval', createdAt: '6 ноября', files: [], history: [h('Белова Мария Н.', 'создала задачу, план 20', '06.11, 10:15')],
   },
   {
     id: 't9', ownerId: 'belova', period: '2026-11', title: 'Собрать фотоотчёт по осенней выкладке', description: 'Фото промо-выкладки из всех точек группы.',
     plan: 40, fact: 40, status: 'done', createdAt: '2 ноября', files: [{ name: 'Фото_промо.zip', size: '12 МБ' }, { name: 'Сводка.pdf', size: '220 КБ' }],
-    history: [h('Мария Белова', 'отправила факт 40 и 2 файла', '19.11, 12:30')],
+    history: [h('Белова Мария Н.', 'отправила факт 40 и 2 файла', '19.11, 12:30')],
   },
   {
     id: 't10', ownerId: 'mongolov', period: '2026-11', title: 'Переставить стойку у входа в 4 магазинах', description: 'Стойка у входа, фото до и после.',
-    plan: 50, fact: null, status: 'in-progress', createdAt: '4 ноября', files: [], history: [h('Мария Белова', 'создала задачу, план 50', '04.11, 09:00')],
+    plan: 50, fact: null, status: 'in-progress', createdAt: '4 ноября', files: [], history: [h('Белова Мария Н.', 'создала задачу, план 50', '04.11, 09:00')],
   },
   {
     id: 't11', ownerId: 'sidorov', period: '2026-10', title: 'Подключить 3 точки в Северном районе', description: 'Договор и первая отгрузка.',
-    plan: 60, fact: 60, status: 'closed-plan', createdAt: '2 октября', files: [], history: [h('Андрей Смирнов', 'закрыл по плану', '30.10, 18:00')],
+    plan: 60, fact: 60, status: 'closed-plan', createdAt: '2 октября', files: [], history: [h('Смирнов Андрей В.', 'закрыл по плану', '30.10, 18:00')],
   },
   {
     id: 't12', ownerId: 'sidorov', period: '2026-10', title: 'Дегустация в ТЦ «Галерея»', description: 'Две смены дегустации.',
-    plan: 40, fact: 32, status: 'closed-fact', createdAt: '5 октября', files: [], history: [h('Андрей Смирнов', 'закрыл по факту 32', '30.10, 18:02')],
+    plan: 40, fact: 32, status: 'closed-fact', createdAt: '5 октября', files: [], history: [h('Смирнов Андрей В.', 'закрыл по факту 32', '30.10, 18:02')],
   },
 ]
 
@@ -184,13 +184,13 @@ export const ASSESSMENTS: Assessment[] = [
 ]
 
 export const NOTIFICATIONS: Notification[] = [
-  { id: 'n1', to: 'smirnov', icon: 'history', text: 'Пётр Сидоров отправил задачу «Ввести 5 новых торговых точек в Заречном районе» на согласование', time: '10:42', day: 'Сегодня', read: false, link: '/tasks?task=t1' },
-  { id: 'n2', to: 'smirnov', icon: 'check', text: 'Мария Белова выполнила задачу «Собрать фотоотчёт по осенней выкладке»', time: '09:15', day: 'Сегодня', read: false, link: '/tasks?tab=close&task=t9' },
+  { id: 'n1', to: 'smirnov', icon: 'history', text: 'Сидоров Пётр С. отправил задачу «Ввести 5 новых торговых точек в Заречном районе» на согласование', time: '10:42', day: 'Сегодня', read: false, link: '/tasks?task=t1' },
+  { id: 'n2', to: 'smirnov', icon: 'check', text: 'Белова Мария Н. выполнила задачу «Собрать фотоотчёт по осенней выкладке»', time: '09:15', day: 'Сегодня', read: false, link: '/tasks?tab=close&task=t9' },
   { id: 'n3', to: 'smirnov', icon: 'info', text: 'Загружен факт по показателю «Выручка по торговым точкам»', time: '08:30', day: 'Сегодня', read: false, link: '/matrix?kpi=revenue' },
   { id: 'n4', to: 'smirnov', icon: 'history', text: 'Через 2 дня закрытие ноября — подведите итоги', time: '08:00', day: 'Сегодня', read: true },
-  { id: 'n5', to: 'smirnov', icon: 'history', text: 'Денис Орлов отправил задачу «Обновить ценники в 12 точках после переоценки» на согласование', time: '17:20', day: 'Вчера', read: true, link: '/tasks?task=t5' },
+  { id: 'n5', to: 'smirnov', icon: 'history', text: 'Орлов Денис А. отправил задачу «Обновить ценники в 12 точках после переоценки» на согласование', time: '17:20', day: 'Вчера', read: true, link: '/tasks?task=t5' },
   { id: 'n6', to: 'smirnov', icon: 'star', text: 'Поставлена оценка за октябрь', time: '12:05', day: 'Вчера', read: true, link: '/matrix' },
-  { id: 'n7', to: 'sidorov', icon: 'check', text: 'Андрей Смирнов согласовал задачу «Провести дегустацию в трёх магазинах сети»', time: '10:12', day: 'Сегодня', read: false, link: '/matrix?task=t3' },
+  { id: 'n7', to: 'sidorov', icon: 'check', text: 'Смирнов Андрей В. согласовал задачу «Провести дегустацию в трёх магазинах сети»', time: '10:12', day: 'Сегодня', read: false, link: '/matrix?task=t3' },
   { id: 'n8', to: 'sidorov', icon: 'info', text: 'Загружен факт по показателю «Выручка по торговым точкам»', time: '08:30', day: 'Сегодня', read: false, link: '/matrix?kpi=revenue' },
   { id: 'n9', to: 'sidorov', icon: 'star', text: 'Поставлена оценка за октябрь: +1', time: '12:05', day: 'Вчера', read: true, link: '/matrix?period=2026-10' },
 ]

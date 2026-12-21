@@ -137,10 +137,9 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
           {
             items: [
               { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai' },
-              { value: 'matrix', label: 'Моя матрица', icon: 'pie-chart' },
+              role === 'manager' ? { value: 'team', label: 'Матрицы', icon: 'users' } : { value: 'matrix', label: 'Моя матрица', icon: 'pie-chart' },
               ...(role === 'manager'
                 ? [
-                    { value: 'team', label: 'Сотрудники', icon: 'users' },
                     expanded
                       ? { value: 'tasks', label: 'Задачи', icon: 'list', tag: waiting ? String(waiting) : undefined }
                       : { value: 'tasks', label: 'Задачи', icon: 'list', badge: waiting ? <NavDot label={`Ждут решения: ${waiting}`} /> : undefined },
@@ -150,8 +149,6 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
           },
         ]}
         bottomItems={[
-          { value: 'settings', label: 'Настройки', icon: 'settings', disabled: true },
-          { value: 'help', label: 'Помощь', icon: 'help', disabled: true },
           expanded
             ? { value: 'notifications', label: 'Уведомления', icon: 'notification', tag: unread ? String(unread) : undefined, onClick: () => setQuery({ notifications: '1' }) }
             : {
@@ -163,9 +160,9 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
               },
           { value: 'logout', label: 'Выйти', icon: 'logout', onClick: () => (logout(), navigate('/login')) },
         ]}
-        profile={{ name: person.name, subtitle: person.role, initials: person.initials, icon: expanded ? 'chevron-right' : undefined }}
+        profile={{ name: person.name, subtitle: person.role, initials: person.initials }}
+        profileAtTop
         showProfile
-        onProfileClick={() => navigate('/matrix')}
         themes={expanded ? undefined : false}
         theme={theme}
         onThemeChange={setTheme}

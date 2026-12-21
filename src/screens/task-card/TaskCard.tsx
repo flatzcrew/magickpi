@@ -15,7 +15,7 @@ import s from './task-card.module.css'
 function HistoryItem({ who, what, when }: { who: string; what: string; when: string }) {
   return (
     <div className={s.history}>
-      <Avatar type="text" size="xs" initials={who.split(' ').map((w) => w[0]).join('')} />
+      <Avatar type="text" size="xs" initials={who.split(' ').slice(0, 2).map((w) => w[0]).join('')} />
       <div className={s.historyText}>
         <span className="ui-body-1-medium">
           {who} · {what}

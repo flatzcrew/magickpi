@@ -17,14 +17,12 @@ export function useDecisions() {
   const own = (st: string) => tasks.filter((t) => t.period === TODAY.open && t.status === st && mine.some((p) => p.id === t.ownerId))
   const pending = own('on-approval')
   const toClose = own('done')
-  const red = mine.filter((p) => result(p.id)?.status === 'fail')
   return {
     pending: pending.length,
     pendingPeople: new Set(pending.map((t) => t.ownerId)).size,
     toClose: toClose.length,
     toClosePeople: new Set(toClose.map((t) => t.ownerId)).size,
-    red: red.length,
     me: result(person.id),
-    any: pending.length + toClose.length + red.length > 0,
+    any: pending.length + toClose.length > 0,
   }
 }

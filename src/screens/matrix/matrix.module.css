@@ -28,3 +28,21 @@
   text-align: center;
   color: var(--text-med-em);
 }
+
+.layout {
+  display: grid;
+  grid-template-columns: clamp(calc(var(--space-25xl) * 2), 22vw, calc(var(--space-26xl) * 2 + var(--space-10xl))) minmax(0, 1fr);
+  align-items: start;
+  container-type: inline-size;
+}
+.layout .page { padding: var(--space-7xl) var(--space-3xl) var(--space-24xl); gap: var(--space-7xl); min-width: 0; }
+.layout .content > section { padding: var(--space-3xl); }
+.layout .content > section[data-tour="matrix-result"] > span { white-space: normal; }
+.percent { white-space: nowrap; letter-spacing: normal; }
+.percent[data-status="done"] { color: var(--text-success-high-em); }
+.percent[data-status="progress"] { color: var(--text-warning-high-em); }
+.percent[data-status="fail"] { color: var(--text-danger-high-em); }
+@container (max-width: 955px) {
+  .layout > aside, .layout > .page { grid-column: 1 / -1; }
+  .layout > aside { position: static; max-height: 36vh; border-right: 0; border-bottom: 1px solid var(--outline-low-em); }
+}

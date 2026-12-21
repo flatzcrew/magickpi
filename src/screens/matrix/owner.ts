@@ -7,7 +7,7 @@ export function useMatrixOwner(): string | null {
   const { person } = useSession()
   const m = path.match(/^\/team\/([^/]+)(?:\/kpi\/[^/]+)?$/)
   if (m) return m[1]
-  if (path === '/team') return query.get('emp')
+  if (path === '/team') return query.get('emp') ?? person.id
   if (path === '/matrix') return person.id
   return person.id
 }

@@ -65,7 +65,6 @@ export function MobileProfile() {
           <div className={p.tiles}>
             {d.pending > 0 && tile('На согласовании', plural(d.pending, 'задача', 'задачи', 'задач'), `у ${plural(d.pendingPeople, 'сотрудника', 'сотрудников', 'сотрудников')}`, () => navigate('/tasks'))}
             {d.toClose > 0 && tile('Ждут закрытия', plural(d.toClose, 'задача', 'задачи', 'задач'), `у ${plural(d.toClosePeople, 'сотрудника', 'сотрудников', 'сотрудников')}`, () => navigate('/tasks?tab=close'))}
-            {d.red > 0 && tile('Команда', plural(d.red, 'сотрудник', 'сотрудника', 'сотрудников'), 'в красной зоне', () => setQuery({ redzone: '1' }), true)}
           </div>
         </section>
       )}

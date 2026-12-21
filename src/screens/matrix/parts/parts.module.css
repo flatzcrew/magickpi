@@ -31,7 +31,6 @@
   color: var(--text-high-em);
 }
 
-/* Колонки — ширины из макета: статус 144, значения по 96 (Space/22xl), раскрытие 40. */
 .columns {
   display: flex;
   align-items: stretch;
@@ -39,7 +38,7 @@
 
 .colStatus {
   flex: none;
-  width: var(--space-25xl);
+  width: var(--space-14xl);
 }
 
 .colName {
@@ -47,9 +46,11 @@
   min-width: 0;
 }
 
-.colValue {
+.columns .colValue {
   flex: none;
-  width: var(--space-22xl);
+  width: var(--space-16xl);
+  padding-inline: var(--space-xs);
+  justify-content: center;
 }
 
 .colSpacer {
@@ -71,15 +72,16 @@
 
 .assessment {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-xl);
-  padding: var(--space-xl) var(--space-xl) var(--space-xl) var(--space-3xl);
+  padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-3xl);
   background: var(--surface-s1);
   border-radius: var(--radius-5xl);
 }
 
 .assessmentName {
-  flex: 1;
+  flex: 1 0 auto;
   min-width: 0;
   color: var(--text-high-em);
 }
@@ -105,16 +107,17 @@
   --result-banner-width: 100%;
 }
 
-/* Таблица KPI на узком экране: строки не уже Space/26xl × 6 (960 = статус 144 + название + 6 × 96 + 40), остальное — прокрутка вбок. */
 .scroll {
   overflow-x: auto;
 }
 
 .scroll > * {
-  min-width: calc(var(--space-26xl) * 6);
+  min-width: calc(var(--space-24xl) * 5);
 }
 
 .assessmentValue {
+  flex: 1 1 40%;
+  overflow-wrap: anywhere;
   color: var(--text-med-em);
 }
 
@@ -133,3 +136,9 @@
   max-width: calc(100vw - var(--space-24xl) * 2);
   transform: translateX(-50%);
 }
+
+.columns .colValue:nth-child(4), .columns .colValue:nth-child(5) { width: var(--space-21xl); }
+.scroll .stack { gap: var(--space-md); }
+
+.columns .colValue > span { align-items: center; }
+.columns .colName { padding-inline: var(--space-xl); }

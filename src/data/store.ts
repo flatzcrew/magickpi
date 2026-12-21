@@ -23,7 +23,7 @@ const initial = (): State => ({
 function load(): State {
   try {
     const raw = sessionStorage.getItem(KEY)
-    if (raw) return { ...initial(), ...JSON.parse(raw), toasts: [] }
+    if (raw) return { ...initial(), ...JSON.parse(raw), people: PEOPLE, toasts: [] }
   } catch {
     /* хранилище недоступно — работаем в памяти */
   }

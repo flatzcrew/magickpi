@@ -349,3 +349,7 @@
   outline: 2px solid var(--outline-primary-high-em);
   outline-offset: 2px;
 }
+
+.profileTop { display: flex; justify-content: center; padding: var(--space-md); }
+.profileTop .profile { cursor: default; }
+.profileTop .profile [class*="description"] { white-space: normal; }

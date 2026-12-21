@@ -69,6 +69,18 @@ type Story = StoryObj<typeof meta>
 
 /** Показатель внутри группы: «Выручка», выполнение плана 98%. */
 export const Item: Story = {}
+
+export const Compact: Story = {
+  name: 'Матрица · компактная строка',
+  args: {
+    compact: true,
+    level: 'item',
+    name: 'Выручка по торговым точкам',
+    status: 'progress',
+    statusLabel: '98',
+    values: { weight: '30,0', plan: '1 200 000', fact: '1 176 000', completion: '98', score: '98', weighted: '29,4' },
+  },
+}
 /** Группа KPI свёрнута. */
 export const GroupCollapsed: Story = {
   args: { level: 'group', name: 'Продажи', status: 'progress', statusLabel: undefined, values: SALES, tasksLink: '3 задачи' },

@@ -1,10 +1,4 @@
-/*
- * Ручной ввод показателей (правки 2026-11-29, гипотеза: в макетах нет) — панель 480 поверх матрицы (?kedit=ID,ID).
- * Открывается из карточки показателя («Изменить») или из плашки выбора строк «Месячного KPI».
- * Вес, План, Факт каждого выбранного показателя; у SMART-задач факт считается из задач — поле не редактируется.
- * Файлы прикладываются ко всем изменённым показателям. Сумма весов группы ≠ 100 — предупреждение, не блок.
- * Доступно в своей матрице и в матрицах подчинённых, кроме закрытого месяца (useCanEditKpi).
- */
+/* Ввод показателя SMART. Факт рассчитывается из закрытых задач. */
 import { useState } from 'react'
 import { InfoNote, InputField } from '../../components'
 import { updateKpi, useStore } from '../../data/store'
@@ -41,7 +35,7 @@ export function KpiEditPanel({ personId, ids }: { personId: string; ids: string[
   const period = usePeriod()
   const canEdit = useCanEditKpi(personId)
   const matrix = matrices.find((m) => m.personId === personId && m.period === period.id)
-  const items = (matrix?.groups ?? []).flatMap((g) => g.items.map((item) => ({ item, group: g }))).filter(({ item }) => ids.includes(item.id))
+  const items = (matrix?.groups ?? []).flatMap((g) => g.items.map((item) => ({ item, group: g }))).filter(({ item }) => item.smart && ids.includes(item.id))
   const [drafts, setDrafts] = useState<Record<string, Draft>>(() =>
     Object.fromEntries(items.map(({ item }) => [item.id, { weight: String(item.weight), plan: toStr(item.plan), fact: toStr(item.fact) }])),
   )

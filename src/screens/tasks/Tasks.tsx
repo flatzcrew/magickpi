@@ -20,7 +20,7 @@ function genitive(name: string) {
   return name
     .split(' ')
     .map((w) =>
-      /[ая]$/.test(w) ? w.replace(/а$/, 'ой').replace(/я$/, 'и') : /ий$/.test(w) ? w.replace(/ий$/, 'ия') : /й$/.test(w) ? w.replace(/й$/, 'я') : /ь$/.test(w) ? w.replace(/ь$/, 'я') : `${w.replace('Пётр', 'Петр')}а`,
+      w.endsWith('.') ? w : /[ая]$/.test(w) ? w.replace(/а$/, 'ой').replace(/я$/, 'и') : /ий$/.test(w) ? w.replace(/ий$/, 'ия') : /й$/.test(w) ? w.replace(/й$/, 'я') : /ь$/.test(w) ? w.replace(/ь$/, 'я') : `${w.replace('Пётр', 'Петр')}а`,
     )
     .join(' ')
 }

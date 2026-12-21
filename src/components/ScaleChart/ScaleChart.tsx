@@ -60,7 +60,7 @@ export function ScaleChart({ marker = 'show', you = 'Вы здесь: 82%', fact
   const my = yAt(scaleResult(fact))
   return (
     <div {...rest} className={[styles.root, className].filter(Boolean).join(' ')}>
-      <span className={[styles.axisTitle, 'ui-caption-1-medium'].join(' ')}>Результат, %</span>
+      <span className={[styles.axisTitle, 'ui-caption-1-medium'].join(' ')}>Интерпретация, %</span>
       <div className={styles.plot}>
         <svg className={styles.svg} viewBox="0 0 560 224" aria-hidden>
           <line className={styles.grid} x1={X0} x2={X_MAX} y1={yAt(80)} y2={yAt(80)} />
@@ -96,7 +96,7 @@ export function ScaleChart({ marker = 'show', you = 'Вы здесь: 82%', fact
           </span>
         ))}
         <span className={[styles.xTickEnd, 'ui-caption-1-medium'].join(' ')}>130%</span>
-        <span className={[styles.xTitle, 'ui-caption-1-medium'].join(' ')}>Выполнение, %</span>
+        <span className={[styles.xTitle, 'ui-caption-1-medium'].join(' ')}>%(x)</span>
         {marker === 'show' && (
           <span
             className={[styles.label, 'ui-caption-2-medium'].join(' ')}

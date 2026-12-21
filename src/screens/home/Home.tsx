@@ -10,7 +10,7 @@ import type { KipiMessageAuthor, KipiMessageState } from '../../components'
 import { fmtPct, matrixResult, plural } from '../../data/calc'
 import { TODAY } from '../../data/mock'
 import { getState, useStore } from '../../data/store'
-import { navigate, setQuery } from '../../router'
+import { navigate } from '../../router'
 import { AppShell } from '../shell/AppShell'
 import { Panel } from '../shell/Panel'
 import { useSession } from '../shell/session'
@@ -24,7 +24,7 @@ interface Line {
 }
 
 export const SUGGEST = {
-  manager: ['Покажи задачи на согласовании', 'Найди сотрудника', 'Кто в команде в красной зоне?', 'Как считается мой результат?'],
+  manager: ['Покажи задачи на согласовании', 'Найди сотрудника', 'Как считается мой результат?'],
   employee: ['Как считается мой результат?', 'Какие у меня задачи?', 'Что мне нужно закрыть?'],
 }
 
@@ -75,16 +75,7 @@ export function answer(q: string, personId: string, role: 'manager' | 'employee'
       </>
     )
   }
-  if (/красн|зон|отстаю/.test(text)) {
-    const red = mine.filter((p) => result(p.id)?.status === 'fail')
-    if (!red.length) return 'В красной зоне никого — все выше 80%.'
-    return (
-      <>
-        В красной зоне: {red.map((p) => `${p.name} — ${fmtPct(result(p.id)?.result)}`).join(', ')}. {go(`/team/${red[0].id}`, 'Открыть матрицу')}
-      </>
-    )
-  }
-  if (/найди|найти|сотрудник/.test(text) && !people.some((p) => text.includes(p.name.split(' ')[1].toLowerCase().slice(0, 4)))) {
+  if (/найди|найти|сотрудник/.test(text) && !people.some((p) => text.includes(p.name.split(' ')[0].toLowerCase().slice(0, 4)))) {
     return 'Кого найти? Напишите имя или фамилию — например, «Орлов».'
   }
   const found = people.filter((p) => p.id !== personId && p.name.toLowerCase().split(' ').some((w) => w.length > 2 && text.includes(w.slice(0, Math.min(5, w.length)))))
@@ -105,7 +96,7 @@ export function Home() {
   const matrices = useStore((st) => st.matrices)
   const [draft, setDraft] = useState('')
   const [lines, setLines] = useState<Line[]>(() => [
-    { id: 0, author: 'kipi', state: 'default', text: role === 'manager' ? greetManager(person.name, person.id) : `Добрый день, ${person.name.split(' ')[0]}! Спросите про свой результат или задачи.` },
+    { id: 0, author: 'kipi', state: 'default', text: role === 'manager' ? greetManager(person.name, person.id) : `Добрый день, ${person.name.split(' ')[1]}! Спросите про свой результат или задачи.` },
   ])
   const feed = useRef<HTMLDivElement>(null)
   const timer = useRef<number | undefined>(undefined)
@@ -142,17 +133,16 @@ export function Home() {
     const m = matrices.find((x) => x.personId === id && x.period === TODAY.open)
     return m ? matrixResult(m.groups, tasks, id, TODAY.open) : null
   }
-  const red = mine.filter((p) => result(p.id)?.status === 'fail')
   const me = result(person.id)
   const toCloseMine = tasks.filter((t) => t.ownerId === person.id && t.period === TODAY.open && t.status === 'in-progress').length
   const owners = (list: { ownerId: string }[]) => `у ${plural(new Set(list.map((t) => t.ownerId)).size, 'сотрудника', 'сотрудников', 'сотрудников')}`
 
   // Плашки сводки (правки 2026-11-29): вся плашка — переход, стрелка Feature-icon показывает, что она кликабельна
-  const tile = (label: string, value: string, sub: string, open: () => void, wide = false, track?: string) => (
+  const tile = (label: string, value: string, sub: string, open: () => void, track: string) => (
     <DashboardInfo
       key={label}
       data-track={track}
-      className={`${s.tile} ${wide ? s.tileWide : ''}`}
+      className={s.tile}
       role="link"
       tabIndex={0}
       aria-label={`${label}: ${value} ${sub}`}
@@ -201,16 +191,15 @@ export function Home() {
         <h2 className={`${s.sideTitle} ui-heading-1-semibold`}>{role === 'manager' ? 'Ждёт вашего решения' : 'Мой месяц'}</h2>
         {role === 'manager' && (
           <div className={s.tiles}>
-            {tile('На согласовании', plural(own('on-approval').length, 'задача', 'задачи', 'задач'), owners(own('on-approval')), () => navigate('/tasks'), false, 'home.pending')}
-            {tile('Ждут закрытия', plural(own('done').length, 'задача', 'задачи', 'задач'), owners(own('done')), () => navigate('/tasks?tab=close'), false, 'home.toclose')}
-            {tile('Команда', plural(red.length, 'сотрудник', 'сотрудника', 'сотрудников'), 'в красной зоне', () => (red.length ? setQuery({ redzone: '1' }) : navigate('/team')), true, 'home.redzone')}
+            {tile('На согласовании', plural(own('on-approval').length, 'задача', 'задачи', 'задач'), owners(own('on-approval')), () => navigate('/tasks'), 'home.pending')}
+            {tile('Ждут закрытия', plural(own('done').length, 'задача', 'задачи', 'задач'), owners(own('done')), () => navigate('/tasks?tab=close'), 'home.toclose')}
           </div>
         )}
         <ResultBanner
           className={s.fill}
           type="my-matrix"
           title={`Моя матрица — выполнение ${fmtPct(me?.result)}`}
-          status={me?.status}
+          showStatus={false}
           linkLabel={toCloseMine ? `Задачи к закрытию: ${toCloseMine}` : 'Открыть мою матрицу'}
           linkHref="/matrix"
           onLinkClick={(e) => (e.preventDefault(), navigate('/matrix'))}
@@ -224,5 +213,5 @@ function greetManager(name: string, id: string) {
   const { people, tasks } = getState()
   const mine = people.filter((p) => p.managerId === id).map((p) => p.id)
   const n = tasks.filter((t) => t.period === TODAY.open && (t.status === 'on-approval' || t.status === 'done') && mine.includes(t.ownerId)).length
-  return `Добрый день, ${name.split(' ')[0]}! За ноябрь у команды ${plural(n, 'задача ждёт', 'задачи ждут', 'задач ждут')} вашего решения. С чего начнём?`
+  return `Добрый день, ${name.split(' ')[1]}! За ноябрь у команды ${plural(n, 'задача ждёт', 'задачи ждут', 'задач ждут')} вашего решения. С чего начнём?`
 }

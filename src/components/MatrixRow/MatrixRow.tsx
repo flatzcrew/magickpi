@@ -75,6 +75,7 @@ export interface MatrixRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
   align?: MatrixRowAlign
   /** Чекбокс в StatusCell. */
   checked?: boolean
+  compact?: boolean
   onCheckedChange?: (checked: boolean) => void
 }
 
@@ -95,6 +96,7 @@ export function MatrixRow({
   tasksLink = null,
   onTasksLinkClick,
   align = 'center',
+  compact = false,
   checked = false,
   onCheckedChange,
   className,
@@ -108,7 +110,7 @@ export function MatrixRow({
   const valueClass = isGroup ? 'ui-body-1-semibold' : 'ui-body-1-normal'
 
   const renderValue = (key: keyof MatrixRowValues) =>
-    noData ? (
+    noData && !compact ? (
       <span className={[styles.empty, 'ui-body-1-normal'].join(' ')}>—</span>
     ) : (
       <span className={[styles.value, key === 'weight' && styles.weightValue, valueClass].filter(Boolean).join(' ')}>
@@ -121,19 +123,24 @@ export function MatrixRow({
       {...rest}
       tabIndex={tabIndex}
       data-state={state}
+      data-compact={compact || undefined}
       data-align={align === 'end' ? 'end' : undefined}
       aria-expanded={isGroup ? expanded : undefined}
       className={[styles.root, styles[level], className].filter(Boolean).join(' ')}
     >
       <div className={styles.statusCell}>
-        <Checkbox
+        {!compact && <Checkbox
           size="sm"
           checked={checked}
           onChange={onCheckedChange ? (e: ChangeEvent<HTMLInputElement>) => onCheckedChange(e.target.checked) : undefined}
           readOnly={!onCheckedChange}
           aria-label="Выбрать показатель"
-        />
-        {noData ? (
+        />}
+        {compact ? (
+          <span className={["ui-caption-2-medium", kpiStyles.root, kpiStyles[noData ? "nodata" : rowStatus], styles.square].join(" ")}>
+            {noData ? "—" : label}
+          </span>
+        ) : noData ? (
           <KpiStatus status="nodata" />
         ) : (
           /* KpiStatus без круга-иконки (решение дизайнера 2026-11-21): разметка и цвета — из KpiStatus.module.css. */

@@ -96,6 +96,25 @@ type Story = StoryObj<typeof meta>
 
 /** Развёрнутая панель. */
 export const Expanded: Story = { args: { state: 'expanded' } }
+
+export const Manager: Story = {
+  name: 'Матрицы · руководитель',
+  args: {
+    value: 'team',
+    activeType: 'active-neutral',
+    cta: false,
+    profileAtTop: true,
+    profile: { name: 'Смирнов Андрей В.', subtitle: 'Руководитель отдела продаж', initials: 'СА' },
+    onProfileClick: undefined,
+    headerAction: { icon: 'panel', 'aria-label': 'Свернуть меню' },
+    sections: [{ items: [
+      { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai' },
+      { value: 'team', label: 'Матрицы', icon: 'users' },
+      { value: 'tasks', label: 'Задачи', icon: 'list', tag: '8' },
+    ] }],
+    bottomItems: BOTTOM.filter(item => item.value !== 'settings'),
+  },
+}
 /** Свёрнутая: только иконки, профиль — аватар. */
 export const CollapsedCompact: Story = { args: { state: 'collapsed-compact' } }
 
