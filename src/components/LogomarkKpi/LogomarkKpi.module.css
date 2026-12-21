@@ -1,8 +1,3 @@
-/*
- * Logomark-KPI — 36 (Space/11xl, Sidebar expanded) · 28 (Space/9xl, collapsed-compact).
- * Знак — src/assets/logomark-kpi/logomark.svg (сайдбар экранов kpi-bro · web, 2026-11-26): сквиркл в самом SVG,
- * поэтому корень без радиуса и фона. Тень знака выходит за рамку вниз на ~1.65%, как в ките: img по ширине, высота своя.
- */
 .root {
   display: inline-flex;
   flex: none;

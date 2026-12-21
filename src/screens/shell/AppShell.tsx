@@ -122,8 +122,6 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
       <Sidebar
         className={className}
         state={expanded ? 'expanded' : 'collapsed-compact'}
-        title="Magic KPI"
-        subtitle="ver. 1.0"
         headerAction={
           !expanded
             ? { 'aria-label': 'Закрепить меню открытым', onClick: () => toggle('expanded') }

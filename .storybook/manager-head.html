@@ -5,7 +5,7 @@
 
 <!--
   Левая колонка Storybook под Sidebar ДС (кит `Sidebar` 12171:3030, как на экранах kpi-bro · web — инстанс 91:969):
-  шапка — блок Header (Logomark-KPI 36 + название + версия); пункты дерева — Sidebar-item md; заголовки разделов —
+  шапка — блок Header (Logomark-Matrix 36 + название + версия); пункты дерева — Sidebar-item md; заголовки разделов —
   Section-heading (UI/overline). Только токены; классы Storybook (.sidebar-item, .sidebar-subheading, .search-field) —
   стабильные, emotion-хэши не используются. Без токена: 1px обводок (inset box-shadow, как в компонентах).
 -->
@@ -48,7 +48,7 @@
     display: block;
     flex: none;
     align-self: flex-start;
-    width: var(--space-11xl); /* Logomark-KPI 36 */
+    width: var(--space-11xl); /* Logomark-Matrix 36 */
     height: auto;
   }
   .ds-brand-text {
@@ -270,14 +270,14 @@
 </style>
 
 <!--
-  Favicon и заголовок вкладки (решение дизайнера 2026-11-26): значок — Logomark-KPI без текста,
-  название — «Magic UI - KPI by Pitonize Design System». Storybook ставит свой значок и пишет в title «… ⋅ Storybook» —
+  Favicon и заголовок вкладки (решение дизайнера 2026-11-26): значок — Logomark-Matrix без текста,
+  название — «Моя матрица». Storybook ставит свой значок и пишет в title «… ⋅ Storybook» —
   поэтому значок подменяется, а заголовок удерживается наблюдателем.
 -->
 <script>
   ;(function () {
-    var TITLE = 'Magic UI - KPI by Pitonize Design System'
-    var ICON = './ds/logo/logomark.svg'
+    var TITLE = 'Моя матрица'
+    var ICON = './ds/logo/default.svg'
     function applyIcon() {
       document.querySelectorAll('link[rel~="icon"]').forEach(function (l) {
         if (l.getAttribute('href') !== ICON) l.setAttribute('href', ICON)

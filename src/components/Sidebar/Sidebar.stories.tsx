@@ -42,7 +42,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     state: 'expanded',
-    title: 'KPI Bro',
+    title: 'Моя матрица',
     subtitle: 'ver. 1.0.1',
     cta: { label: 'Новая задача', icon: 'plus', onClick: fn() },
     sections: SECTIONS,
@@ -135,7 +135,6 @@ export const AllVariants: Story = {
               <Frame tall>
                 <Sidebar
                   state={st}
-                  title="KPI Bro"
                   cta={{ label: 'Новая задача', icon: 'plus' }}
                   sections={SECTIONS}
                   value="my-kpi"
@@ -161,8 +160,6 @@ export const AsInMockup: Story = {
   name: 'Как в макете',
   parameters: { bare: true, layout: 'centered' },
   args: {
-    title: 'Magic KPI',
-    subtitle: 'ver. 1.0',
     headerAction: { icon: 'panel', 'aria-label': 'Свернуть меню' },
     cta: false,
     sections: [

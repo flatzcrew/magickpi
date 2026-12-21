@@ -110,7 +110,7 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'onChang
 export function Sidebar({
   state = 'expanded',
   header,
-  title = 'Magic KPI',
+  title = 'Моя матрица',
   subtitle = 'ver. 1.0.1',
   headerAction = { icon: 'placeholder', 'aria-label': 'Меню' },
   cta = { label: 'Create new item', icon: 'placeholder' },
@@ -140,7 +140,7 @@ export function Sidebar({
   const defaultHeader = (
     <div className={styles.brand}>
       <span className={styles.brandLeft}>
-        <LogomarkKpi size={36} />
+        <LogomarkKpi type="linear" size={36} />
       </span>
       <span className={styles.brandText}>
         {title != null && <span className={[styles.brandTitle, 'ui-para-medium'].join(' ')}>{title}</span>}
@@ -227,7 +227,7 @@ export function Sidebar({
 
   if (compact) {
     // Свёрнутая панель — по макету экранов kpi-bro · web (инстанс 83:730), не по collapsed-compact кита:
-    // шапка 48×56 с логомарком 32 (клик — headerAction, обычно «развернуть»); пункты 48×38 — только иконка 18,
+    // шапка 48×56 с логомарком 28 (клик — headerAction, обычно «развернуть»); пункты 48×38 — только иконка 18,
     // без подписей, шаг Space/md; текущий — тёмный (active-neutral); внизу пункты с Tag / badge и Avatar 40.
     const compactItem = (item: SidebarNavOption, active: boolean) => (
       <span key={item.value} className={styles.cSlot}>
@@ -260,7 +260,7 @@ export function Sidebar({
                 disabled={!headerAction}
                 onClick={headerAction ? (e) => headerAction.onClick?.(e) : undefined}
               >
-                <LogomarkKpi size={32} />
+                <LogomarkKpi size={28} />
               </button>
             )}
           </div>

@@ -818,7 +818,7 @@ const DEMOS: Record<string, () => ReactNode> = {
     <Row>
       {([28, 36] as const).map((sz) => (
         <Labeled key={sz} label={String(sz)}>
-          <LogomarkKpi size={sz} />
+          <LogomarkKpi type={sz === 36 ? 'linear' : 'default'} size={sz} />
         </Labeled>
       ))}
     </Row>
@@ -1111,7 +1111,7 @@ export function Showcase() {
   return (
     <div className={s.page}>
       <header className={s.top}>
-        <span className="ui-title-2-semibold">Showcase · KPI Bro</span>
+        <span className="ui-title-2-semibold">Showcase · Моя матрица</span>
         <nav className={s.toc}>
           {TOC.map((t) => (
             <a key={t.id} href={`#${t.id}`} className={`${s.tocLink} ui-para-medium`}>

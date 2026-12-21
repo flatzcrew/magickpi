@@ -1,6 +1,6 @@
 /*
  * Интерфейс Storybook (manager) под ДС: тема — только переменные из src/tokens (подключены в manager-head.html),
- * шапка сайдбара — как Header у Sidebar кита: Logomark-KPI 36 + название + версия. Название — «Magic UI», подпись — «by Pitonize DS v.1.0.1» (решение дизайнера 2026-11-26).
+ * шапка сайдбара — как Header у Sidebar кита: Logomark-Matrix 36 + название + версия. Название — «Моя матрица», подпись — «ver. 1.0.1» (решение дизайнера 2026-11-26).
  * Оформление дерева под Sidebar-item — в manager-head.html.
  */
 import { addons } from 'storybook/manager-api'
@@ -19,10 +19,10 @@ const theme = create({
   // Бренд: HTML в brandTitle (Storybook вставляет его как есть) — логотип + две строки, как Header у Sidebar
   brandTitle: [
     '<span class="ds-brand">',
-    '<img class="ds-brand-logo" src="./ds/logo/logomark.svg" alt="" />',
+    '<img class="ds-brand-logo" src="./ds/logo/linear.svg" alt="" />',
     '<span class="ds-brand-text">',
-    '<span class="ds-brand-name ui-para-medium">Magic UI</span>',
-    '<span class="ds-brand-version ui-caption-2-normal">by Pitonize DS v.1.0.1</span>',
+    '<span class="ds-brand-name ui-para-medium">Моя матрица</span>',
+    '<span class="ds-brand-version ui-caption-2-normal">ver. 1.0.1</span>',
     '</span>',
     '</span>',
   ].join(''),
@@ -58,7 +58,7 @@ const theme = create({
 
 addons.setConfig({
   theme,
-  // Колонка 340 (у Storybook по умолчанию 300): чтобы «Magic UI · by Pitonize DS v.1.0.1» в шапке помещалась целиком.
+  // Колонка 340 (у Storybook по умолчанию 300): чтобы «Моя матрица · ver. 1.0.1» в шапке помещалась целиком.
   // Ширину, которую пользователь уже перетянул руками, Storybook помнит сам — эта задаёт только начальную.
   layout: {
     navSize: 340,

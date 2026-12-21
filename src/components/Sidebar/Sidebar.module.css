@@ -3,7 +3,7 @@
  * Корень V, space-between, обводка 1px Surface/s3; expanded Radius/7xl, collapsed Radius/3xl; эффект Liquid-glass.
  * expanded:
  *   Header: padding / gap Space/md → блок: Surface/special/light-s0-dark-s2, обводка Outline/base-em, gap Space/xl,
- *     px Space/xl, py Space/lg, Radius/3xl; Logomark-KPI 36; название UI/para/medium Text/med-em, версия UI/caption-2/normal Text/low-em;
+ *     px Space/xl, py Space/lg, Radius/3xl; Logomark-Matrix 36; название UI/para/medium Text/med-em, версия UI/caption-2/normal Text/low-em;
  *     Icon-button tertiary sm.
  *   CTAs: pt Space/3xl, pb Space/md, px Space/xl — Button primary md во всю ширину, иконка справа.
  *   Top-section: px Space/xl; Section-heading pt Space/7xl, pb / px Space/md, UI/overline/normal uppercase Text/low-em;
@@ -229,8 +229,8 @@
 /* ---------- Свёрнутая панель — по макету экранов (kpi-bro · web, инстанс 83:730), 2026-11-26 ----------
  * Не по collapsed-compact кита (там пункты с подписями): решение дизайнера — как на экранах.
  * Ширина Space/18xl (64), Radius/3xl, обводка Surface/s3 внутрь.
- * Header: px Space/md · py Space/xl → блок 48×56: Surface/special/light-s0-dark-s2, обводка Outline/base-em внутрь,
- *   p Space/xl, Radius/3xl, Logomark-KPI 32 по центру. Клик по блоку — headerAction (развернуть).
+ * Header: Space/md → блок 48×56: Surface/special/light-s0-dark-s2, обводка Outline/base-em внутрь,
+ *   p Space/md, Radius/3xl, Logomark-Matrix 28 по центру. Клик по блоку — headerAction (развернуть).
  * Top-section: pt Space/3xl · px Space/md; Sidebar-nav-compact gap Space/md; пункт 48×38: px Space/md · py Space/lg,
  *   Radius/md, только иконка 18 по центру, Text/med-em; hover — Surface/hover-overlay-inverse;
  *   текущий — Inverse-white/alpha-88, иконка Text/text-on-neutral, обводка Outline/primary-button-top,
@@ -242,7 +242,7 @@
 .cHeader {
   display: flex;
   justify-content: center;
-  padding: var(--space-xl) var(--space-md);
+  padding: var(--space-md);
 }
 .cBrand {
   display: flex;
@@ -251,7 +251,7 @@
   box-sizing: border-box;
   width: 100%;
   height: var(--space-16xl);
-  padding: var(--space-xl);
+  padding: var(--space-md);
   border: 0;
   border-radius: var(--radius-3xl);
   background: var(--surface-special-light-s0-dark-s2);

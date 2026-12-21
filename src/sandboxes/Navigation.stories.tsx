@@ -58,7 +58,6 @@ function NavigationSandbox({ initialState }: { initialState: SidebarState }) {
       <div className={s.app}>
         <Sidebar
           state={state}
-          title="KPI Bro"
           subtitle="Отдел продаж"
           cta={{ label: 'Добавить KPI', icon: 'plus' }}
           headerAction={{

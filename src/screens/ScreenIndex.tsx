@@ -22,9 +22,9 @@ export function ScreenIndex() {
   return (
     <div className={s.page}>
       <header className={s.header}>
-        <LogomarkKpi />
+        <LogomarkKpi type="linear" />
         <div className={s.titles}>
-          <h1 className={`${s.title} ui-heading-3-medium`}>Magic KPI — экраны</h1>
+          <h1 className={`${s.title} ui-heading-3-medium`}>Моя матрица — экраны</h1>
           <p className={`${s.subtitle} ui-body-2-normal`}>Экраны из дизайн-системы, оживлённые на мок-данных. Плитка входит под нужной ролью и открывает экран в состоянии кадра.</p>
         </div>
       </header>

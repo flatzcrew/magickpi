@@ -75,8 +75,6 @@ function App({ initialPage = 'kipi', initialRole = 'manager' }: { initialPage?: 
       <div className={s.desktop}>
         <div className={s.desktopNav}>
           <Sidebar
-            title="Magic KPI"
-            subtitle="ver. 1.0"
             headerAction={{ icon: 'panel', 'aria-label': 'Свернуть меню' }}
             cta={false}
             sections={nav(role)}
