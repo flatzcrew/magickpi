@@ -17,7 +17,7 @@
  *   Top-section pt Space/15xl, px Space/md; Sidebar-nav-compact gap Space/md — Sidebar-item-compact md (текущий active-primary-light).
  *   Bottom: pt Space/3xl, pb Space/7xl, gap Space/3xl; секция px Space/md, gap Space/3xl — пункты-иконки, Тема
  *     (Surface/special/light-s0-dark-s4, Radius/small-component/2xl, Switcher default sm с одним пунктом); Avatar text md при showProfile.
- * Приближение: Liquid-glass (GLASS r8) не переносится — backdrop-filter Blur/16 без преломления и дисперсии.
+ * Liquid-glass (GLASS r8) — имитация света и глубины по краям панели без оптической дисперсии.
  * Без токена: ширина 304 (--sidebar-width), высота 1040 из кита не задаётся — 100% родителя; 1px обводок.
  */
 .root {
@@ -34,7 +34,15 @@
   padding: var(--space-zero);
   /* Обводка INSIDE, как в Figma: не занимает места в раскладке (border сдвигал содержимое на 1px) */
   box-shadow: inset 0 0 0 1px var(--surface-s3);
-  backdrop-filter: var(--blur-16);
+  /* Свет справа и мягкая тень слева, как на веб-макете 110:8332.
+     В свёрнутом меню оба края сужаются вместе с панелью. */
+  --glass-edge: min(32%, var(--space-12xl));
+  background-image:
+    linear-gradient(to left, var(--surface-special-light-s0-dark-s4), transparent var(--glass-edge)),
+    linear-gradient(to right, var(--elevation-shadow-low), transparent var(--glass-edge)),
+    linear-gradient(to bottom, var(--elevation-shadow-base), transparent var(--glass-edge));
+  -webkit-backdrop-filter: var(--blur-8);
+  backdrop-filter: var(--blur-8);
   overflow: hidden auto;
 }
 .expanded {
