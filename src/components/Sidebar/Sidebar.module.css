@@ -184,12 +184,16 @@
   gap: var(--space-md);
   padding: var(--space-md);
   border-radius: var(--radius-3xl);
-  /* Подложка нижнего блока — серая, как в макете (91:969); тёмная тема — на ступень светлее фона. */
-  background: var(--surface-special-light-s2-dark-s3);
+  /* Нижняя карточка, веб 110:8332. */
+  background: var(--surface-special-dark-s0-light-s1);
   backdrop-filter: var(--blur-8);
 }
 .bottomCard .profile {
   --list-primary: var(--text-high-em);
+  --list-gap: var(--space-sm);
+  --list-pad-x: var(--space-xs);
+  --list-pad-y: var(--space-sm);
+  min-height: var(--space-16xl);
   border-radius: var(--radius-xl);
 }
 .bottomList {
@@ -205,6 +209,10 @@
 
 /* ---------- Тема ---------- */
 .theme {
+  /* Режим Round наследуется переключателем и всеми сегментами. */
+  --radius-small-component-2xl: var(--radius-round);
+  --radius-small-component-lg: var(--radius-round);
+  --radius-small-component-sm: var(--radius-round);
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -212,7 +220,7 @@
   gap: var(--space-sm);
   padding: var(--space-xs);
   border-radius: var(--radius-small-component-2xl);
-  background: var(--surface-special-light-s3-dark-s4);
+  background: var(--surface-special-light-s2-dark-s3);
 }
 .collapsed-compact .theme {
   justify-content: center;
@@ -350,6 +358,9 @@
   outline-offset: 2px;
 }
 
-.profileTop { display: flex; justify-content: center; padding: var(--space-md); }
-.profileTop .profile { cursor: default; }
-.profileTop .profile [class*="description"] { white-space: normal; }
+.profile [class*="primary"], .profile [class*="description"] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.profile .profileAvatar { --avatar-size: var(--space-11xl); }
+.bottomRow[aria-disabled='true'], .cProfile:disabled, .cItem:disabled { cursor: default; }

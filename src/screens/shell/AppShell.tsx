@@ -136,8 +136,8 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
         sections={[
           {
             items: [
-              { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai' },
-              role === 'manager' ? { value: 'team', label: 'Матрицы', icon: 'users' } : { value: 'matrix', label: 'Моя матрица', icon: 'pie-chart' },
+              { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai-filled' },
+              role === 'manager' ? { value: 'team', label: 'Матрицы', icon: 'pie-chart-filled' } : { value: 'matrix', label: 'Моя матрица', icon: 'pie-chart-filled' },
               ...(role === 'manager'
                 ? [
                     expanded
@@ -149,19 +149,20 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
           },
         ]}
         bottomItems={[
+          { value: 'settings', label: 'Настройки', icon: 'settings-filled', disabled: true },
+          { value: 'help', label: 'Помощь', icon: 'help-filled', disabled: true },
           expanded
-            ? { value: 'notifications', label: 'Уведомления', icon: 'notification', tag: unread ? String(unread) : undefined, onClick: () => setQuery({ notifications: '1' }) }
+            ? { value: 'notifications', label: 'Уведомления', icon: 'notification-filled', tag: unread ? String(unread) : undefined, onClick: () => setQuery({ notifications: '1' }) }
             : {
                 value: 'notifications',
                 label: 'Уведомления',
-                icon: 'notification',
+                icon: 'notification-filled',
                 badge: unread ? <NavDot label={`Непрочитанных: ${unread}`} /> : undefined,
                 onClick: () => setQuery({ notifications: '1' }),
               },
           { value: 'logout', label: 'Выйти', icon: 'logout', onClick: () => (logout(), navigate('/login')) },
         ]}
-        profile={{ name: person.name, subtitle: person.role, initials: person.initials }}
-        profileAtTop
+        profile={{ name: person.name, subtitle: person.role, initials: person.initials, icon: 'edit-note' }}
         showProfile
         themes={expanded ? undefined : false}
         theme={theme}

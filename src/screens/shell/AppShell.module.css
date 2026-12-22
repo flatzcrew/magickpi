@@ -62,7 +62,7 @@
   transform: translateX(-50%);
 }
 
-/* Меню по наведению (правки 2026-11-29): колонка плавно расширяется с 64 до 304 (ширины Sidebar collapsed / expanded)
+/* Меню по наведению (правки 2026-11-29): колонка плавно расширяется с 64 до 240 (ширины Sidebar collapsed / expanded)
    и сдвигает контент, как закреплённое меню. Содержимое шире колонки на время анимации обрезается. */
 .navBox {
   width: var(--space-18xl);
@@ -71,7 +71,7 @@
   transition: width 0.22s ease;
 }
 .navBoxOpen {
-  width: 304px; /* = --sidebar-width развёрнутого Sidebar, токена нет */
+  width: calc(var(--space-26xl) * 1.5); /* Sidebar 110:8332 */
 }
 @media (prefers-reduced-motion: reduce) {
   .navBox {

@@ -97,7 +97,6 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'onChang
   /** ✅ Профиль: expanded — строка List сверху нижнего блока; collapsed — Avatar при showProfile. `false` скрывает. */
   profile?: SidebarProfile | false
   /** collapsed-compact: ✅ showProfile (в ките false). */
-  profileAtTop?: boolean
   showProfile?: boolean
   onProfileClick?: MouseEventHandler<HTMLElement>
   /** Переключатель темы (Switcher sm); `false` скрывает. */
@@ -121,7 +120,6 @@ export function Sidebar({
   activeType,
   bottomItems = DEMO_BOTTOM,
   profile = DEMO_PROFILE,
-  profileAtTop = false,
   showProfile = false,
   onProfileClick,
   themes = DEMO_THEMES,
@@ -144,10 +142,11 @@ export function Sidebar({
         size="md"
         image={profile.src}
         imageSize="lg"
-        lead={!profile.src && profile.initials ? <Avatar type="text" size="sm" initials={profile.initials} /> : undefined}
+        lead={!profile.src && profile.initials ? <Avatar type="text" size="sm" className={styles.profileAvatar} initials={profile.initials} /> : undefined}
         description={profile.subtitle}
         rightIcons={profile.icon ? [profile.icon] : undefined}
         className={styles.profile}
+        title={[profile.name, profile.subtitle].filter(value => typeof value === 'string').join(' · ')}
         onClick={onProfileClick}
       >
         {profile.name}
@@ -221,7 +220,7 @@ export function Sidebar({
     }
     return (
       <span key={item.value} className={styles.navSlot}>
-        <List size="md" leftIcon={item.icon} role="button" tabIndex={0} className={styles.bottomRow} onClick={select(item)}>
+        <List size="md" leftIcon={item.icon} role="button" aria-disabled={item.disabled} tabIndex={item.disabled ? -1 : 0} className={styles.bottomRow} onClick={item.disabled ? undefined : select(item)}>
           {item.label}
         </List>
         {item.badge}
@@ -233,7 +232,8 @@ export function Sidebar({
     <div className={styles.theme}>
       {themeLabel != null && <span className={[styles.themeLabel, 'ui-body-1-medium'].join(' ')}>{themeLabel}</span>}
       <Switcher
-        type="secondary"
+        type="default"
+        activeType="active-primary-light"
         size="sm"
         items={themes}
         value={currentTheme}
@@ -282,19 +282,19 @@ export function Sidebar({
             )}
           </div>
           {ctaNode && <div className={styles.ctas}>{ctaNode}</div>}
-          {profileAtTop && showProfile && profile && <div className={styles.profileTop}><Avatar type="text" size="md" initials={profile.initials} /></div>}
           <div className={styles.cSection}>
             <div className={styles.cNav}>{sections.flatMap((sec) => sec.items).map((it) => compactItem(it, it.value === current))}</div>
           </div>
         </div>
         <div className={styles.cBottom}>
           {/* Порядок как в развёрнутом: профиль сверху нижнего блока, под ним пункты. */}
-          {showProfile && !profileAtTop && profile && (
+          {showProfile && profile && (
             <button
               type="button"
               className={styles.cProfile}
               aria-label={typeof profile.name === 'string' ? profile.name : 'Профиль'}
               title={typeof profile.name === 'string' ? profile.name : undefined}
+              disabled={!onProfileClick}
               onClick={onProfileClick}
             >
               <Avatar type={profile.src ? 'image' : 'text'} size="md" src={profile.src} initials={profile.initials} />
@@ -315,7 +315,6 @@ export function Sidebar({
       <div className={styles.top}>
         <div className={styles.header}>{header ?? defaultHeader}</div>
         {ctaNode && <div className={styles.ctas}>{ctaNode}</div>}
-        {profileAtTop && <div className={styles.profileTop}>{profileRow}</div>}
         <div className={styles.topSection}>
           {sections.map((section, i) => (
             <div key={i} className={styles.section}>
@@ -330,7 +329,7 @@ export function Sidebar({
 
       <div className={styles.bottom}>
         <div className={styles.bottomCard}>
-          {!profileAtTop && profileRow}
+          {profileRow}
           {themeNode}
           {bottomItems.length > 0 && <div className={styles.bottomList}>{bottomItems.map(bottomItem)}</div>}
         </div>

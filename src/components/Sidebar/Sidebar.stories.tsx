@@ -11,7 +11,7 @@ const SECTIONS: SidebarSection[] = [
   {
     heading: 'Работа',
     items: [
-      { value: 'my-kpi', label: 'Мои KPI', icon: 'pie-chart' },
+      { value: 'my-kpi', label: 'Мои KPI', icon: 'pie-chart-filled' },
       { value: 'team', label: 'Команда', icon: 'users', tag: '12' },
       { value: 'matrix', label: 'Матрица', icon: 'list' },
       { value: 'tasks', label: 'Задачи', icon: 'check', badge: <NavDot label="Есть новые задачи" /> },
@@ -24,8 +24,8 @@ const SECTIONS: SidebarSection[] = [
 ]
 
 const BOTTOM: SidebarNavOption[] = [
-  { value: 'settings', label: 'Настройки', icon: 'settings' },
-  { value: 'notifications', label: 'Уведомления', icon: 'notification', tag: '3' },
+  { value: 'settings', label: 'Настройки', icon: 'settings-filled' },
+  { value: 'notifications', label: 'Уведомления', icon: 'notification-filled', tag: '3' },
   { value: 'logout', label: 'Выйти', icon: 'logout' },
 ]
 
@@ -99,21 +99,32 @@ export const Expanded: Story = { args: { state: 'expanded' } }
 
 export const Manager: Story = {
   name: 'Матрицы · руководитель',
+  parameters: { bare: true, layout: 'centered' },
   args: {
     value: 'team',
     activeType: 'active-neutral',
     cta: false,
-    profileAtTop: true,
-    profile: { name: 'Смирнов Андрей В.', subtitle: 'Руководитель отдела продаж', initials: 'СА' },
+    profile: { name: 'Смирнов Андрей В.', subtitle: 'Руководитель отдела продаж', initials: 'СА', icon: 'edit-note' },
     onProfileClick: undefined,
     headerAction: { icon: 'panel', 'aria-label': 'Свернуть меню' },
     sections: [{ items: [
-      { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai' },
-      { value: 'team', label: 'Матрицы', icon: 'users' },
+      { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai-filled' },
+      { value: 'team', label: 'Матрицы', icon: 'pie-chart-filled' },
       { value: 'tasks', label: 'Задачи', icon: 'list', tag: '8' },
     ] }],
-    bottomItems: BOTTOM.filter(item => item.value !== 'settings'),
+    bottomItems: [
+      { value: 'settings', label: 'Настройки', icon: 'settings-filled', disabled: true },
+      { value: 'help', label: 'Помощь', icon: 'help-filled', disabled: true },
+      ...BOTTOM.filter(item => item.value !== 'settings'),
+    ],
   },
+  render: args => (
+    <Frame screen flush>
+      <Width size="nav">
+        <Sidebar {...args} />
+      </Width>
+    </Frame>
+  ),
 }
 /** Свёрнутая: только иконки, профиль — аватар. */
 export const CollapsedCompact: Story = { args: { state: 'collapsed-compact' } }
@@ -184,8 +195,8 @@ export const AsInMockup: Story = {
     sections: [
       {
         items: [
-          { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai' },
-          { value: 'matrix', label: 'Моя матрица', icon: 'pie-chart' },
+          { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai-filled' },
+          { value: 'matrix', label: 'Моя матрица', icon: 'pie-chart-filled' },
           { value: 'team', label: 'Сотрудники', icon: 'users' },
           { value: 'tasks', label: 'Задачи', icon: 'list', tag: '8' },
         ],
@@ -194,9 +205,9 @@ export const AsInMockup: Story = {
     value: 'tasks',
     activeType: 'active-neutral',
     bottomItems: [
-      { value: 'settings', label: 'Настройки', icon: 'settings' },
-      { value: 'help', label: 'Помощь', icon: 'help' },
-      { value: 'notifications', label: 'Уведомления', icon: 'notification', tag: '3' },
+      { value: 'settings', label: 'Настройки', icon: 'settings-filled' },
+      { value: 'help', label: 'Помощь', icon: 'help-filled' },
+      { value: 'notifications', label: 'Уведомления', icon: 'notification-filled', tag: '3' },
       { value: 'logout', label: 'Выйти', icon: 'logout' },
     ],
     profile: { name: 'Андрей Смирнов', subtitle: 'Procter&Gamble', initials: 'АС', icon: 'edit-note' },
@@ -222,7 +233,7 @@ export const AsInMockupCollapsed: Story = {
     ...AsInMockup.args,
     state: 'collapsed-compact',
     value: 'team',
-    bottomItems: [{ value: 'notifications', label: 'Уведомления', icon: 'notification', badge: <NavDot label="Есть новые уведомления" /> }],
+    bottomItems: [{ value: 'notifications', label: 'Уведомления', icon: 'notification-filled', badge: <NavDot label="Есть новые уведомления" /> }],
   },
   render: (args) => (
     <Stateful<{ state: 'expanded' | 'collapsed-compact'; value: string }> initial={{ state: 'collapsed-compact', value: 'team' }}>
