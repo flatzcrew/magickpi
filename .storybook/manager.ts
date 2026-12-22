@@ -19,7 +19,7 @@ const theme = create({
   // Бренд: HTML в brandTitle (Storybook вставляет его как есть) — логотип + две строки, как Header у Sidebar
   brandTitle: [
     '<span class="ds-brand">',
-    '<img class="ds-brand-logo" src="./ds/logo/linear.svg" alt="" />',
+    '<img class="ds-brand-logo" src="./ds/logo/sidebar.svg" alt="" />',
     '<span class="ds-brand-text">',
     '<span class="ds-brand-name ui-para-medium">Моя матрица</span>',
     '<span class="ds-brand-version ui-caption-2-normal">ver. 1.0.1</span>',

@@ -818,7 +818,7 @@ const DEMOS: Record<string, () => ReactNode> = {
     <Row>
       {([28, 36] as const).map((sz) => (
         <Labeled key={sz} label={String(sz)}>
-          <LogomarkKpi type={sz === 36 ? 'linear' : 'default'} size={sz} />
+          <LogomarkKpi type="atomize-mark-plus" size={sz} />
         </Labeled>
       ))}
     </Row>

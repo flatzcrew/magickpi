@@ -157,7 +157,7 @@ export function Sidebar({
   const defaultHeader = (
     <div className={styles.brand}>
       <span className={styles.brandLeft}>
-        <LogomarkKpi type="linear" size={36} />
+        <LogomarkKpi type="atomize-mark-plus" size={36} />
       </span>
       <span className={styles.brandText}>
         {title != null && <span className={[styles.brandTitle, 'ui-para-medium'].join(' ')}>{title}</span>}
@@ -277,7 +277,7 @@ export function Sidebar({
                 disabled={!headerAction}
                 onClick={headerAction ? (e) => headerAction.onClick?.(e) : undefined}
               >
-                <LogomarkKpi size={28} />
+                <LogomarkKpi type="atomize-mark-plus" size={28} />
               </button>
             )}
           </div>
