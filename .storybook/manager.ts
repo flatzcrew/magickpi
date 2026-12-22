@@ -1,6 +1,6 @@
 /*
  * Интерфейс Storybook (manager) под ДС: тема — только переменные из src/tokens (подключены в manager-head.html),
- * шапка сайдбара — как Header у Sidebar кита: Logomark-Matrix 36 + название + версия. Название — «Моя матрица», подпись — «ver. 1.0.1» (решение дизайнера 2026-11-26).
+ * Шапка менеджера Storybook использует отдельный знак Pitonize 58119:57.
  * Оформление дерева под Sidebar-item — в manager-head.html.
  */
 import { addons } from 'storybook/manager-api'
@@ -19,9 +19,9 @@ const theme = create({
   // Бренд: HTML в brandTitle (Storybook вставляет его как есть) — логотип + две строки, как Header у Sidebar
   brandTitle: [
     '<span class="ds-brand">',
-    '<img class="ds-brand-logo" src="./ds/logo/sidebar.svg" alt="" />',
+    '<img class="ds-brand-logo" src="./ds/logo/matrix-ui.svg" alt="" />',
     '<span class="ds-brand-text">',
-    '<span class="ds-brand-name ui-para-medium">Моя матрица</span>',
+    '<span class="ds-brand-name ui-para-medium">Matrix UI</span>',
     '<span class="ds-brand-version ui-caption-2-normal">ver. 1.0.1</span>',
     '</span>',
     '</span>',
