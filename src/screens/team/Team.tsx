@@ -16,7 +16,8 @@ export function TeamTree({ selected }: { selected?: string }) {
   const people = useStore(st => st.people)
   const matrices = useStore(st => st.matrices)
   const tasks = useStore(st => st.tasks)
-  const panels = useRef<HTMLElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
+  const toggledBranch = useRef<HTMLLIElement | null>(null)
   const search = query.get('q') ?? ''
   const term = search.trim().toLowerCase().replaceAll('ё', 'е')
   function reveal(id: string | undefined, previous: Set<string>) {
@@ -44,10 +45,26 @@ export function TeamTree({ selected }: { selected?: string }) {
   }, [selected, term, people])
 
   useEffect(() => {
-    if (term || !selected) return
-    const list = panels.current
-    const card = list?.querySelector<HTMLElement>('[aria-current="true"]')
-    if (!list || !card) return
+    const list = listRef.current
+    const branch = toggledBranch.current
+    toggledBranch.current = null
+    if (!list) return
+    if (branch && list.contains(branch)) {
+      if (!branch.querySelector(':scope > ul')) return
+      // Показываем ветку целиком либо её начало вместе с руководителем.
+      const bounds = list.getBoundingClientRect()
+      const rect = branch.getBoundingClientRect()
+      const top = rect.top - bounds.top
+      const delta = Math.min(top, Math.max(rect.bottom - bounds.bottom, top * 0.25))
+      list.scrollBy({ top: delta, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+      return
+    }
+    if (term) {
+      list.scrollTop = 0
+      return
+    }
+    const card = list.querySelector<HTMLElement>('[aria-current="true"]')
+    if (!card) return
     const box = list.getBoundingClientRect()
     const item = card.getBoundingClientRect()
     if (item.top < box.top) list.scrollTop += item.top - box.top
@@ -126,7 +143,11 @@ export function TeamTree({ selected }: { selected?: string }) {
             footer={footer}
             showExpand={!!children.length && !term}
             expanded={children.length && !term ? open : undefined}
-            onExpand={e => { e.stopPropagation(); toggle(p.id) }}
+            onExpand={e => {
+              e.stopPropagation()
+              toggledBranch.current = e.currentTarget.closest('li')
+              toggle(p.id)
+            }}
             onClick={() => select(p.id)}
             onKeyDown={e => {
               if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
@@ -141,19 +162,19 @@ export function TeamTree({ selected }: { selected?: string }) {
     }
 
     return (
-      <aside ref={panels} className={s.panels} data-tour="team-list" aria-label="Все матрицы">
+      <aside className={s.panels} data-tour="team-list" aria-label="Все матрицы">
         <section>
-          <h2 className="ui-heading-3-medium">Моя матрица</h2>
+          <h2 className="ui-heading-3-bold">Моя матрица</h2>
           <ul>{card(me, true)}</ul>
         </section>
         <section>
           <header>
-            <h2 className="ui-heading-3-medium">Сотрудники</h2>
+            <h2 className="ui-heading-3-bold">Сотрудники</h2>
             <span className="ui-body-2-normal">{plural(reports.length, 'сотрудник', 'сотрудника', 'сотрудников')}</span>
           </header>
           <InputCell size="lg" leftIcon="search" placeholder="Поиск сотрудника" aria-label="Поиск сотрудника"
             value={search} onChange={e => setQuery({ q: e.target.value || null }, { replace: true })} />
-          <ul>{matches.map(p => card(p))}</ul>
+          <ul ref={listRef} className={s.employees}>{matches.map(p => card(p))}</ul>
           {!matches.length && <p className="ui-body-1-normal">Никого не нашли. Проверьте имя или фамилию.</p>}
         </section>
       </aside>

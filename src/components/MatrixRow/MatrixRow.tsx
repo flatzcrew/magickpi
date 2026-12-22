@@ -137,7 +137,7 @@ export function MatrixRow({
           aria-label="Выбрать показатель"
         />}
         {compact ? (
-          <span className={["ui-caption-2-medium", kpiStyles.root, kpiStyles[noData ? "nodata" : rowStatus], styles.square].join(" ")}>
+          <span className={[isGroup ? 'ui-body-2-semibold' : 'ui-caption-2-medium', kpiStyles.root, kpiStyles[noData ? "nodata" : rowStatus], styles.circle].join(" ")}>
             {noData ? "—" : label}
           </span>
         ) : noData ? (
@@ -155,7 +155,7 @@ export function MatrixRow({
       </div>
 
       <div className={styles.nameCell}>
-        <span className={[styles.name, valueClass].join(' ')}>
+        <span className={[styles.name, compact && isGroup ? 'ui-title-1-semibold' : valueClass].join(' ')}>
           {name ?? (isGroup ? 'Продажи' : 'Активная клиентская база')}
         </span>
         {isGroup && tasksLink != null && (

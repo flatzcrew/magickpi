@@ -38,13 +38,12 @@
   .tree > ul { overflow: auto; }
 }
 
-/* Веб. Личная карточка и список команды прокручиваются отдельно от матрицы. */
+/* Веб. В левой колонке прокручивается только список сотрудников. */
 .panels {
   position: sticky;
   top: var(--space-3xl);
-  max-height: calc(100dvh - var(--space-10xl));
-  overflow-y: auto;
-  scrollbar-width: thin;
+  height: calc(100dvh - var(--space-10xl));
+  min-height: calc(var(--space-26xl) * 3);
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
@@ -59,8 +58,17 @@
   padding: var(--space-5xl) var(--space-md) var(--space-md);
 }
 .panels section + section {
-  flex: 1 0 auto;
+  min-height: 0;
+  flex: 1;
   padding-top: var(--space-xl);
+}
+.panels section > :not(.employees) { flex-shrink: 0; }
+.panels .employees {
+  overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  align-content: start;
+  min-height: 0;
 }
 .panels header { display: grid; gap: var(--space-md); }
 .panels header span { margin-left: var(--space-xl); color: var(--text-med-em); }
@@ -74,8 +82,25 @@
 }
 .panels .card[aria-current] > :first-child { background: var(--surface-s1); }
 .branch {
-  background: var(--surface-s1);
+  background: var(--surface-special-dark-s0-light-s3);
   border: 1px solid var(--surface-s3);
   border-radius: var(--radius-5xl);
 }
+[data-theme="dark"] .branch > ul > li > .card:not([aria-current]) > :first-child {
+  background: var(--surface-s2);
+}
 .branch > ul { padding: var(--space-xs); gap: var(--space-xs); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .branch > ul { animation: reveal 200ms ease-out; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(calc(-1 * var(--space-md))); }
+  }
+}
+@media (max-height: 700px) {
+  .panels section, .panels section + section { gap: var(--space-md); padding-block: var(--space-md); }
+  .panels header { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
+}
+@media (max-height: 511px) {
+  .panels { position: static; }
+}

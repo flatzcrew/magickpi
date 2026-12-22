@@ -77,6 +77,29 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
   const notifications = useStore((st) => st.notifications)
   const [pref, setPref] = useState(readPref)
   const [theme, setTheme] = useState(readTheme)
+  // Событие scroll не всплывает. В фазе захвата видны и страница, и вложенные списки.
+  useEffect(() => {
+    const timers = new Map<Element, number>()
+    function showThumb(event: Event) {
+      const target = event.target === document ? document.documentElement : event.target
+      if (!(target instanceof Element)) return
+      target.classList.add(s.scrolling)
+      window.clearTimeout(timers.get(target))
+      timers.set(target, window.setTimeout(() => {
+        target.classList.remove(s.scrolling)
+        timers.delete(target)
+      }, 700))
+    }
+    document.addEventListener('scroll', showThumb, true)
+    return () => {
+      document.removeEventListener('scroll', showThumb, true)
+      timers.forEach((timer, target) => {
+        window.clearTimeout(timer)
+        target.classList.remove(s.scrolling)
+      })
+    }
+  }, [])
+
   const pinned = (pref ?? sidebar) === 'expanded'
   const [hover, setHover] = useState(false)
   const hoverTimer = useRef<number | undefined>(undefined)

@@ -1,15 +1,30 @@
-/* Страница контента (EmployeeMatrix 83:898): сверху Space/16xl, по бокам Space/14xl, снизу место под KipiLauncher. */
 .page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-10xl);
-  padding: var(--space-16xl) var(--space-14xl) var(--space-24xl);
+  flex: 1;
+  min-width: 0;
+  gap: var(--space-md);
+  --page-gutter: clamp(var(--space-3xl), 3vw, var(--space-14xl));
+}
+
+.page > header, .content {
+  background: var(--surface-s0);
+  border-radius: var(--radius-8xl);
+  padding: var(--space-3xl) var(--page-gutter);
+}
+.page > header {
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  box-shadow: 0 var(--space-md) var(--surface-s1);
 }
 
 .content {
   display: flex;
   flex-direction: column;
   gap: var(--space-3xl);
+  padding-bottom: var(--space-24xl);
 }
 
 .tags {
@@ -39,15 +54,11 @@
   gap: var(--space-md);
   container-type: inline-size;
 }
-.layout .page {
-  padding: var(--space-3xl) var(--space-3xl) var(--space-24xl);
-  gap: var(--space-7xl);
-  min-width: 0;
-  min-height: 100%;
-  background: var(--surface-s0);
-  border-radius: var(--radius-8xl) 0 0 var(--radius-8xl);
+.layout .page { --page-gutter: var(--space-3xl); }
+.content > [data-tour] { scroll-margin-top: var(--space-24xl); }
+@media (max-height: 560px) {
+  .page > header { position: relative; }
 }
-.layout .content { gap: var(--space-3xl); }
 .layout .content > section { padding: clamp(var(--space-xl), 1.8cqi, var(--space-7xl)); }
 .layout .content > section[data-tour="matrix-result"] > span { white-space: normal; }
 
@@ -74,7 +85,7 @@
 .percent[data-status="done"] { color: var(--text-success-high-em); }
 .percent[data-status="progress"] { color: var(--text-warning-high-em); }
 .percent[data-status="fail"] { color: var(--text-danger-high-em); }
-@container (max-width: 995px) {
+@container (max-width: 920px) {
   .layout > aside, .layout > .page { grid-column: 1 / -1; }
-  .layout > aside { position: static; max-height: 42vh; }
+  .layout > aside { position: static; height: min(calc(100dvh - var(--space-10xl)), calc(var(--space-26xl) * 4 + var(--space-3xl))); }
 }

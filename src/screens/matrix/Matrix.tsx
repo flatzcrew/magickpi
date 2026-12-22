@@ -226,7 +226,7 @@ export function MatrixPage({ personId }: { personId: string }) {
   const result = matrix && matrixResult(matrix.groups, tasks, personId, period.id)
 
   return (
-    <AppShell layout={showTree ? 'panels' : 'card'} active={showTree ? 'team' : 'matrix'}>
+    <AppShell layout="panels" active={showTree ? 'team' : 'matrix'}>
       <div className={showTree ? s.layout : undefined}>
         {showTree && <TeamTree selected={personId} />}
         <div className={s.page} data-tour="team-employee">

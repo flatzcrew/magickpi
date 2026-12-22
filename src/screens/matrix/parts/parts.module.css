@@ -38,7 +38,7 @@
 
 .colStatus {
   flex: none;
-  width: var(--space-14xl);
+  width: var(--space-16xl);
 }
 
 .colName {
