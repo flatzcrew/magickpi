@@ -270,14 +270,12 @@
 </style>
 
 <!--
-  Favicon и заголовок вкладки (решение дизайнера 2026-11-26): значок — Logomark-Matrix без текста,
-  название — «Моя матрица». Storybook ставит свой значок и пишет в title «… ⋅ Storybook» —
-  поэтому значок подменяется, а заголовок удерживается наблюдателем.
+  Storybook обновляет заголовок и значок при навигации внутри менеджера.
 -->
 <script>
   ;(function () {
-    var TITLE = 'Моя матрица'
-    var ICON = './ds/logo/default.svg'
+    var TITLE = 'Matrix UI'
+    var ICON = './ds/logo/matrix-ui.svg'
     function applyIcon() {
       document.querySelectorAll('link[rel~="icon"]').forEach(function (l) {
         if (l.getAttribute('href') !== ICON) l.setAttribute('href', ICON)
@@ -292,7 +290,11 @@
       }
     }
     function applyTitle() {
-      if (document.title !== TITLE) document.title = TITLE
+      var current = document.title
+      if (current === TITLE || current.endsWith(' · ' + TITLE)) return
+      // «Components / Button - Primary ⋅ Storybook» и Docs ведут к одному компоненту.
+      var match = current.match(/^Components\s*\/\s*(.+?)\s+-\s+.+\s+[⋅·]\s+Storybook$/)
+      document.title = match ? match[1].split(' / ').pop() + ' · ' + TITLE : TITLE
     }
     applyIcon()
     applyTitle()
