@@ -109,3 +109,9 @@
 .root:focus-visible .card::after {
   box-shadow: inset 0 0 0 2px var(--outline-primary-high-em);
 }
+
+.root[data-expanded='true'] {
+  background: none;
+  border: none;
+}
+.root[data-expanded='true'] .card { background: var(--surface-s2); }

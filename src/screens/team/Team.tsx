@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import { Avatar, IconButton, InputCell } from '../../components'
-import { fmtPct, matrixResult } from '../../data/calc'
+import { useEffect, useRef, useState } from 'react'
+import { Avatar, EmployeeCard, IconButton, InputCell } from '../../components'
+import { fmtPct, matrixResult, plural } from '../../data/calc'
 import { useStore } from '../../data/store'
 import type { Person } from '../../data/types'
 import { navigate, setQuery, useRoute } from '../../router'
@@ -15,6 +15,7 @@ export function TeamTree({ selected }: { selected?: string }) {
   const people = useStore(st => st.people)
   const matrices = useStore(st => st.matrices)
   const tasks = useStore(st => st.tasks)
+  const panels = useRef<HTMLElement>(null)
   const search = query.get('q') ?? ''
   const term = search.trim().toLowerCase().replaceAll('ё', 'е')
   function reveal(id: string | undefined, previous: Set<string>) {
@@ -25,7 +26,7 @@ export function TeamTree({ selected }: { selected?: string }) {
       ids.add(parent)
       current = people.find(p => p.id === parent)
     }
-    return ids
+    return ids.size === previous.size ? previous : ids
   }
 
   const [expanded, setExpanded] = useState(() => {
@@ -35,9 +36,25 @@ export function TeamTree({ selected }: { selected?: string }) {
     return ids
   })
 
+  // В том числе при переходе из поиска, по прямой ссылке и кнопке «Назад».
+  useEffect(() => {
+    if (!selected || term) return
+    setExpanded(previous => reveal(selected, previous))
+  }, [selected, term, people])
+
+  useEffect(() => {
+    if (term || !selected) return
+    const list = panels.current
+    const card = list?.querySelector<HTMLElement>('[aria-current="true"]')
+    if (!list || !card) return
+    const box = list.getBoundingClientRect()
+    const item = card.getBoundingClientRect()
+    if (item.top < box.top) list.scrollTop += item.top - box.top
+    else if (item.bottom > box.bottom) list.scrollTop += item.bottom - box.bottom
+  }, [selected, expanded, term])
+
   function select(id: string) {
     const params = new URLSearchParams({ period: period.id })
-    if (search) setExpanded(reveal(id, expanded))
     navigate((id === me.id ? '/matrix' : '/team/' + id) + '?' + params)
   }
 
@@ -80,6 +97,68 @@ export function TeamTree({ selected }: { selected?: string }) {
     const name = p.name.toLowerCase().replaceAll('ё', 'е')
     return term.split(/\s+/).every(word => name.includes(word))
   }) : [me]
+  if (selected !== undefined) {
+    const reports = people.filter(p => p.id !== me.id)
+    const matches = term ? found.filter(p => p.id !== me.id) : reports.filter(p => p.managerId === me.id)
+
+    function card(p: Person, own = false) {
+      const children = own ? [] : reports.filter(child => child.managerId === p.id)
+      const open = !term && children.length > 0 && expanded.has(p.id)
+      const matrix = matrices.find(m => m.personId === p.id && m.period === period.id)
+      const result = matrix && matrixResult(matrix.groups, tasks, p.id, period.id)
+      const count = tasks.filter(t => t.ownerId === p.id && t.period === period.id &&
+        (t.status === 'on-approval' || t.status === 'in-progress' || t.status === 'done')).length
+      const footer = children.length ? [
+        plural(children.length, 'подчинённый', 'подчинённых', 'подчинённых'),
+        plural(count, 'открытая задача', 'открытые задачи', 'открытых задач'),
+      ].join(' · ') : undefined
+      return (
+        <li key={p.id} className={open ? s.branch : undefined}>
+          <EmployeeCard
+            className={s.card}
+            name={p.name}
+            role={p.role}
+            initials={p.initials}
+            selected={selected === p.id}
+            status={result?.status ?? 'nodata'}
+            statusValue={result ? fmtPct(result.result) : undefined}
+            footer={footer}
+            showExpand={!!children.length && !term}
+            expanded={children.length && !term ? open : undefined}
+            onExpand={e => { e.stopPropagation(); toggle(p.id) }}
+            onClick={() => select(p.id)}
+            onKeyDown={e => {
+              if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault()
+                select(p.id)
+              }
+            }}
+          />
+          {open && <ul>{children.map(child => card(child))}</ul>}
+        </li>
+      )
+    }
+
+    return (
+      <aside ref={panels} className={s.panels} data-tour="team-list" aria-label="Все матрицы">
+        <section>
+          <h2 className="ui-heading-3-medium">Моя матрица</h2>
+          <ul>{card(me, true)}</ul>
+        </section>
+        <section>
+          <header>
+            <h2 className="ui-heading-3-medium">Сотрудники</h2>
+            <span className="ui-body-2-normal">{plural(reports.length, 'сотрудник', 'сотрудника', 'сотрудников')}</span>
+          </header>
+          <InputCell size="lg" leftIcon="search" placeholder="Поиск сотрудника" aria-label="Поиск сотрудника"
+            value={search} onChange={e => setQuery({ q: e.target.value || null }, { replace: true })} />
+          <ul>{matches.map(p => card(p))}</ul>
+          {!matches.length && <p className="ui-body-1-normal">Никого не нашли. Проверьте имя или фамилию.</p>}
+        </section>
+      </aside>
+    )
+  }
+
   return (
     <aside className={s.tree} data-tour="team-list" aria-label="Структура сотрудников">
       <h2 className="ui-title-1-semibold">Сотрудники</h2>

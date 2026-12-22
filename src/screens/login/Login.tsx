@@ -53,7 +53,7 @@ export function Login() {
       <section className={s.card}>
         <form className={s.form} onSubmit={submit} noValidate>
           <div className={s.formHead}>
-            <LogomarkKpi />
+            <LogomarkKpi type="atomize-mark-plus" />
             <h2 className={`${s.title} ui-heading-2-medium`}>Авторизация</h2>
           </div>
           <InputField

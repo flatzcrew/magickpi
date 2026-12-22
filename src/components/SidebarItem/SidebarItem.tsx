@@ -87,7 +87,7 @@ export function SidebarItem({
         </span>
       )}
       {tag != null && (
-        <Tag type="tertiary" size={TAG_SIZE[size]} className={styles.tag}>
+        <Tag data-sidebar-count="" type="tertiary" size={TAG_SIZE[size]} className={styles.tag}>
           {tag}
         </Tag>
       )}

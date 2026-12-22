@@ -30,19 +30,51 @@
 }
 
 .layout {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
   display: grid;
-  grid-template-columns: clamp(calc(var(--space-25xl) * 2), 22vw, calc(var(--space-26xl) * 2 + var(--space-10xl))) minmax(0, 1fr);
+  grid-template-columns: clamp(calc(var(--space-25xl) * 2), 31%, 417px) minmax(0, 1fr);
   align-items: start;
+  gap: var(--space-md);
   container-type: inline-size;
 }
-.layout .page { padding: var(--space-7xl) var(--space-3xl) var(--space-24xl); gap: var(--space-7xl); min-width: 0; }
-.layout .content > section { padding: var(--space-3xl); }
+.layout .page {
+  padding: var(--space-3xl) var(--space-3xl) var(--space-24xl);
+  gap: var(--space-7xl);
+  min-width: 0;
+  min-height: 100%;
+  background: var(--surface-s0);
+  border-radius: var(--radius-8xl) 0 0 var(--radius-8xl);
+}
+.layout .content { gap: var(--space-3xl); }
+.layout .content > section { padding: clamp(var(--space-xl), 1.8cqi, var(--space-7xl)); }
 .layout .content > section[data-tour="matrix-result"] > span { white-space: normal; }
+
+/* Свет на верхнем крае стекла. Фильтр вынесен из секции, чтобы не смещать
+   фиксированную панель массовой смены статуса SMART. */
+.content > [data-tour], .layout aside li:has(> ul) {
+  position: relative;
+  isolation: isolate;
+}
+.content > [data-tour]::before, .layout aside li:has(> ul)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(to bottom, var(--elevation-shadow-low), transparent var(--space-10xl)),
+    linear-gradient(to right, var(--elevation-shadow-base), transparent var(--space-12xl)),
+    linear-gradient(to left, var(--elevation-highlight-med), transparent var(--space-12xl));
+  backdrop-filter: var(--blur-8);
+}
 .percent { white-space: nowrap; letter-spacing: normal; }
 .percent[data-status="done"] { color: var(--text-success-high-em); }
 .percent[data-status="progress"] { color: var(--text-warning-high-em); }
 .percent[data-status="fail"] { color: var(--text-danger-high-em); }
-@container (max-width: 955px) {
+@container (max-width: 995px) {
   .layout > aside, .layout > .page { grid-column: 1 / -1; }
-  .layout > aside { position: static; max-height: 36vh; border-right: 0; border-bottom: 1px solid var(--outline-low-em); }
+  .layout > aside { position: static; max-height: 42vh; }
 }

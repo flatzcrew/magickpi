@@ -78,3 +78,11 @@
     transition: none;
   }
 }
+
+/* Красный счётчик остаётся заметным и на светлой активной строке тёмной темы. */
+[data-theme="dark"] .sidebar [data-sidebar-count] {
+  --tag-bg: var(--surface-danger-high-em);
+  --tag-text: var(--surface-s0);
+  --tag-shadow: none;
+  --tag-stroke-display: none;
+}

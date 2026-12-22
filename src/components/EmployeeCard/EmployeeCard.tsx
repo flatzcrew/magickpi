@@ -34,6 +34,7 @@ export interface EmployeeCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   statusValue?: ReactNode
   /** showExpand — кнопка › справа. */
   showExpand?: boolean
+  expanded?: boolean
   onExpand?: MouseEventHandler<HTMLButtonElement>
   /** Инициалы Avatar (по умолчанию — из name). */
   initials?: string
@@ -51,6 +52,7 @@ export function EmployeeCard({
   status = 'progress',
   statusValue,
   showExpand = true,
+  expanded,
   onExpand,
   initials,
   avatarSrc,
@@ -65,6 +67,7 @@ export function EmployeeCard({
       {...rest}
       tabIndex={tabIndex}
       data-state={isSelected ? 'selected' : state}
+      data-expanded={expanded}
       aria-current={isSelected || undefined}
       className={[styles.root, hasFooter && styles.withFooter, className].filter(Boolean).join(' ')}
     >
@@ -82,7 +85,12 @@ export function EmployeeCard({
             <span className={[styles.role, 'ui-caption-2-normal'].join(' ')}>{role}</span>
           </div>
           {showExpand && (
-            <IconButton type="tertiary" size="md" icon="chevron-right" aria-label="Открыть" onClick={onExpand} />
+            <IconButton type="tertiary" size="md"
+              icon={expanded == null ? 'chevron-right' : expanded ? 'chevron-up' : 'chevron-down'}
+              aria-expanded={expanded}
+              aria-label={expanded == null ? 'Открыть' : (expanded ? 'Свернуть ' : 'Раскрыть ') + name}
+              onClick={onExpand}
+            />
           )}
         </div>
       </div>

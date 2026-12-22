@@ -137,7 +137,7 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
           {
             items: [
               { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai-filled' },
-              role === 'manager' ? { value: 'team', label: 'Матрицы', icon: 'pie-chart-filled' } : { value: 'matrix', label: 'Моя матрица', icon: 'pie-chart-filled' },
+              role === 'manager' ? { value: 'team', label: 'Все матрицы', icon: 'pie-chart-filled' } : { value: 'matrix', label: 'Моя матрица', icon: 'pie-chart-filled' },
               ...(role === 'manager'
                 ? [
                     expanded

@@ -12,10 +12,10 @@ export const screens: ScreenEntry[] = [
   { id: 'scr-01-login', name: 'Вход', description: 'Приветствие Кипи и форма: обязательные поля, неверный пароль, показ пароля, «Забыли пароль?».', route: '/login', scr: 'SCR-01', figmaNode: '96:1923' },
   { id: 'scr-13-home', name: 'Ассистент Кипи', description: 'Чат с ответами по данным, поиск сотрудника, «не нашёл»; сводки ведут в очереди задач.', route: '/kipi', role: M, scr: 'SCR-13', figmaNode: '95:2136' },
   { id: 'scr-13-home-employee', name: 'Ассистент Кипи · сотрудник', description: 'Тот же экран у сотрудника: без сводок по команде, вопросы про свой результат и задачи.', route: '/kipi', role: E, scr: 'SCR-13', figmaNode: '95:2136' },
-  { id: 'scr-02-team', name: 'Матрицы · своя матрица', description: 'Структура команды, поиск и полная матрица руководителя за выбранный месяц.', route: '/team', role: M, scr: 'SCR-02', figmaNode: '107:4496' },
-  { id: 'scr-02-team-subordinates', name: 'Матрицы · подчинённые', description: 'Раскрытая ветка руководителя группы.', route: '/team?sel=belova', role: M, scr: 'SCR-02', figmaNode: '120:3686' },
-  { id: 'scr-02-team-kpi', name: 'Матрицы · матрица, KPI', description: 'Полная матрица сотрудника второго уровня.', route: '/team?sel=belova&emp=mongolov', role: M, scr: 'SCR-02', figmaNode: '123:4491' },
-  { id: 'scr-02-team-smart', name: 'Матрицы · матрица, SMART', description: 'Задачи сотрудника под таблицей показателей.', route: '/team?emp=sidorov&tab=smart', role: M, scr: 'SCR-02', figmaNode: '131:3849' },
+  { id: 'scr-02-team', name: 'Все матрицы · своя матрица', description: 'Структура команды, поиск и полная матрица руководителя за выбранный месяц.', route: '/team', role: M, scr: 'SCR-02', figmaNode: '107:4496' },
+  { id: 'scr-02-team-subordinates', name: 'Все матрицы · подчинённые', description: 'Раскрытая ветка руководителя группы.', route: '/team?sel=belova', role: M, scr: 'SCR-02', figmaNode: '398:19174' },
+  { id: 'scr-02-team-kpi', name: 'Все матрицы · матрица, KPI', description: 'Полная матрица сотрудника второго уровня.', route: '/team?sel=belova&emp=mongolov', role: M, scr: 'SCR-02', figmaNode: '123:4491' },
+  { id: 'scr-02-team-smart', name: 'Все матрицы · матрица, SMART', description: 'Задачи сотрудника под таблицей показателей.', route: '/team?emp=sidorov&tab=smart', role: M, scr: 'SCR-02', figmaNode: '131:3849' },
   { id: 'scr-03-matrix', name: 'Матрица сотрудника', description: 'KPI с группами и карточками показателей, оценка, SMART-задачи с выбором и пакетной сменой статуса.', route: '/team/sidorov', role: M, scr: 'SCR-03', figmaNode: '83:729' },
   { id: 'scr-03-matrix-closed', name: 'Матрица · закрытый период', description: 'Октябрь: плашка «Период закрыт», действия скрыты, только просмотр.', route: '/team/sidorov?period=2026-10', role: M, scr: 'SCR-03', figmaNode: '83:729' },
   { id: 'scr-03-matrix-own', name: 'Своя матрица', description: 'Сотрудник: свои KPI, создание задачи на согласование с планом группы, закрытие своей задачи.', route: '/matrix', role: E, scr: 'SCR-03', figmaNode: '228:6050' },
@@ -42,7 +42,7 @@ export const screens: ScreenEntry[] = [
 /** Названия групп на индексе: SCR-xx → название из prototype/INDEX.md. */
 export const SCR_TITLES: Record<string, string> = {
   'SCR-01': 'Вход',
-  'SCR-02': 'Матрицы',
+  'SCR-02': 'Все матрицы',
   'SCR-03': 'Матрица',
   'SCR-04': 'Карточка показателя',
   'SCR-05': 'Карточка задачи',
