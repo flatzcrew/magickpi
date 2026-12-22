@@ -3,6 +3,7 @@
  * Живой: Кипи отвечает по мок-данным на подсказки и свободный вопрос (думает ~1 с), находит сотрудника по имени,
  * на непонятный вопрос — «не нашёл»; права ассистента = права пользователя (F-65): у сотрудника нет ответов о команде.
  */
+import { portraitFor } from '../PersonAvatar'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Chip, DashboardInfo, InputField, KipiMessage, Link, ResultBanner } from '../../components'
@@ -163,7 +164,7 @@ export function Home() {
       <Panel tour="kipi-chat" title="Ассистент Кипи" summary="Ваш личный помощник на портале" width="55%" className={s.chat}>
         <div className={s.feed} ref={feed} aria-live="polite">
           {lines.map((l) => (
-            <KipiMessage key={l.id} author={l.author} state={l.state} text={l.text} avatarInitials={person.initials} />
+            <KipiMessage key={l.id} author={l.author} state={l.state} text={l.text} avatarSrc={portraitFor(person)} avatarInitials={person.initials} />
           ))}
         </div>
         <div className={s.bottom}>

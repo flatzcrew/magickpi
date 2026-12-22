@@ -5,7 +5,9 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Avatar, Button, IconButton, InputCell, MonthCell } from '../../../components'
+import { PersonAvatar } from '../../PersonAvatar'
+import type { Person } from '../../../data/types'
+import { Button, IconButton, InputCell, MonthCell } from '../../../components'
 import type { MonthCellPeriod } from '../../../components'
 import { PERIODS } from '../../../data/mock'
 import { toast } from '../../../data/store'
@@ -49,13 +51,13 @@ function MonthPicker({ value, onPick }: { value: string; onPick: (id: string) =>
   )
 }
 
-export function PersonTitle({ initials, name, role }: { initials: string; name: ReactNode; role: ReactNode }) {
+export function PersonTitle({ person }: { person: Person }) {
   return (
     <div className={s.who}>
-      <Avatar type="text" size="lg" initials={initials} />
+      <PersonAvatar person={person} size="lg" />
       <div className={s.name}>
-        <span className={`${s.nameText} ui-title-1-bold`}>{name}</span>
-        <span className={`${s.role} ui-body-2-normal`}>{role}</span>
+        <span className={`${s.nameText} ui-title-1-bold`}>{person.name}</span>
+        <span className={`${s.role} ui-body-2-normal`}>{person.role}</span>
       </div>
     </div>
   )

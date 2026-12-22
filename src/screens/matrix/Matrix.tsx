@@ -233,7 +233,7 @@ export function MatrixPage({ personId }: { personId: string }) {
           {owner ? (
             <>
               <MatrixHeader
-                person={<PersonTitle initials={owner.initials} name={owner.name} role={owner.role} />}
+                person={<PersonTitle person={owner} />}
               />
               <div className={s.content}>
                 {period.closed && (

@@ -40,6 +40,7 @@ export interface EmployeeCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   initials?: string
   /** Avatar Type=image вместо инициалов. */
   avatarSrc?: string
+  avatar?: ReactNode
 }
 
 export function EmployeeCard({
@@ -56,6 +57,7 @@ export function EmployeeCard({
   onExpand,
   initials,
   avatarSrc,
+  avatar,
   className,
   tabIndex = 0,
   ...rest
@@ -74,12 +76,12 @@ export function EmployeeCard({
       <div className={styles.card}>
         {showStatus && <KpiStatus status={status} type="1+1" value={statusValue} />}
         <div className={styles.row}>
-          <Avatar
+          {avatar ?? <Avatar
             type={avatarSrc ? 'image' : 'text'}
             size="md"
             src={avatarSrc}
             initials={initials ?? initialsOf(name)}
-          />
+          />}
           <div className={styles.content}>
             <span className={[styles.name, 'ui-body-2-medium'].join(' ')}>{name}</span>
             <span className={[styles.role, 'ui-caption-2-normal'].join(' ')}>{role}</span>

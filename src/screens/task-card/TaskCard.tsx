@@ -2,6 +2,7 @@
  * SCR-05 · Карточка задачи — подсекция «Task Card»: в работе (276:19739) · закрыта (276:22076) · ошибка (278:24284).
  * Панель 480 поверх экрана (?task=ID). Кнопки — по роли и статусу (FLOW-04, FLOW-05); в закрытом периоде действий нет.
  */
+import { PersonAvatar } from '../PersonAvatar'
 import { useState } from 'react'
 import { Avatar, Button, IconButton, InfoNote, KipiAvatar, List, TaskStatus } from '../../components'
 import { PERIODS } from '../../data/mock'
@@ -13,9 +14,10 @@ import s from './task-card.module.css'
 
 /** Запись истории: аватар xs + «кто · что» UI/body-1 + время UI/caption-2. Локальная композиция. */
 function HistoryItem({ who, what, when }: { who: string; what: string; when: string }) {
+  const person = useStore(st => st.people.find(p => p.name === who))
   return (
     <div className={s.history}>
-      <Avatar type="text" size="xs" initials={who.split(' ').slice(0, 2).map((w) => w[0]).join('')} />
+      {person ? <PersonAvatar person={person} size="xs" /> : <Avatar type="text" size="xs" initials={who.split(' ').slice(0, 2).map((w) => w[0]).join('')} />}
       <div className={s.historyText}>
         <span className="ui-body-1-medium">
           {who} · {what}
@@ -161,7 +163,7 @@ export function TaskCardPanel({ id }: { id: string }) {
       </PanelSection>
       {owner && (
         <PanelSection title="Исполнитель">
-          <PanelPerson avatar={<Avatar type="text" size="sm" initials={owner.initials} />} name={owner.name} role={owner.role} />
+          <PanelPerson avatar={<PersonAvatar person={owner} size="sm" />} name={owner.name} role={owner.role} />
         </PanelSection>
       )}
       <PanelSection title="Файлы">

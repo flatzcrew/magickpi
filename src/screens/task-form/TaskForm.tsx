@@ -6,9 +6,11 @@
  * Изменить: руководитель добавляет исполнителей (копия задачи со своим планом), к задаче прикладываются файлы.
  * Адрес: ?create=1 [&to=one|many] [&who=id,id] [&pick=1] · ?edit=ID.
  */
+import { PersonAvatar } from '../PersonAvatar'
 import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Avatar, Button, Checkbox, Chip, InfoNote, InputCell, InputField, PlanPerEmployeeRow, Switcher } from '../../components'
+import type { Person } from '../../data/types'
+import { Button, Checkbox, Chip, InfoNote, InputCell, InputField, PlanPerEmployeeRow, Switcher } from '../../components'
 import { smartRemaining } from '../../data/calc'
 import { TODAY } from '../../data/mock'
 import { createTask, editTask, useStore } from '../../data/store'
@@ -85,10 +87,11 @@ function TaskFields({ title, description, onTitle, onDescription, touched }: { t
 }
 
 /** Выбор сотрудника (292:17040): аватар, имя и роль, чекбокс справа — карточка-строка. Локальная композиция. */
-function PickRow({ initials, name, role, checked, onToggle }: { initials: string; name: string; role: string; checked: boolean; onToggle: () => void }) {
+function PickRow({ person, checked, onToggle }: { person: Person; checked: boolean; onToggle: () => void }) {
+  const { name, role } = person
   return (
     <label className={s.pick}>
-      <Avatar type="text" size="md" initials={initials} />
+      <PersonAvatar person={person} size="md" />
       <span className={s.pickText}>
         <span className="ui-body-2-medium">{name}</span>
         <span className={`${s.muted} ui-caption-2-normal`}>{role}</span>
@@ -147,7 +150,7 @@ export function TaskFormPanel() {
         <PanelSection>
           <InputCell size="lg" leftIcon="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Поиск сотрудника" aria-label="Поиск сотрудника" autoFocus />
           {found.length ? (
-            found.map((p) => <PickRow key={p.id} initials={p.initials} name={p.name} role={p.role} checked={picked.includes(p.id)} onToggle={() => toggle(p.id)} />)
+            found.map((p) => <PickRow key={p.id} person={p} checked={picked.includes(p.id)} onToggle={() => toggle(p.id)} />)
           ) : (
             <InfoNote size="md" icon="search">
               Никого не нашли по «{search.trim()}». Проверьте имя — в списке только ваши подчинённые
@@ -306,7 +309,7 @@ export function TaskEditPanel({ id }: { id: string }) {
         <PanelSection>
           <InputCell size="lg" leftIcon="search" placeholder="Найти сотрудника" value={search} onChange={(e) => setSearch(e.target.value)} />
           {found.length ? (
-            found.map((p) => <PickRow key={p.id} initials={p.initials} name={p.name} role={p.role} checked={p.id in extra} onToggle={() => toggle(p.id)} />)
+            found.map((p) => <PickRow key={p.id} person={p} checked={p.id in extra} onToggle={() => toggle(p.id)} />)
           ) : (
             <InfoNote size="md" icon="search">
               Никого не нашли по «{search.trim()}». В списке только ваши подчинённые

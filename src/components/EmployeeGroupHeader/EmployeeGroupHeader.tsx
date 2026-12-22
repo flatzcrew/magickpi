@@ -26,6 +26,7 @@ export interface EmployeeGroupHeaderProps extends Omit<HTMLAttributes<HTMLDivEle
   count?: ReactNode
   /** Avatar sm, Type=text — инициалы. */
   initials?: string
+  avatar?: ReactNode
   /** SelectAll — текст Checkbox-label (в Figma override в слоте). */
   selectAllLabel?: ReactNode
   /** SelectAll — состояние чекбокса: checked / indeterminate. */
@@ -52,6 +53,7 @@ export function EmployeeGroupHeader({
   role = 'торговый представитель',
   count = '2 задачи',
   initials = 'ПС',
+  avatar,
   selectAllLabel = 'Выбрать все у Петра',
   selectAllChecked = false,
   selectAllIndeterminate,
@@ -79,7 +81,7 @@ export function EmployeeGroupHeader({
         >
           {selectAllLabel}
         </CheckboxLabel>
-        <Avatar type="text" size="sm" initials={initials} />
+        {avatar ?? <Avatar type="text" size="sm" initials={initials} />}
         <div className={styles.content}>
           <span className={[styles.name, 'ui-body-2-semibold'].join(' ')}>{name}</span>
           <span className={[styles.role, 'ui-caption-2-normal'].join(' ')}>{role}</span>

@@ -3,6 +3,7 @@
  * Живые: вкладки, «Выбрать все» — только в пределах одного сотрудника (AP-11), согласовать, отклонить с причиной,
  * сменить статус пакетом, вернуть на доработку; пустая очередь. Адрес: /tasks?tab=close &sel=ID,ID.
  */
+import { PersonAvatar } from '../PersonAvatar'
 import { useState } from 'react'
 import { BatchBar, Button, EmployeeGroupHeader, KipiAvatar, Switcher, TaskRow } from '../../components'
 import { plural } from '../../data/calc'
@@ -45,7 +46,7 @@ function TaskGroup({ person, tasks, queue, sel, onSel, tour }: { person: Person;
         className={s.fill}
         name={person.name}
         role={person.role}
-        initials={person.initials}
+        avatar={<PersonAvatar person={person} size="sm" />}
         count={plural(tasks.length, 'задача', 'задачи', 'задач')}
         matrixLabel="К матрице"
         onMatrixClick={(e) => (e.preventDefault(), navigate(`/team/${person.id}`))}

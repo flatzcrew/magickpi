@@ -7,6 +7,7 @@
  * Свёрнутое меню разворачивается по наведению и сдвигает контент, как закреплённое (плавно, по ширине колонки);
  * кнопка у логотипа закрепляет его открытым (правки 2026-11-29).
  */
+import { portraitFor } from '../PersonAvatar'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { KipiLauncher, NavDot, Sidebar } from '../../components'
@@ -160,7 +161,7 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
               },
           { value: 'logout', label: 'Выйти', icon: 'logout', onClick: () => (logout(), navigate('/login')) },
         ]}
-        profile={{ name: person.name, subtitle: person.role, initials: person.initials }}
+        profile={{ name: person.name, subtitle: person.role, initials: person.initials, src: portraitFor(person) }}
         showProfile
         themes={expanded ? undefined : false}
         theme={theme}

@@ -1,0 +1,14 @@
+/* У Сидорова остаётся фирменный градиент Avatar. */
+.green { --tone: var(--color-success-700); }
+.teal { --tone: color-mix(in srgb, var(--color-info-700), var(--color-success-600)); }
+.amber { --tone: var(--color-warning-700); }
+.coral { --tone: var(--color-danger-600); }
+.blue { --tone: var(--color-info-700); }
+
+[data-person]:is(.green, .teal, .amber, .coral, .blue) {
+  --text-primary-on-primary: var(--color-white-100);
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--tone) 78%, var(--color-black-100)),
+    var(--tone) 55%,
+    color-mix(in srgb, var(--tone) 28%, var(--color-white-100)));
+}

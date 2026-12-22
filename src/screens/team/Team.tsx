@@ -1,3 +1,4 @@
+import { PersonAvatar } from '../PersonAvatar'
 import { useEffect, useRef, useState } from 'react'
 import { Avatar, EmployeeCard, IconButton, InputCell } from '../../components'
 import { fmtPct, matrixResult, plural } from '../../data/calc'
@@ -118,7 +119,7 @@ export function TeamTree({ selected }: { selected?: string }) {
             className={s.card}
             name={p.name}
             role={p.role}
-            initials={p.initials}
+            avatar={<PersonAvatar person={p} size="md" />}
             selected={selected === p.id}
             status={result?.status ?? 'nodata'}
             statusValue={result ? fmtPct(result.result) : undefined}
