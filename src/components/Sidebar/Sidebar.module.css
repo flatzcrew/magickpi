@@ -8,8 +8,8 @@
  *   CTAs: pt Space/3xl, pb Space/md, px Space/xl — Button primary md во всю ширину, иконка справа.
  *   Top-section: px Space/xl; Section-heading pt Space/7xl, pb / px Space/md, UI/overline/normal uppercase Text/low-em;
  *     Sidebar-nav gap 0 — Sidebar-item md (текущий active-tertiary, остальные inactive).
- *   Bottom: pt Space/3xl, pb / px Space/md → блок Surface/special/dark-s0-light-s1 + Blur/8, padding / gap Space/md, Radius/3xl:
- *     профиль (List md, картинка 36, Edit-note) · Тема (Surface/special/light-s2-dark-s3, padding Space/xs, gap Space/sm,
+ *   Bottom: pt Space/3xl, pb / px Space/md → блок Surface/special/light-s3-dark-s4 + Blur/8, padding / gap Space/md, Radius/3xl:
+ *     профиль (List md, аватар 36) · Тема (Surface/special/light-s2-dark-s3, padding Space/xs, gap Space/sm,
  *     Radius/small-component/2xl; подпись UI/body-1/medium Text/med-em, px Space/xl; Switcher secondary sm) ·
  *     пункты: List (padding Space/md, Radius/small-component/lg), «Уведомления» — Sidebar-item md с Tag.
  * collapsed-compact:
@@ -185,10 +185,12 @@
   padding: var(--space-md);
   border-radius: var(--radius-3xl);
   /* Нижняя карточка, веб 110:8332. */
-  background: var(--surface-special-dark-s0-light-s1);
+  background: var(--surface-special-light-s3-dark-s4);
   backdrop-filter: var(--blur-8);
 }
-.bottomCard .profile {
+.bottomCard .profile[class] {
+  --list-bg: none;
+  cursor: default;
   --list-primary: var(--text-high-em);
   --list-gap: var(--space-sm);
   --list-pad-x: var(--space-xs);
@@ -344,23 +346,7 @@
   padding: var(--space-3xl) var(--space-zero) var(--space-7xl);
 }
 
-/* Свёрнутая: аватар профиля — кнопка (переход в профиль), сверху нижнего блока, как в развёрнутой. */
-.cProfile {
-  display: inline-flex;
-  padding: 0;
-  border: 0;
-  background: none;
-  border-radius: var(--radius-round);
-  cursor: pointer;
-}
-.cProfile:focus-visible {
-  outline: 2px solid var(--outline-primary-high-em);
-  outline-offset: 2px;
-}
+.cProfile { display: inline-flex; }
 
-.profile [class*="primary"], .profile [class*="description"] {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
 .profile .profileAvatar { --avatar-size: var(--space-11xl); }
-.bottomRow[aria-disabled='true'], .cProfile:disabled, .cItem:disabled { cursor: default; }
+.bottomRow[aria-disabled='true'], .cItem:disabled { cursor: default; }

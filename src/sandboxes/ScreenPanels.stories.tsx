@@ -81,7 +81,7 @@ function App({ initialPage = 'kipi', initialRole = 'manager' }: { initialPage?: 
             value={current}
             onChange={(v) => setPage(v as Page)}
             activeType="active-neutral"
-            profile={{ name: user.name, subtitle: user.subtitle, initials: user.initials, icon: 'edit-note' }}
+            profile={{ name: user.name, subtitle: user.subtitle, initials: user.initials }}
           />
         </div>
         {/* Экран Кипи не размонтируется при переходах: диалог и состояние Кипи живут, пока открыт портал (key — новый диалог при смене роли) */}

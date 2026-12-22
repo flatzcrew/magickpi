@@ -149,8 +149,6 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
           },
         ]}
         bottomItems={[
-          { value: 'settings', label: 'Настройки', icon: 'settings-filled', disabled: true },
-          { value: 'help', label: 'Помощь', icon: 'help-filled', disabled: true },
           expanded
             ? { value: 'notifications', label: 'Уведомления', icon: 'notification-filled', tag: unread ? String(unread) : undefined, onClick: () => setQuery({ notifications: '1' }) }
             : {
@@ -162,7 +160,7 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
               },
           { value: 'logout', label: 'Выйти', icon: 'logout', onClick: () => (logout(), navigate('/login')) },
         ]}
-        profile={{ name: person.name, subtitle: person.role, initials: person.initials, icon: 'edit-note' }}
+        profile={{ name: person.name, subtitle: person.role, initials: person.initials }}
         showProfile
         themes={expanded ? undefined : false}
         theme={theme}

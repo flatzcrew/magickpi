@@ -24,7 +24,6 @@ const SECTIONS: SidebarSection[] = [
 ]
 
 const BOTTOM: SidebarNavOption[] = [
-  { value: 'settings', label: 'Настройки', icon: 'settings-filled' },
   { value: 'notifications', label: 'Уведомления', icon: 'notification-filled', tag: '3' },
   { value: 'logout', label: 'Выйти', icon: 'logout' },
 ]
@@ -48,11 +47,10 @@ const meta = {
     sections: SECTIONS,
     value: 'my-kpi',
     bottomItems: BOTTOM,
-    profile: { name: 'Иван Петров', subtitle: 'Отдел продаж', initials: 'ИП', icon: 'edit-note' },
+    profile: { name: 'Иван Петров', subtitle: 'Отдел продаж', initials: 'ИП' },
     showProfile: true,
     themeLabel: 'Тема',
     onChange: fn(),
-    onProfileClick: fn(),
     onThemeChange: fn(),
   },
   argTypes: {
@@ -72,7 +70,6 @@ const meta = {
     bottomItems: { control: 'object' },
     profile: { control: 'object' },
     showProfile: { control: 'boolean' },
-    onProfileClick: { control: false },
     themes: { control: 'object' },
     theme: { control: 'text' },
     onThemeChange: { control: false },
@@ -104,8 +101,7 @@ export const Manager: Story = {
     value: 'team',
     activeType: 'active-neutral',
     cta: false,
-    profile: { name: 'Смирнов Андрей В.', subtitle: 'Руководитель отдела продаж', initials: 'СА', icon: 'edit-note' },
-    onProfileClick: undefined,
+    profile: { name: 'Смирнов Андрей В.', subtitle: 'Руководитель отдела продаж', initials: 'СА' },
     headerAction: { icon: 'panel', 'aria-label': 'Свернуть меню' },
     sections: [{ items: [
       { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai-filled' },
@@ -113,8 +109,6 @@ export const Manager: Story = {
       { value: 'tasks', label: 'Задачи', icon: 'list', tag: '8' },
     ] }],
     bottomItems: [
-      { value: 'settings', label: 'Настройки', icon: 'settings-filled', disabled: true },
-      { value: 'help', label: 'Помощь', icon: 'help-filled', disabled: true },
       ...BOTTOM.filter(item => item.value !== 'settings'),
     ],
   },
@@ -169,7 +163,7 @@ export const AllVariants: Story = {
                   sections={SECTIONS}
                   value="my-kpi"
                   bottomItems={BOTTOM}
-                  profile={{ name: 'Иван Петров', subtitle: 'Отдел продаж', initials: 'ИП', icon: 'edit-note' }}
+                  profile={{ name: 'Иван Петров', subtitle: 'Отдел продаж', initials: 'ИП' }}
                   showProfile
                 />
               </Frame>
@@ -183,7 +177,7 @@ export const AllVariants: Story = {
 
 /**
  * Как в макете: тот же состав, что у Sidebar на экранах kpi-bro · web (инстанс `91:969`, ширина 240):
- * без CTA и заголовков секций, текущий пункт — `active-neutral` (тёмный), внизу профиль, тема, Настройки, Помощь,
+ * без CTA и заголовков секций, текущий пункт — `active-neutral` (тёмный), внизу профиль, тема,
  * Уведомления с Tag и Выйти. Для сверки отступов с макетом один к одному.
  */
 export const AsInMockup: Story = {
@@ -205,12 +199,10 @@ export const AsInMockup: Story = {
     value: 'tasks',
     activeType: 'active-neutral',
     bottomItems: [
-      { value: 'settings', label: 'Настройки', icon: 'settings-filled' },
-      { value: 'help', label: 'Помощь', icon: 'help-filled' },
       { value: 'notifications', label: 'Уведомления', icon: 'notification-filled', tag: '3' },
       { value: 'logout', label: 'Выйти', icon: 'logout' },
     ],
-    profile: { name: 'Андрей Смирнов', subtitle: 'Procter&Gamble', initials: 'АС', icon: 'edit-note' },
+    profile: { name: 'Андрей Смирнов', subtitle: 'Procter&Gamble', initials: 'АС' },
   },
   render: (args) => (
     <Frame screen flush>

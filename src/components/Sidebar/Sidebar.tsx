@@ -50,8 +50,6 @@ export interface SidebarProfile {
   src?: string
   /** Инициалы (collapsed-compact — Avatar text md). */
   initials?: string
-  /** Иконка справа (в ките Icons / Edit-note). */
-  icon?: string
 }
 
 /** Демо-содержимое кита. */
@@ -60,12 +58,10 @@ const DEMO_SECTIONS: SidebarSection[] = [
   { heading: 'Admin', items: ['1', '2', '3', '4', '5'].map((v) => ({ value: `a${v}`, label: 'Nav item', icon: 'placeholder', rightIcon: 'placeholder' })) },
 ]
 const DEMO_BOTTOM: SidebarNavOption[] = [
-  { value: 'settings', label: 'Настройки', icon: 'settings' },
-  { value: 'help', label: 'Помощь', icon: 'help' },
   { value: 'notifications', label: 'Уведомления', icon: 'notification', tag: '3' },
   { value: 'logout', label: 'Выйти', icon: 'logout' },
 ]
-const DEMO_PROFILE: SidebarProfile = { name: 'Андрей Смирнов', subtitle: 'Procter&Gamble', initials: 'AT', icon: 'edit-note' }
+const DEMO_PROFILE: SidebarProfile = { name: 'Андрей Смирнов', subtitle: 'Procter&Gamble', initials: 'AT' }
 const DEMO_THEMES: SwitcherOption[] = [
   { value: 'system', leftIcon: 'system-theme', 'aria-label': 'Системная тема' },
   { value: 'light', leftIcon: 'light-theme', 'aria-label': 'Светлая тема' },
@@ -92,13 +88,12 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'onChang
   onChange?: (value: string) => void
   /** Тип текущего пункта: expanded — active-tertiary (как в ките), collapsed — active-primary-light. */
   activeType?: SidebarItemType
-  /** Нижние пункты (Настройки, Помощь, Уведомления, Выйти). Пункт с `tag` — Sidebar-item, остальные — строки List. */
+  /** Нижние пункты (Уведомления, Выйти). Пункт с `tag` — Sidebar-item, остальные — строки List. */
   bottomItems?: SidebarNavOption[]
   /** ✅ Профиль: expanded — строка List сверху нижнего блока; collapsed — Avatar при showProfile. `false` скрывает. */
   profile?: SidebarProfile | false
   /** collapsed-compact: ✅ showProfile (в ките false). */
   showProfile?: boolean
-  onProfileClick?: MouseEventHandler<HTMLElement>
   /** Переключатель темы (Switcher sm); `false` скрывает. */
   themes?: SwitcherOption[] | false
   theme?: string
@@ -121,7 +116,6 @@ export function Sidebar({
   bottomItems = DEMO_BOTTOM,
   profile = DEMO_PROFILE,
   showProfile = false,
-  onProfileClick,
   themes = DEMO_THEMES,
   theme,
   onThemeChange,
@@ -144,10 +138,8 @@ export function Sidebar({
         imageSize="lg"
         lead={!profile.src && profile.initials ? <Avatar type="text" size="sm" className={styles.profileAvatar} initials={profile.initials} /> : undefined}
         description={profile.subtitle}
-        rightIcons={profile.icon ? [profile.icon] : undefined}
         className={styles.profile}
         title={[profile.name, profile.subtitle].filter(value => typeof value === 'string').join(' · ')}
-        onClick={onProfileClick}
       >
         {profile.name}
       </List>
@@ -289,16 +281,9 @@ export function Sidebar({
         <div className={styles.cBottom}>
           {/* Порядок как в развёрнутом: профиль сверху нижнего блока, под ним пункты. */}
           {showProfile && profile && (
-            <button
-              type="button"
-              className={styles.cProfile}
-              aria-label={typeof profile.name === 'string' ? profile.name : 'Профиль'}
-              title={typeof profile.name === 'string' ? profile.name : undefined}
-              disabled={!onProfileClick}
-              onClick={onProfileClick}
-            >
+            <span className={styles.cProfile} title={typeof profile.name === 'string' ? profile.name : undefined}>
               <Avatar type={profile.src ? 'image' : 'text'} size="md" src={profile.src} initials={profile.initials} />
-            </button>
+            </span>
           )}
           {bottomItems.length > 0 && (
             <div className={styles.cSection}>
