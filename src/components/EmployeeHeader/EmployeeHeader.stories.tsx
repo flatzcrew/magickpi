@@ -16,8 +16,8 @@ const meta = {
   component: EmployeeHeader,
   tags: ['autodocs'],
   args: {
-    name: 'Иван Петров',
-    role: 'Менеджер по продажам',
+    name: 'Петров Иван А.',
+    role: 'Менеджер по продажам · Mars',
     showStatus: false,
     status: 'progress',
     statusValue: '79%',
@@ -51,7 +51,7 @@ export const Default: Story = {}
 /** Со статусом выполнения за месяц. */
 export const WithStatus: Story = { args: { showStatus: true, status: 'done', statusValue: '98%' } }
 /** Без иконки Info. */
-export const WithoutInfo: Story = { args: { showInfo: false, name: 'Анна Смирнова', role: 'Руководитель отдела продаж' } }
+export const WithoutInfo: Story = { args: { showInfo: false, name: 'Смирнова Анна М.', role: 'Руководитель отдела продаж · P&G' } }
 
 /** Комбинации showStatus · showInfo и статусы KPI. */
 export const AllVariants: Story = {
@@ -63,13 +63,13 @@ export const AllVariants: Story = {
         <Width size="md">
           <Stack>
             <Labeled label="showStatus=false, showInfo=true (мастер)">
-              <EmployeeHeader name="Иван Петров" role="Менеджер по продажам" />
+              <EmployeeHeader name="Петров Иван А." role="Менеджер по продажам · Mars" />
             </Labeled>
             <Labeled label="showStatus=true, showInfo=true">
-              <EmployeeHeader name="Анна Смирнова" role="Руководитель отдела продаж" showStatus status="done" statusValue="98%" />
+              <EmployeeHeader name="Смирнова Анна М." role="Руководитель отдела продаж · P&G" showStatus status="done" statusValue="98%" />
             </Labeled>
             <Labeled label="showStatus=false, showInfo=false">
-              <EmployeeHeader name="Иван Петров" role="Менеджер по продажам" showInfo={false} />
+              <EmployeeHeader name="Петров Иван А." role="Менеджер по продажам · Mars" showInfo={false} />
             </Labeled>
           </Stack>
         </Width>
@@ -79,7 +79,7 @@ export const AllVariants: Story = {
           <Stack>
             {STATUSES.map((st) => (
               <Labeled key={st} label={st}>
-                <EmployeeHeader name="Иван Петров" role="Менеджер по продажам" showStatus status={st} statusValue="79%" />
+                <EmployeeHeader name="Петров Иван А." role="Менеджер по продажам · Mars" showStatus status={st} statusValue="79%" />
               </Labeled>
             ))}
           </Stack>

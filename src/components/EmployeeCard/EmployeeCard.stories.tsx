@@ -95,7 +95,7 @@ export const AllVariants: Story = {
                 state={st}
                 selected={st === 'selected'}
                 name="Смирнова Анна М."
-                role="Руководитель отдела продаж"
+                role="Руководитель отдела продаж" company="P&G"
                 status="fail" statusValue="79%"
                 footer={f === 'footer=true' ? DEMO_EMPLOYEE_CARD_FOOTER : undefined}
               />
@@ -107,10 +107,10 @@ export const AllVariants: Story = {
         <Width size="md">
           <Stack>
             <Labeled label="footer=false">
-              <EmployeeCard name="Петров Иван А." role="Менеджер по продажам" status="progress" statusValue="98%" />
+              <EmployeeCard name="Петров Иван А." role="Менеджер по продажам" company="Mars" status="progress" statusValue="98%" />
             </Labeled>
             <Labeled label="footer=true">
-              <EmployeeCard name="Петров Иван А." role="Менеджер по продажам" status="progress" statusValue="98%" footer={DEMO_EMPLOYEE_CARD_FOOTER} />
+              <EmployeeCard name="Петров Иван А." role="Менеджер по продажам" company="Mars" status="progress" statusValue="98%" footer={DEMO_EMPLOYEE_CARD_FOOTER} />
             </Labeled>
           </Stack>
         </Width>

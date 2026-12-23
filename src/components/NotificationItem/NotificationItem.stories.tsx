@@ -19,7 +19,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     read: false,
-    text: 'Иван Петров отправил задачу «Согласовать план на декабрь» на согласование',
+    text: 'Петров Иван А. отправил задачу «Согласовать план на декабрь» на согласование',
     time: '10:42',
     icon: 'history',
   },
@@ -71,10 +71,10 @@ export const AllVariants: Story = {
         <Width size="md">
           <Stack>
             <Labeled label="history — на согласовании">
-              <NotificationItem icon="history" text="Иван Петров отправил задачу «Согласовать план на декабрь» на согласование" time="10:42" />
+              <NotificationItem icon="history" text="Петров Иван А. отправил задачу «Согласовать план на декабрь» на согласование" time="10:42" />
             </Labeled>
             <Labeled label="check — выполнено">
-              <NotificationItem icon="check" text="Анна Смирнова выполнила задачу «Провести 20 встреч с клиентами»" time="09:15" />
+              <NotificationItem icon="check" text="Смирнова Анна М. выполнила задачу «Провести 20 встреч с клиентами»" time="09:15" />
             </Labeled>
             <Labeled label="info — факт">
               <NotificationItem read icon="info" text="Внесён факт по показателю «Выручка»: 1 176 000 ₽" time="вчера" />

@@ -17,8 +17,8 @@ const meta = {
   tags: ['autodocs'],
   args: {
     offer: false,
-    name: 'Иван Петров',
-    role: 'Менеджер по продажам',
+    name: 'Петров Иван А.',
+    role: 'Менеджер по продажам · Mars',
     count: '3 задачи',
     initials: 'ИП',
     selectAllLabel: 'Выбрать все у Ивана',
@@ -93,8 +93,8 @@ export const AllVariants: Story = {
                   {(v, set) => (
                     <EmployeeGroupHeader
                       offer={o}
-                      name="Анна Смирнова"
-                      role="Руководитель отдела продаж"
+                      name="Смирнова Анна М."
+                      role="Руководитель отдела продаж · P&G"
                       count="16 задач"
                       initials="АС"
                       selectAllLabel="Выбрать все у Анны"

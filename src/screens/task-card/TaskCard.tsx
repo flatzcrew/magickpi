@@ -1,3 +1,4 @@
+import { personDescription } from '../../data/person'
 /*
  * SCR-05 · Карточка задачи — подсекция «Task Card»: в работе (276:19739) · закрыта (276:22076) · ошибка (278:24284).
  * Панель 480 поверх экрана (?task=ID). Кнопки — по роли и статусу (FLOW-04, FLOW-05); в закрытом периоде действий нет.
@@ -163,7 +164,7 @@ export function TaskCardPanel({ id }: { id: string }) {
       </PanelSection>
       {owner && (
         <PanelSection title="Исполнитель">
-          <PanelPerson avatar={<PersonAvatar person={owner} size="sm" />} name={owner.name} role={owner.role} />
+          <PanelPerson avatar={<PersonAvatar person={owner} size="sm" />} name={owner.name} role={personDescription(owner)} />
         </PanelSection>
       )}
       <PanelSection title="Файлы">

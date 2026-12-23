@@ -55,7 +55,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = { args: { state: 'default' } }
-export const Info: Story = { args: { state: 'info', icon: 'info', title: 'Новая задача', description: 'Анна Смирнова назначила вам задачу.' } }
+export const Info: Story = { args: { state: 'info', icon: 'info', title: 'Новая задача', description: 'Смирнова Анна М. назначила вам задачу.' } }
 export const Success: Story = { args: { state: 'success', title: 'План согласован', description: 'Выполнение плана 98%.' } }
 export const Warning: Story = { args: { state: 'warning', icon: 'info', title: 'Срок близко', description: 'Факт за июнь нужно внести до 30 июня.' } }
 export const Danger: Story = { args: { state: 'danger', icon: 'cross', title: 'Не удалось сохранить', description: 'Проверьте соединение и повторите.', primaryAction: { label: 'Повторить' }, secondaryAction: undefined } }
@@ -130,8 +130,8 @@ export const StackAppear: Story = {
   parameters: { bare: true, layout: 'padded' },
   render: () => {
     const EVENTS = [
-      { state: 'success', icon: 'check', title: 'План согласован', description: 'Иван Петров · Ноябрь 2026' },
-      { state: 'info', icon: 'info', title: 'Новая задача', description: 'Анна Смирнова назначила задачу «Согласовать план на декабрь»' },
+      { state: 'success', icon: 'check', title: 'План согласован', description: 'Петров Иван А. · Ноябрь 2026' },
+      { state: 'info', icon: 'info', title: 'Новая задача', description: 'Смирнова Анна М. назначила задачу «Согласовать план на декабрь»' },
       { state: 'warning', icon: 'info', title: 'Срок близко', description: 'Факт за ноябрь — до 30 ноября' },
       { state: 'danger', icon: 'cross', title: 'Не удалось сохранить', description: 'Проверьте соединение и повторите' },
     ] as const

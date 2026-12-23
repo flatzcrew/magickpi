@@ -20,6 +20,12 @@ export const TextStylesAll: Story = { name: 'Text styles', render: () => <TextSt
 export const Typeface: Story = { render: () => <TypefaceVars /> }
 
 const webStyles = [
+  ['matrix-person-chip', 'ФИО в метке · Geist SemiBold · 12/16 · −0,5 px'],
+  ['matrix-person-heading', 'ФИО в матрице · Geist SemiBold · 18/24 · −0,5 px'],
+  ['matrix-person-subheading', 'Должность и компания в матрице · Geist Medium · 15/24 · −0,5 px'],
+  ['matrix-person-name', 'ФИО · Geist SemiBold · 15/24 · −0,5 px'],
+  ['matrix-person-compact', 'ФИО в меню · Geist SemiBold · 13/20 · −0,5 px'],
+  ['matrix-person-role', 'Должность и компания · Geist Medium · 12/16 · −0,5 px'],
   [
     "matrix-geist-13-20-semibold",
     "Geist SemiBold · 13/20 · -1 px"
@@ -114,7 +120,7 @@ export const MatrixWeb: Story = {
       {webStyles.map(([css, label]) => (
         <div key={css} style={{ borderBottom: '1px solid var(--surface-s3)', paddingBlock: 'var(--space-3xl)' }}>
           <div className="ui-caption-2-normal" style={{ color: 'var(--text-med-em)' }}>{label} · .{css}</div>
-          <div className={css}>Моя матрица · 87,7%</div>
+          <div className={css}>{css.startsWith('matrix-person-') ? (css.endsWith('role') || css.endsWith('subheading') ? 'Руководитель отдела продаж · P&G' : 'Смирнов Андрей В.') : 'Моя матрица · 87,7%'}</div>
         </div>
       ))}
     </section>

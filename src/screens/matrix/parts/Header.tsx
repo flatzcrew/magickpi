@@ -1,3 +1,4 @@
+import { personDescription } from '../../../data/person'
 /*
  * Шапка матрицы (MatrixHeader 83:899): «назад», кто, переключатель месяца с календарём (SCR-10).
  * Правки 2026-11-29: календарь выбирает месяц, а не день — сверху год стрелками, ниже сетка 4 × 3 из MonthCell (226:1029);
@@ -56,8 +57,8 @@ export function PersonTitle({ person }: { person: Person }) {
     <div className={s.who}>
       <PersonAvatar person={person} size="lg" />
       <div className={s.name}>
-        <span className={`${s.nameText} ui-title-1-bold`}>{person.name}</span>
-        <span className={`${s.role} ui-body-2-normal`}>{person.role}</span>
+        <span className={`${s.nameText} matrix-person-heading`}>{person.name}</span>
+        <span className={`${s.role} matrix-person-subheading`}>{personDescription(person)}</span>
       </div>
     </div>
   )

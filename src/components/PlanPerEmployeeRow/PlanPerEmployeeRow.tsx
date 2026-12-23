@@ -30,7 +30,7 @@ const DEFAULT_HINT: Record<PlanPerEmployeeRowState, string> = {
 
 export function PlanPerEmployeeRow({
   state = 'default',
-  name = 'Пётр Сидоров',
+  name = 'Сидоров Пётр С.',
   value = '20',
   onValueChange,
   hint,
@@ -43,7 +43,7 @@ export function PlanPerEmployeeRow({
   return (
     <div {...rest} data-state={state} className={[styles.root, className].filter(Boolean).join(' ')}>
       <div className={styles.row}>
-        <label htmlFor={id} className={[styles.name, 'ui-body-2-normal'].join(' ')}>
+        <label htmlFor={id} className={[styles.name, 'matrix-person-name'].join(' ')}>
           {name}
         </label>
         <div className={styles.plan}>

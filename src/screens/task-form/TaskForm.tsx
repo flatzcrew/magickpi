@@ -1,3 +1,4 @@
+import { personDescription } from '../../data/person'
 /*
  * SCR-06 · Создание и изменение задачи — одному (142:5033) · нескольким (110:7609) · добавить сотрудника (292:17040) ·
  * изменить (291:16131). Панель 480 поверх экрана.
@@ -88,13 +89,14 @@ function TaskFields({ title, description, onTitle, onDescription, touched }: { t
 
 /** Выбор сотрудника (292:17040): аватар, имя и роль, чекбокс справа — карточка-строка. Локальная композиция. */
 function PickRow({ person, checked, onToggle }: { person: Person; checked: boolean; onToggle: () => void }) {
-  const { name, role } = person
+  const { name } = person
+  const role = personDescription(person)
   return (
     <label className={s.pick}>
       <PersonAvatar person={person} size="md" />
       <span className={s.pickText}>
-        <span className="ui-body-2-medium">{name}</span>
-        <span className={`${s.muted} ui-caption-2-normal`}>{role}</span>
+        <span className="matrix-person-name">{name}</span>
+        <span className={`${s.muted} matrix-person-role`}>{role}</span>
       </span>
       <Checkbox size="md" checked={checked} onChange={onToggle} aria-label={name} />
     </label>
@@ -141,7 +143,7 @@ export function TaskFormPanel() {
             <div className={s.chips}>
               {picked.map((id) => (
                 <Chip key={id} type="unselected" size="sm" rightIcon="cross" onClick={() => toggle(id)}>
-                  {people.find((p) => p.id === id)?.name}
+                  <span className="matrix-person-chip">{people.find((p) => p.id === id)?.name}</span>
                 </Chip>
               ))}
             </div>
@@ -223,7 +225,7 @@ export function TaskFormPanel() {
             <div className={s.chips}>
               {owners.map((id) => (
                 <Chip key={id} type="unselected" size="sm" rightIcon="cross" onClick={() => setQuery({ who: who.filter((x) => x !== id).join(',') || null }, { replace: true })}>
-                  {people.find((p) => p.id === id)?.name}
+                  <span className="matrix-person-chip">{people.find((p) => p.id === id)?.name}</span>
                 </Chip>
               ))}
               {(to === 'many' || owners.length === 0) && (
@@ -368,7 +370,7 @@ export function TaskEditPanel({ id }: { id: string }) {
           <div className={s.chips}>
             {extraIds.map((pid) => (
               <Chip key={pid} type="unselected" size="sm" rightIcon="cross" onClick={() => drop(pid)}>
-                {people.find((p) => p.id === pid)?.name}
+                <span className="matrix-person-chip">{people.find((p) => p.id === pid)?.name}</span>
               </Chip>
             ))}
             <Chip type="selected" size="sm" rightIcon="plus" onClick={() => setPicking(true)}>

@@ -33,6 +33,7 @@
   flex: 1;
   gap: var(--space-xxs);
 }
+.caption span, .select { letter-spacing: var(--matrix-person-tracking); }
 .caption span { color: var(--text-med-em); }
 .select {
   padding: var(--space-xl);

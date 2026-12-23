@@ -1,3 +1,4 @@
+import { personDescription } from '../../data/person'
 /*
  * SCR-14 · Задачи — Screen/Tasks (91:968) · Ждут закрытия (244:11396). Очереди руководителя по сотрудникам (FLOW-05).
  * Живые: вкладки, «Выбрать все» — только в пределах одного сотрудника (AP-11), согласовать, отклонить с причиной,
@@ -45,7 +46,7 @@ function TaskGroup({ person, tasks, queue, sel, onSel, tour }: { person: Person;
       <EmployeeGroupHeader
         className={s.fill}
         name={person.name}
-        role={person.role}
+        role={personDescription(person)}
         avatar={<PersonAvatar person={person} size="sm" />}
         count={plural(tasks.length, 'задача', 'задачи', 'задач')}
         matrixLabel="К матрице"

@@ -14,7 +14,7 @@ const ROWS: TableRow[] = [
   {
     id: '1',
     cells: {
-      name: { children: 'Иван Петров', description: 'Менеджер', checkbox: {} },
+      name: { children: 'Петров Иван А.', description: 'Менеджер · Mars', checkbox: {} },
       department: 'Отдел продаж',
       weight: '30%',
       kpi: { tags: [{ label: '98%', type: 'success' }] },
@@ -23,7 +23,7 @@ const ROWS: TableRow[] = [
   {
     id: '2',
     cells: {
-      name: { children: 'Анна Смирнова', description: 'Руководитель', checkbox: {} },
+      name: { children: 'Смирнова Анна М.', description: 'Руководитель · P&G', checkbox: {} },
       department: 'Маркетинг',
       weight: '25%',
       kpi: { tags: [{ label: '74%', type: 'warning' }] },
@@ -32,7 +32,7 @@ const ROWS: TableRow[] = [
   {
     id: '3',
     cells: {
-      name: { children: 'Олег Ким', description: 'Аналитик', checkbox: {} },
+      name: { children: 'Ким Олег А.', description: 'Аналитик', checkbox: {} },
       department: 'Отдел продаж',
       weight: '45%',
       kpi: { tags: [{ label: '52%', type: 'danger' }] },
@@ -135,7 +135,7 @@ const LONG_ROWS: TableRow[] = Array.from({ length: 12 }, (_, i) => ({
   id: `long-${i}`,
   cells: {
     name: {
-      children: i === 0 ? 'Константин Александрович Вознесенский-Рождественский' : ['Иван Петров', 'Анна Смирнова', 'Олег Ким', 'Мария Иванова'][i % 4],
+      children: i === 0 ? 'Вознесенский-Рождественский Константин А.' : ['Петров Иван А.', 'Смирнова Анна М.', 'Ким Олег А.', 'Иванова Мария А.'][i % 4],
       description: i === 0 ? 'Ведущий менеджер по работе с ключевыми клиентами федеральных сетей' : 'Менеджер по продажам',
       checkbox: {},
     },

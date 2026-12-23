@@ -24,7 +24,7 @@ const meta = {
     type: 'default',
     size: 'lg',
     state: 'default',
-    children: 'Иван Петров',
+    children: 'Петров Иван А.',
     secondaryText: 'Отдел продаж',
     description: 'Менеджер по работе с клиентами',
   },
@@ -125,7 +125,7 @@ export const AllVariants: Story = {
                   description="Менеджер"
                   tags={[{ label: '98%', type: 'success' }]}
                 >
-                  Иван Петров
+                  Петров Иван А.
                 </TableCell>
               </Width>
             )

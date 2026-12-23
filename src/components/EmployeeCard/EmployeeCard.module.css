@@ -76,7 +76,6 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  letter-spacing: var(--matrix-text-tracking);
 }
 .name {
   width: 100%;

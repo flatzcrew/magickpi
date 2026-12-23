@@ -1,3 +1,4 @@
+import { personDescription } from '../../data/person'
 import { PersonAvatar } from '../PersonAvatar'
 import { useEffect, useRef, useState } from 'react'
 import { Avatar, EmployeeCard, IconButton, InputCell } from '../../components'
@@ -100,8 +101,8 @@ export function TeamTree({ selected }: { selected?: string }) {
           <button type="button" className={s.person} aria-current={p.id === selected ? 'true' : undefined} onClick={() => select(p.id)}>
             <Avatar type="text" size="xs" initials={p.initials} />
             <span className={s.identity}>
-              <span className="ui-para-medium">{p.name}</span>
-              <span className="ui-caption-2-normal">{p.role}</span>
+              <span className="matrix-person-compact">{p.name}</span>
+              <span className="matrix-person-role">{personDescription(p)}</span>
             </span>
             <span className="ui-caption-2-medium">{fmtPct(result?.result)}</span>
           </button>

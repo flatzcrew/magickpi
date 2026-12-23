@@ -54,8 +54,8 @@ export function ProfileDropdown({
       )}
       {(name != null || secondaryText != null) && (
         <span className={styles.textWrap}>
-          {name != null && <span className={[styles.primary, 'ui-body-1-medium'].join(' ')}>{name}</span>}
-          {secondaryText != null && <span className={[styles.secondary, 'ui-body-1-normal'].join(' ')}>{secondaryText}</span>}
+          {name != null && <span className={[styles.primary, 'matrix-person-compact'].join(' ')}>{name}</span>}
+          {secondaryText != null && <span className={[styles.secondary, 'matrix-person-role'].join(' ')}>{secondaryText}</span>}
         </span>
       )}
       {iconButton && (

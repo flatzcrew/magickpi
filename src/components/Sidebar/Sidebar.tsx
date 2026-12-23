@@ -1,8 +1,10 @@
 import type { HTMLAttributes, MouseEventHandler, ReactNode } from 'react'
+import frog from '../../assets/people/frog.jpg'
 import { Avatar } from '../Avatar'
 import { Button } from '../Button'
 import { Icon } from '../Icon'
 import { IconButton } from '../IconButton'
+import { NavDot } from '../NavDot'
 import { List } from '../List'
 import { LogomarkKpi } from '../LogomarkKpi'
 import { SidebarItem } from '../SidebarItem'
@@ -52,16 +54,17 @@ export interface SidebarProfile {
   initials?: string
 }
 
-/** Демо-содержимое кита. */
-const DEMO_SECTIONS: SidebarSection[] = [
-  { heading: 'General', items: ['1', '2', '3', '4', '5'].map((v) => ({ value: `g${v}`, label: 'Nav item', icon: 'placeholder', rightIcon: 'placeholder' })) },
-  { heading: 'Admin', items: ['1', '2', '3', '4', '5'].map((v) => ({ value: `a${v}`, label: 'Nav item', icon: 'placeholder', rightIcon: 'placeholder' })) },
-]
+/** Веб-макет 415:15781. */
+const DEMO_SECTIONS: SidebarSection[] = [{ items: [
+  { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai-filled' },
+  { value: 'team', label: 'Все матрицы', icon: 'pie-chart-filled' },
+  { value: 'tasks', label: 'Задачи', icon: 'list', tag: '8' },
+] }]
 const DEMO_BOTTOM: SidebarNavOption[] = [
-  { value: 'notifications', label: 'Уведомления', icon: 'notification', tag: '3' },
+  { value: 'notifications', label: 'Уведомления', icon: 'notification-filled', tag: '3' },
   { value: 'logout', label: 'Выйти', icon: 'logout' },
 ]
-const DEMO_PROFILE: SidebarProfile = { name: 'Андрей Смирнов', subtitle: 'Procter&Gamble', initials: 'AT' }
+const DEMO_PROFILE: SidebarProfile = { name: 'Смирнов Андрей В.', subtitle: 'Руководитель отдела продаж · P&G', initials: 'СА', src: frog }
 const DEMO_THEMES: SwitcherOption[] = [
   { value: 'system', leftIcon: 'system-theme', 'aria-label': 'Системная тема' },
   { value: 'light', leftIcon: 'light-theme', 'aria-label': 'Светлая тема' },
@@ -69,9 +72,9 @@ const DEMO_THEMES: SwitcherOption[] = [
 ]
 
 export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange' | 'title'> {
-  /** 💡 State: expanded (304) · collapsed-compact (64) */
+  /** 💡 State: expanded (240) · collapsed-compact (64) */
   state?: SidebarState
-  /** ↪ Header — свой слот шапки; по умолчанию блок «логомарк + название + версия + кнопка». */
+  /** ↪ Header — свой слот шапки; по умолчанию блок «знак + фирменная надпись + кнопка». */
   header?: ReactNode
   /** Название продукта в шапке (Text/med-em). */
   title?: ReactNode
@@ -86,7 +89,7 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'onChang
   /** Текущий пункт (value). */
   value?: string
   onChange?: (value: string) => void
-  /** Тип текущего пункта: expanded — active-tertiary (как в ките), collapsed — active-primary-light. */
+  /** Тип текущего пункта: active-primary-light. */
   activeType?: SidebarItemType
   /** Нижние пункты (Уведомления, Выйти). Пункт с `tag` — Sidebar-item, остальные — строки List. */
   bottomItems?: SidebarNavOption[]
@@ -105,17 +108,17 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'onChang
 export function Sidebar({
   state = 'expanded',
   header,
-  title = 'Моя матрица',
-  subtitle = 'ver. 1.0.1',
-  headerAction = { icon: 'placeholder', 'aria-label': 'Меню' },
-  cta = { label: 'Create new item', icon: 'placeholder' },
+  title,
+  subtitle,
+  headerAction = { icon: 'panel', 'aria-label': state === 'expanded' ? 'Свернуть меню' : 'Развернуть меню' },
+  cta = false,
   sections = DEMO_SECTIONS,
   value,
   onChange,
   activeType,
   bottomItems = DEMO_BOTTOM,
   profile = DEMO_PROFILE,
-  showProfile = false,
+  showProfile = true,
   themes = DEMO_THEMES,
   theme,
   onThemeChange,
@@ -124,7 +127,7 @@ export function Sidebar({
   ...rest
 }: SidebarProps) {
   const compact = state === 'collapsed-compact'
-  const current = value ?? sections[0]?.items[0]?.value
+  const current = value ?? (sections === DEMO_SECTIONS ? 'team' : sections[0]?.items[0]?.value)
   const currentTheme = theme ?? (themes ? themes[0]?.value : undefined)
   const select = (item: SidebarNavOption) => (e: Parameters<MouseEventHandler<HTMLElement>>[0]) => {
     item.onClick?.(e)
@@ -151,6 +154,7 @@ export function Sidebar({
         <LogomarkKpi type="atomize-mark-plus" size={36} />
       </span>
       <span className={styles.brandText}>
+        {title == null && subtitle == null && <span className={styles.wordmark} aria-hidden="true" />}
         {title != null && <span className={[styles.brandTitle, 'ui-para-medium'].join(' ')}>{title}</span>}
         {subtitle != null && <span className={[styles.brandSubtitle, 'ui-caption-2-normal'].join(' ')}>{subtitle}</span>}
       </span>
@@ -181,7 +185,7 @@ export function Sidebar({
     const node = (
       <SidebarItem
         size="md"
-        type={active ? (activeType ?? 'active-tertiary') : 'inactive'}
+        type={active ? (activeType ?? 'active-primary-light') : 'inactive'}
         leftIcon={item.icon}
         rightIcon={item.rightIcon}
         tag={item.tag}
@@ -236,8 +240,8 @@ export function Sidebar({
 
   if (compact) {
     // Свёрнутая панель — по макету экранов kpi-bro · web (инстанс 83:730), не по collapsed-compact кита:
-    // шапка 48×56 с логомарком 28 (клик — headerAction, обычно «развернуть»); пункты 48×38 — только иконка 18,
-    // без подписей, шаг Space/md; текущий — тёмный (active-neutral); внизу пункты с Tag / badge и Avatar 40.
+    // шапка 48×56 с логомарком 32 (клик — headerAction, обычно «развернуть»); пункты 48×38 — только иконка 18,
+    // без подписей, шаг Space/md; текущий — active-primary-light; внизу пункты с Tag / badge и Avatar 40.
     const compactItem = (item: SidebarNavOption, active: boolean) => (
       <span key={item.value} className={styles.cSlot}>
         <button
@@ -252,7 +256,7 @@ export function Sidebar({
         >
           <Icon name={item.icon ?? 'placeholder'} size={18} />
         </button>
-        {item.badge && <span className={styles.cBadge}>{item.badge}</span>}
+        {(item.badge || item.tag != null) && <span className={styles.cBadge}>{item.badge ?? <NavDot label={String(item.tag)} />}</span>}
       </span>
     )
     const brandLabel = headerAction ? (headerAction['aria-label'] ?? 'Развернуть меню') : undefined
@@ -269,7 +273,7 @@ export function Sidebar({
                 disabled={!headerAction}
                 onClick={headerAction ? (e) => headerAction.onClick?.(e) : undefined}
               >
-                <LogomarkKpi type="atomize-mark-plus" size={28} />
+                <LogomarkKpi type="atomize-mark-plus" size={32} />
               </button>
             )}
           </div>
@@ -279,16 +283,15 @@ export function Sidebar({
           </div>
         </div>
         <div className={styles.cBottom}>
-          {/* Порядок как в развёрнутом: профиль сверху нижнего блока, под ним пункты. */}
-          {showProfile && profile && (
-            <span className={styles.cProfile} title={typeof profile.name === 'string' ? profile.name : undefined}>
-              <Avatar type={profile.src ? 'image' : 'text'} size="md" src={profile.src} initials={profile.initials} />
-            </span>
-          )}
           {bottomItems.length > 0 && (
             <div className={styles.cSection}>
-              <div className={styles.cNav}>{bottomItems.map((it) => compactItem(it, false))}</div>
+              <div className={styles.cNav}>{bottomItems.filter(it => it.value !== 'logout').map(it => compactItem(it, false))}</div>
             </div>
+          )}
+          {showProfile && profile && (
+            <span className={styles.cProfile} title={[profile.name, profile.subtitle].filter(x => typeof x === 'string').join(' · ')}>
+              <Avatar type={profile.src ? 'image' : 'text'} size="md" src={profile.src} initials={profile.initials} />
+            </span>
           )}
         </div>
       </nav>

@@ -7,9 +7,9 @@ const TYPES = ['unselected', 'selected'] as const
 const SIZES = ['xs', 'sm', 'md'] as const
 const STATES = ['default', 'hover', 'pressed', 'drag', 'disabled'] as const
 const PEOPLE = [
-  { name: 'Иван Петров', initials: 'ИП' },
-  { name: 'Анна Смирнова', initials: 'АС' },
-  { name: 'Олег Ким', initials: 'ОК' },
+  { name: 'Петров Иван А.', initials: 'ПИ' },
+  { name: 'Смирнова Анна М.', initials: 'СА' },
+  { name: 'Ким Олег А.', initials: 'КО' },
 ] as const
 
 /**
@@ -25,8 +25,8 @@ const meta = {
   args: {
     type: 'unselected',
     size: 'sm',
-    initials: 'ИП',
-    children: 'Иван Петров',
+    initials: 'ПИ',
+    children: 'Петров Иван А.',
     onClick: fn(),
   },
   argTypes: {
@@ -59,7 +59,7 @@ export const Disabled: Story = { args: { disabled: true } }
 /** Живой выбор сотрудников: клик переключает выбор. */
 export const Live: Story = {
   render: (args) => (
-    <Stateful<string[]> initial={['ИП']}>
+    <Stateful<string[]> initial={['ПИ']}>
       {(v, set) => (
         <Row>
           {PEOPLE.map((p) => (
@@ -88,15 +88,15 @@ export const AllVariants: Story = {
   render: () => (
     <Stack>
       <Block title="Type × Size">
-        <Matrix rows={TYPES} cols={SIZES} render={(t, sz) => <ChipSpecial type={t} size={sz} initials="ИП">Иван Петров</ChipSpecial>} />
+        <Matrix rows={TYPES} cols={SIZES} render={(t, sz) => <ChipSpecial type={t} size={sz} initials="ПИ">Петров Иван А.</ChipSpecial>} />
       </Block>
       <Block title="Type × State (наведи и нажми default — переход живой)">
         <Matrix
           rows={TYPES}
           cols={STATES}
           render={(t, st) => (
-            <ChipSpecial type={t} size="sm" state={st === 'default' ? undefined : st} initials="АС" rightIcon="cross">
-              Анна Смирнова
+            <ChipSpecial type={t} size="sm" state={st === 'default' ? undefined : st} initials="СА" rightIcon="cross">
+              Смирнова Анна М.
             </ChipSpecial>
           )}
         />

@@ -32,7 +32,7 @@ export const None: Story = { args: { icon: 'none', label: 'План: 25' } }
 /** Срок. */
 export const Calendar: Story = { args: { icon: 'calendar', label: 'до 30 июня' } }
 /** Исполнители. */
-export const Users: Story = { args: { icon: 'users', label: 'Иван Петров, ещё 2' } }
+export const Users: Story = { args: { icon: 'users', label: 'Петров Иван А., ещё 2' } }
 
 /** Все Icon. */
 export const AllVariants: Story = {
@@ -43,7 +43,7 @@ export const AllVariants: Story = {
         <Row>
           {ICONS.map((i) => (
             <Labeled key={i} label={i}>
-              <MetaChip icon={i} label={i === 'none' ? 'План: 25' : i === 'calendar' ? 'до 30 июня' : 'Иван Петров, ещё 2'} />
+              <MetaChip icon={i} label={i === 'none' ? 'План: 25' : i === 'calendar' ? 'до 30 июня' : 'Петров Иван А., ещё 2'} />
             </Labeled>
           ))}
         </Row>

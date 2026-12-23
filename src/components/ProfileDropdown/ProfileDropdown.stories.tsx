@@ -14,9 +14,9 @@ const meta = {
   component: ProfileDropdown,
   tags: ['autodocs'],
   args: {
-    name: 'Иван Петров',
-    secondaryText: 'Отдел продаж',
-    initials: 'ИП',
+    name: 'Петров Иван А.',
+    secondaryText: 'Менеджер по продажам · Mars',
+    initials: 'ПИ',
     avatar: true,
     iconButton: true,
     open: false,
@@ -62,16 +62,16 @@ export const AllVariants: Story = {
       <Block title="Слои">
         <Row>
           <Labeled label="default">
-            <ProfileDropdown name="Иван Петров" secondaryText="Отдел продаж" initials="ИП" />
+            <ProfileDropdown name="Петров Иван А." secondaryText="Менеджер по продажам · Mars" initials="ПИ" />
           </Labeled>
           <Labeled label="open">
-            <ProfileDropdown name="Иван Петров" secondaryText="Отдел продаж" initials="ИП" open />
+            <ProfileDropdown name="Петров Иван А." secondaryText="Менеджер по продажам · Mars" initials="ПИ" open />
           </Labeled>
           <Labeled label="avatar=false">
-            <ProfileDropdown name="Иван Петров" secondaryText="Отдел продаж" avatar={false} />
+            <ProfileDropdown name="Петров Иван А." secondaryText="Менеджер по продажам · Mars" avatar={false} />
           </Labeled>
           <Labeled label="iconButton=false">
-            <ProfileDropdown name="Анна Смирнова" initials="АС" iconButton={false} />
+            <ProfileDropdown name="Смирнова Анна М." initials="СА" iconButton={false} />
           </Labeled>
         </Row>
       </Block>

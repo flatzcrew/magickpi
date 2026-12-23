@@ -20,8 +20,8 @@ const meta = {
   args: {
     type: 'primary',
     size: 'md',
-    initials: 'ИП',
-    children: 'Иван Петров',
+    initials: 'ПИ',
+    children: 'Петров Иван А.',
   },
   argTypes: {
     type: { control: 'select', options: TYPES },
@@ -62,7 +62,7 @@ export const AllVariants: Story = {
   render: () => (
     <Stack>
       <Block title="Type × Size">
-        <Matrix rows={TYPES} cols={SIZES} render={(t, sz) => <TagSpecial type={t} size={sz} initials="ИП">Иван Петров</TagSpecial>} />
+        <Matrix rows={TYPES} cols={SIZES} render={(t, sz) => <TagSpecial type={t} size={sz} initials="ПИ">Петров Иван А.</TagSpecial>} />
       </Block>
       <Block title="Type × State (native — живой)">
         <Matrix
@@ -70,12 +70,12 @@ export const AllVariants: Story = {
           cols={['native', ...STATES] as const}
           render={(t, st) =>
             st === 'native' ? (
-              <TagSpecial type={t} initials="АС" rightIcon="cross" onClick={() => {}}>
-                Анна Смирнова
+              <TagSpecial type={t} initials="СА" rightIcon="cross" onClick={() => {}}>
+                Смирнова Анна М.
               </TagSpecial>
             ) : (
-              <TagSpecial type={t} state={st} initials="АС" rightIcon="cross">
-                Анна Смирнова
+              <TagSpecial type={t} state={st} initials="СА" rightIcon="cross">
+                Смирнова Анна М.
               </TagSpecial>
             )
           }

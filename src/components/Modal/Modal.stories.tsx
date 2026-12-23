@@ -30,7 +30,7 @@ const meta = {
       headerIcon: 'pie-chart',
     },
     actions: { primaryLabel: 'Отправить', secondaryLabel: 'Отмена' },
-    children: <p className="ui-para-normal">5 показателей, суммарный вес 100%. Иван Петров получит уведомление.</p>,
+    children: <p className="ui-para-normal">5 показателей, суммарный вес 100%. Петров Иван А. получит уведомление.</p>,
   },
   argTypes: {
     size: { control: 'inline-radio', options: SIZES },

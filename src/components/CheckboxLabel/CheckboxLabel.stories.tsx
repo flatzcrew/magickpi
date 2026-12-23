@@ -101,7 +101,7 @@ export const AllVariants: Story = {
           cols={SIZES}
           render={(st, sz) => (
             <CheckboxLabel size={sz} state={st === 'native' ? undefined : st} description="Отдел продаж">
-              Иван Петров
+              Петров Иван А.
             </CheckboxLabel>
           )}
         />

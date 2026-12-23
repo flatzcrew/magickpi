@@ -24,7 +24,7 @@ const meta = {
   parameters: { layout: 'centered' },
   render: (args) => (
     <Frame>
-      <InfoNote state="info">Выполнение плана 98% — Иван Петров, Отдел продаж</InfoNote>
+      <InfoNote state="info">Выполнение плана 98% — Петров Иван А., Отдел продаж</InfoNote>
       <ModalOverlay {...args} />
     </Frame>
   ),

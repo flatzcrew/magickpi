@@ -49,8 +49,8 @@ export interface EmployeeGroupHeaderProps extends Omit<HTMLAttributes<HTMLDivEle
 
 export function EmployeeGroupHeader({
   offer = false,
-  name = 'Пётр Сидоров',
-  role = 'торговый представитель',
+  name = 'Сидоров Пётр С.',
+  role = 'Торговый представитель · P&G',
   count = '2 задачи',
   initials = 'ПС',
   avatar,
@@ -83,8 +83,8 @@ export function EmployeeGroupHeader({
         </CheckboxLabel>
         {avatar ?? <Avatar type="text" size="sm" initials={initials} />}
         <div className={styles.content}>
-          <span className={[styles.name, 'ui-body-2-semibold'].join(' ')}>{name}</span>
-          <span className={[styles.role, 'ui-caption-2-normal'].join(' ')}>{role}</span>
+          <span className={[styles.name, 'matrix-person-name'].join(' ')}>{name}</span>
+          <span className={[styles.role, 'matrix-person-role'].join(' ')}>{role}</span>
         </div>
         <span className={[styles.count, 'ui-caption-2-normal'].join(' ')}>{count}</span>
         <Link

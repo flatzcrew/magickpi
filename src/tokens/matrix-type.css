@@ -1,5 +1,6 @@
 /* Matrix Web · проектные стили из my matrix · web, отдельный слой поверх Pitonize. */
 :root {
+  --matrix-person-tracking: var(--typeface-letter-spacing-xs);
   --matrix-text-tracking: calc(2 * var(--typeface-letter-spacing-xs));
   --matrix-heading-tracking: calc(3 * var(--typeface-letter-spacing-xs));
   --matrix-display-tracking: calc(8 * var(--typeface-letter-spacing-xs));
@@ -151,4 +152,31 @@
   font-weight: var(--font-weight-body-medium);
   line-height: var(--font-line-height-web-body-2);
   letter-spacing: var(--matrix-text-tracking);
+}
+
+/* Matrix Web / Person · общая плотность, размеры зависят от контекста */
+.matrix-person-name, .matrix-person-compact, .matrix-person-heading,
+.matrix-person-subheading, .matrix-person-role {
+  font-family: var(--font-family-body-1), sans-serif;
+  letter-spacing: var(--matrix-person-tracking);
+  font-weight: var(--font-weight-body-medium);
+  font-size: var(--font-size-web-body-2);
+  line-height: var(--font-line-height-web-body-2);
+}
+.matrix-person-heading { font-size: var(--font-size-web-title-2); }
+.matrix-person-compact {
+  font-size: var(--font-size-web-body-1);
+  line-height: var(--space-5xl);
+}
+.matrix-person-subheading, .matrix-person-role { font-weight: var(--font-weight-body-normal); }
+.matrix-person-role {
+  font-size: var(--font-size-web-caption-2);
+  line-height: var(--font-line-height-web-caption-2);
+}
+.matrix-person-chip {
+  font-family: var(--font-family-body-1), sans-serif;
+  letter-spacing: var(--matrix-person-tracking);
+  font-weight: var(--font-weight-body-medium);
+  font-size: var(--font-size-web-caption-2);
+  line-height: var(--font-line-height-web-caption-2);
 }

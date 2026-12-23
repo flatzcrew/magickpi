@@ -1,27 +1,6 @@
-/*
- * Sidebar — Figma `12171:3030` (State: expanded 304×1040 · collapsed-compact 64×1040), сверено get_design_context 2026-11-26.
- * Корень V, space-between, обводка 1px Surface/s3; expanded Radius/7xl, collapsed Radius/3xl; эффект Liquid-glass.
- * expanded:
- *   Header: padding / gap Space/md → блок: Surface/special/light-s0-dark-s2, обводка Outline/base-em, gap Space/xl,
- *     px Space/xl, py Space/lg, Radius/3xl; Logomark-Matrix 36; название UI/para/medium Text/med-em, версия UI/caption-2/normal Text/low-em;
- *     Icon-button tertiary sm.
- *   CTAs: pt Space/3xl, pb Space/md, px Space/xl — Button primary md во всю ширину, иконка справа.
- *   Top-section: px Space/xl; Section-heading pt Space/7xl, pb / px Space/md, UI/overline/normal uppercase Text/low-em;
- *     Sidebar-nav gap 0 — Sidebar-item md (текущий active-tertiary, остальные inactive).
- *   Bottom: pt Space/3xl, pb / px Space/md → блок Surface/special/light-s3-dark-s4 + Blur/8, padding / gap Space/md, Radius/3xl:
- *     профиль (List md, аватар 36) · Тема (Surface/special/light-s2-dark-s3, padding Space/xs, gap Space/sm,
- *     Radius/small-component/2xl; подпись UI/body-1/medium Text/med-em, px Space/xl; Switcher secondary sm) ·
- *     пункты: List (padding Space/md, Radius/small-component/lg), «Уведомления» — Sidebar-item md с Tag.
- * collapsed-compact:
- *   Header px Space/md, py Space/xl; Logomark 28 по центру. CTAs — Icon-button primary md.
- *   Top-section pt Space/15xl, px Space/md; Sidebar-nav-compact gap Space/md — Sidebar-item-compact md (текущий active-primary-light).
- *   Bottom: pt Space/3xl, pb Space/7xl, gap Space/3xl; секция px Space/md, gap Space/3xl — пункты-иконки, Тема
- *     (Surface/special/light-s0-dark-s4, Radius/small-component/2xl, Switcher default sm с одним пунктом); Avatar text md при showProfile.
- * Liquid-glass (GLASS r8) — имитация света и глубины по краям панели без оптической дисперсии.
- * Без токена: ширина 304 (--sidebar-width), высота 1040 из кита не задаётся — 100% родителя; 1px обводок.
- */
+/* Sidebar · 415:15781 и 415:14335. Режимы 240 и 64 px. */
 .root {
-  --sidebar-width: 304px;
+  --sidebar-width: calc(var(--space-26xl) * 1.5);
 
   display: flex;
   flex-direction: column;
@@ -77,7 +56,7 @@
   align-items: center;
   box-sizing: border-box;
   width: 100%;
-  gap: var(--space-xl);
+  gap: var(--space-md);
   padding: var(--space-lg) var(--space-xl);
   /* Обводка INSIDE (как в Figma): блок 56 по высоте, а не 58 */
   box-shadow: inset 0 0 0 1px var(--outline-base-em);
@@ -99,6 +78,13 @@
   justify-content: center;
   min-width: 0;
 }
+.wordmark {
+  width: 58px;
+  height: var(--space-10xl);
+  background: var(--project-aptrade-500);
+  mask: url('../../assets/logomark-kpi/matrix-wordmark.svg') center / contain no-repeat;
+}
+[data-theme='dark'] .wordmark { background: var(--text-high-em); }
 .brandTitle {
   color: var(--text-med-em);
   white-space: nowrap;
@@ -200,9 +186,9 @@
   --list-bg: none;
   cursor: default;
   --list-primary: var(--text-high-em);
-  --list-gap: var(--space-sm);
-  --list-pad-x: var(--space-xs);
-  --list-pad-y: var(--space-sm);
+  --list-gap: var(--space-xl);
+  --list-pad-x: var(--space-md);
+  --list-pad-y: var(--space-md);
   min-height: var(--space-16xl);
   border-radius: var(--radius-xl);
 }
@@ -244,19 +230,7 @@
   white-space: nowrap;
 }
 
-/* ---------- Свёрнутая панель — по макету экранов (kpi-bro · web, инстанс 83:730), 2026-11-26 ----------
- * Не по collapsed-compact кита (там пункты с подписями): решение дизайнера — как на экранах.
- * Ширина Space/18xl (64), Radius/3xl, обводка Surface/s3 внутрь.
- * Header: Space/md → блок 48×56: Surface/special/light-s0-dark-s2, обводка Outline/base-em внутрь,
- *   p Space/md, Radius/3xl, Logomark-Matrix 28 по центру. Клик по блоку — headerAction (развернуть).
- * Top-section: pt Space/3xl · px Space/md; Sidebar-nav-compact gap Space/md; пункт 48×38: px Space/md · py Space/lg,
- *   Radius/md, только иконка 18 по центру, Text/med-em; hover — Surface/hover-overlay-inverse;
- *   текущий — Inverse-white/alpha-88, иконка Text/text-on-neutral, обводка Outline/primary-button-top,
- *   внутренний блик Elevation/highlight-med, тень Elevation/shadow-base.
- * Bottom: pt Space/3xl · pb Space/7xl, gap Space/3xl; секция px Space/md; NavDot — top Space/md, left 24 (середина пункта);
- *   Avatar 40 (md). Тема в свёрнутом виде на экранах скрыта — не показывается.
- * Без токена: 1px обводок.
- */
+/* Компактная панель с точками уведомлений. */
 .cHeader {
   display: flex;
   justify-content: center;
@@ -327,12 +301,8 @@
   background: var(--surface-hover-overlay-inverse);
 }
 .cItem[data-active] {
-  background: var(--inverse-white-alpha-88);
-  color: var(--text-text-on-neutral);
-  box-shadow:
-    inset 0 0 0 1px var(--outline-primary-button-top),
-    inset 0 3px 3px 0 var(--elevation-highlight-med),
-    0 1px 1px 0 var(--elevation-shadow-base);
+  background: var(--surface-primary-base-em-alpha);
+  color: var(--text-primary-high-em);
 }
 .cItem:disabled {
   opacity: 0.4;
@@ -356,5 +326,20 @@
 
 .cProfile { display: inline-flex; }
 
+.profile :global(.ui-para-medium), .profile :global(.ui-caption-2-normal) {
+  letter-spacing: var(--matrix-person-tracking);
+}
+.profile :global(.ui-caption-2-normal) { color: var(--text-med-em); }
+.navSlot :global(.ui-body-1-medium), .themeLabel, .bottomRow :global(.ui-para-medium) {
+  letter-spacing: var(--matrix-text-tracking);
+}
 .profile .profileAvatar { --avatar-size: var(--space-11xl); }
 .bottomRow[aria-disabled='true'], .cItem:disabled { cursor: default; }
+
+/* Красный счётчик остаётся заметным и на светлой активной строке тёмной темы. */
+[data-theme="dark"] .root [data-sidebar-count] {
+  --tag-bg: linear-gradient(var(--color-danger-600), var(--color-danger-700));
+  --tag-text: var(--text-white);
+  --tag-shadow: none;
+  --tag-stroke-display: none;
+}

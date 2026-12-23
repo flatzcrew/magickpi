@@ -1,3 +1,4 @@
+import { personDescription } from '../../data/person'
 /*
  * Каркас экрана портала — локальная композиция, общая для экранов (не компонент ДС).
  * По кадрам kpi-bro · web: колонка меню с Sidebar (свёрнутый 83:730 или развёрнутый 91:969), справа контент;
@@ -155,7 +156,7 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
               : { icon: 'panel', 'aria-label': 'Закрепить меню открытым', onClick: () => toggle('expanded') }
         }
         cta={false}
-        activeType="active-neutral"
+        activeType="active-primary-light"
         value={active}
         onChange={(v) => ROUTES[v] && navigate(ROUTES[v])}
         sections={[
@@ -185,7 +186,7 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
               },
           { value: 'logout', label: 'Выйти', icon: 'logout', onClick: () => (logout(), navigate('/login')) },
         ]}
-        profile={{ name: person.name, subtitle: person.role, initials: person.initials, src: portraitFor(person) }}
+        profile={{ name: person.name, subtitle: personDescription(person), initials: person.initials, src: portraitFor(person) }}
         showProfile
         themes={expanded ? undefined : false}
         theme={theme}

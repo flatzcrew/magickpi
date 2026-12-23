@@ -19,7 +19,7 @@ const meta = {
   args: {
     type: 'text',
     size: 'md',
-    initials: 'ИП',
+    initials: 'ПИ',
     icon: false,
     status: false,
     statusType: 'success',
@@ -42,8 +42,8 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 /** Фото сотрудника; без `src` — подложка Surface/s2. */
-export const Image: Story = { args: { type: 'image', alt: 'Иван Петров' } }
-/** Инициалы: Иван Петров. */
+export const Image: Story = { args: { type: 'image', alt: 'Петров Иван А.' } }
+/** Инициалы: Петров Иван А.. */
 export const Text: Story = { args: { type: 'text' } }
 /** Иконка вместо фото — профиль без фотографии. */
 export const IconType: Story = { name: 'Icon', args: { type: 'icon', selectIcon: 'user' } }
@@ -58,20 +58,20 @@ export const AllVariants: Story = {
   render: () => (
     <Stack>
       <Block title="Type × Size">
-        <Matrix rows={TYPES} cols={SIZES} render={(t, sz) => <Avatar type={t} size={sz} initials="ИП" alt="Иван Петров" />} />
+        <Matrix rows={TYPES} cols={SIZES} render={(t, sz) => <Avatar type={t} size={sz} initials="ПИ" alt="Петров Иван А." />} />
       </Block>
       <Block title="Icon / Status (statusType)">
         <Row>
           <Labeled label="icon">
-            <Avatar type="text" size="lg" initials="ИП" icon />
+            <Avatar type="text" size="lg" initials="ПИ" icon />
           </Labeled>
           {STATUS_TYPES.map((st) => (
             <Labeled key={st} label={`status · ${st}`}>
-              <Avatar type="text" size="lg" initials="ИП" status statusType={st} />
+              <Avatar type="text" size="lg" initials="ПИ" status statusType={st} />
             </Labeled>
           ))}
           <Labeled label="icon + status">
-            <Avatar type="text" size="lg" initials="ИП" icon status />
+            <Avatar type="text" size="lg" initials="ПИ" icon status />
           </Labeled>
         </Row>
       </Block>

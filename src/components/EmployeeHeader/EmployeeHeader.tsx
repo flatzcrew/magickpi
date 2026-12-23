@@ -42,8 +42,8 @@ export function initialsOf(name: ReactNode) {
 }
 
 export function EmployeeHeader({
-  name = 'Пётр Сидоров',
-  role = 'руководитель фондового рынка',
+  name = 'Сидоров Пётр С.',
+  role = 'Торговый представитель · P&G',
   showStatus = false,
   status = 'progress',
   statusValue,
@@ -66,8 +66,8 @@ export function EmployeeHeader({
             initials={initials ?? initialsOf(name)}
           />
           <div className={styles.texts}>
-            <span className={[styles.name, 'ui-body-2-medium'].join(' ')}>{name}</span>
-            <span className={[styles.role, 'ui-caption-2-normal'].join(' ')}>{role}</span>
+            <span className={[styles.name, 'matrix-person-name'].join(' ')}>{name}</span>
+            <span className={[styles.role, 'matrix-person-role'].join(' ')}>{role}</span>
           </div>
         </div>
       </div>

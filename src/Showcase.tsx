@@ -458,16 +458,16 @@ const DEMOS: Record<string, () => ReactNode> = {
   ),
   ChipSpecial: () => (
     <>
-      <Matrix rows={['unselected', 'selected'] as const} cols={['xs', 'sm', 'md'] as const} render={(t, sz) => <ChipSpecial type={t} size={sz} initials="ИП">Иван Петров</ChipSpecial>} />
-      <Matrix rows={['unselected', 'selected'] as const} cols={['default', 'hover', 'pressed', 'drag', 'disabled'] as const} render={(t, st) => <ChipSpecial type={t} state={st} initials="ИП" rightIcon="close">Иван Петров</ChipSpecial>} />
+      <Matrix rows={['unselected', 'selected'] as const} cols={['xs', 'sm', 'md'] as const} render={(t, sz) => <ChipSpecial type={t} size={sz} initials="ПИ">Петров Иван А.</ChipSpecial>} />
+      <Matrix rows={['unselected', 'selected'] as const} cols={['default', 'hover', 'pressed', 'drag', 'disabled'] as const} render={(t, st) => <ChipSpecial type={t} state={st} initials="ПИ" rightIcon="close">Петров Иван А.</ChipSpecial>} />
     </>
   ),
   TagSpecial: () => (
     <>
-      <Matrix rows={TAG_TYPES} cols={['sm', 'md'] as const} render={(t, sz) => <TagSpecial type={t} size={sz} initials="ИП">Иван Петров</TagSpecial>} />
+      <Matrix rows={TAG_TYPES} cols={['sm', 'md'] as const} render={(t, sz) => <TagSpecial type={t} size={sz} initials="ПИ">Петров Иван А.</TagSpecial>} />
       <Row label="state (primary)">
         {TAG_STATES.map((st) => (
-          <TagSpecial key={st} state={st} initials="ИП" rightIcon="close">
+          <TagSpecial key={st} state={st} initials="ПИ" rightIcon="close">
             {st}
           </TagSpecial>
         ))}
@@ -689,9 +689,9 @@ const DEMOS: Record<string, () => ReactNode> = {
           { key: 'kpi', title: 'KPI' },
         ]}
         rows={[
-          { id: '1', cells: { name: { children: 'Анна Смирнова', checkbox: {} }, role: 'Менеджер', kpi: { tags: [{ label: '108%', type: 'success' }] } } },
-          { id: '2', cells: { name: { children: 'Иван Петров', checkbox: {} }, role: 'Аналитик', kpi: { tags: [{ label: '74%', type: 'warning' }] } } },
-          { id: '3', cells: { name: { children: 'Олег Ким', checkbox: {} }, role: 'Разработчик', kpi: { tags: [{ label: '52%', type: 'danger' }] } } },
+          { id: '1', cells: { name: { children: 'Смирнова Анна М.', checkbox: {} }, role: 'Менеджер', kpi: { tags: [{ label: '108%', type: 'success' }] } } },
+          { id: '2', cells: { name: { children: 'Петров Иван А.', checkbox: {} }, role: 'Аналитик', kpi: { tags: [{ label: '74%', type: 'warning' }] } } },
+          { id: '3', cells: { name: { children: 'Ким Олег А.', checkbox: {} }, role: 'Разработчик', kpi: { tags: [{ label: '52%', type: 'danger' }] } } },
         ]}
         pagination={{ page: 'center', current: 2, total: 5 }}
       />
@@ -748,10 +748,10 @@ const DEMOS: Record<string, () => ReactNode> = {
   ProfileDropdown: () => (
     <Row>
       <Labeled label="default">
-        <ProfileDropdown name="Анна Смирнова" secondaryText="Руководитель" />
+        <ProfileDropdown name="Смирнова Анна М." secondaryText="Руководитель · P&G" />
       </Labeled>
       <Labeled label="open">
-        <ProfileDropdown name="Анна Смирнова" secondaryText="Руководитель" open />
+        <ProfileDropdown name="Смирнова Анна М." secondaryText="Руководитель · P&G" open />
       </Labeled>
     </Row>
   ),
@@ -915,8 +915,8 @@ const DEMOS: Record<string, () => ReactNode> = {
   ),
   EmployeeHeader: () => (
     <div className={s.stack}>
-      <EmployeeHeader name="Анна Смирнова" role="Руководитель отдела продаж" showStatus showInfo />
-      <EmployeeHeader name="Иван Петров" role="Аналитик" showStatus={false} showInfo={false} />
+      <EmployeeHeader name="Смирнова Анна М." role="Руководитель отдела продаж · P&G" showStatus showInfo />
+      <EmployeeHeader name="Петров Иван А." role="Аналитик · Mars" showStatus={false} showInfo={false} />
     </div>
   ),
   EmployeeCard: () => (
@@ -925,7 +925,7 @@ const DEMOS: Record<string, () => ReactNode> = {
       cols={CARD_STATES}
       render={(f, st) => (
         <div className={s.cardBox}>
-          <EmployeeCard state={st} selected={st === 'selected'} name="Анна Смирнова" role="Руководитель" footer={f === 'footer=true' ? DEMO_EMPLOYEE_CARD_FOOTER : undefined} showStatus showExpand />
+          <EmployeeCard state={st} selected={st === 'selected'} name="Смирнова Анна М." role="Руководитель · P&G" footer={f === 'footer=true' ? DEMO_EMPLOYEE_CARD_FOOTER : undefined} showStatus showExpand />
         </div>
       )}
     />
@@ -1028,7 +1028,7 @@ const DEMOS: Record<string, () => ReactNode> = {
     <div className={s.stack}>
       {(['default', 'error'] as const).map((st) => (
         <Labeled key={st} label={st}>
-          <PlanPerEmployeeRow state={st} name="Анна Смирнова" />
+          <PlanPerEmployeeRow state={st} name="Смирнова Анна М." />
         </Labeled>
       ))}
     </div>
@@ -1037,7 +1037,7 @@ const DEMOS: Record<string, () => ReactNode> = {
     <div className={s.stack}>
       {[false, true].map((o) => (
         <Labeled key={String(o)} label={`offer=${o}`}>
-          <Stateful initial={false}>{(v, set) => <EmployeeGroupHeader offer={o} name="Анна Смирнова" role="Руководитель" count="16" selectAllChecked={v} onSelectAllChange={set} />}</Stateful>
+          <Stateful initial={false}>{(v, set) => <EmployeeGroupHeader offer={o} name="Смирнова Анна М." role="Руководитель · P&G" count="16" selectAllChecked={v} onSelectAllChange={set} />}</Stateful>
         </Labeled>
       ))}
     </div>

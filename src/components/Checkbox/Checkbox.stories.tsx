@@ -6,7 +6,7 @@ import { Checkbox } from './Checkbox'
 const STATES = ['unchecked', 'hover', 'checked', 'disabled', 'indeterminate', 'indeterminate-disabled', 'checked-pressed'] as const
 const SIZES = ['sm', 'md', 'lg'] as const
 const LIVE = ['живой', ...STATES] as const
-const EMPLOYEES = ['Иван Петров', 'Анна Смирнова', 'Олег Котов'] as const
+const EMPLOYEES = ['Петров Иван А.', 'Смирнова Анна М.', 'Котов Олег А.'] as const
 
 /**
  * Чекбокс без подписи. Figma: кит, `Checkbox` `10030:982` — 7 State × 3 Size.

@@ -54,3 +54,6 @@
 - Пример третьего уровня открывается по /team/zakharov под руководителем. Разворачиваются Белова и Зубенко. При восстановлении старой сессии добавляются недостающие матрицы без сброса задач.
 - Стили Matrix Web в файле макетов проекта соответствуют src/tokens/matrix-type.css и Foundation / Typography / Моя матрица · веб. Базовые стили Pitonize остаются в typography.css.
 - [Мини-чат](https://www.figma.com/design/g7J26Px38QrCpxkS043gXB/?node-id=423-5). В Storybook KipiWidget / Open использует изолированные примеры. В прототипе ответы формируются в shell/matrixAnswer.ts по данным и роли сессии.
+
+### Боковая панель и подписи сотрудников
+[Веб-макет](https://www.figma.com/design/g7J26Px38QrCpxkS043gXB/?node-id=415-15781). В Storybook сверять Components / Sidebar и Foundation / Typography / Моя матрица · веб. Для двухстрочных подписей использовать стили Matrix Web / Person и формат должности из data/person.ts. Фирменная надпись меню хранится в assets/logomark-kpi/matrix-wordmark.svg. Название менеджера Storybook задаётся отдельно.

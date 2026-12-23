@@ -21,7 +21,7 @@ const meta = {
   args: {
     size: 'md',
     leftIcon: 'user',
-    children: 'Иван Петров',
+    children: 'Петров Иван А.',
     secondaryText: 'Отдел продаж',
     description: 'Выполнение плана 98%',
   },
@@ -110,7 +110,7 @@ export const AllVariants: Story = {
                 trailText="98%"
                 tags={[{ label: 'выполнен', type: 'success' }]}
               >
-                Иван Петров
+                Петров Иван А.
               </List>
             </Width>
           )}

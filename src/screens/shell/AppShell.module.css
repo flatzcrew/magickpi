@@ -73,14 +73,6 @@
   }
 }
 
-/* Красный счётчик остаётся заметным и на светлой активной строке тёмной темы. */
-[data-theme="dark"] .sidebar [data-sidebar-count] {
-  --tag-bg: linear-gradient(var(--color-danger-600), var(--color-danger-700));
-  --tag-text: var(--text-white);
-  --tag-shadow: none;
-  --tag-stroke-display: none;
-}
-
 @media (forced-colors: none) {
   html:has(.root), .root, .root * {
     scrollbar-width: thin;

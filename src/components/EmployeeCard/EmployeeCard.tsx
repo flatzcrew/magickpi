@@ -47,8 +47,8 @@ export interface EmployeeCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 
 export function EmployeeCard({
   state,
   selected,
-  name = 'Пётр Сидоров',
-  role = 'торговый представитель',
+  name = 'Сидоров Пётр С.',
+  role = 'Торговый представитель · P&G',
   company,
   footer,
   showStatus = true,
@@ -85,8 +85,8 @@ export function EmployeeCard({
             initials={initials ?? initialsOf(name)}
           />}
           <div className={styles.content} title={typeof name === 'string' && typeof role === 'string' ? [name, role, company].filter(Boolean).join(' · ') : undefined}>
-            <span className={[styles.name, 'matrix-geist-15-24-semibold'].join(' ')}>{name}</span>
-            <span className={[styles.role, 'matrix-geist-12-16-medium'].join(' ')}>
+            <span className={[styles.name, 'matrix-person-name'].join(' ')}>{name}</span>
+            <span className={[styles.role, 'matrix-person-role'].join(' ')}>
               <span>{role}</span>
               {company && <span className={styles.company}> · {company}</span>}
             </span>

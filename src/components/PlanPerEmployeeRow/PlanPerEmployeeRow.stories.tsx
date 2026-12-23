@@ -17,7 +17,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     state: 'default',
-    name: 'Иван Петров',
+    name: 'Петров Иван А.',
     value: '20',
     onValueChange: fn(),
   },
@@ -58,9 +58,9 @@ export const LiveInput: Story = {
         const hint = left === 0 ? 'в группе SMART осталось 0 из 100' : left > 0 ? `не хватает ${left} до плана группы` : `больше плана группы на ${-left}`
         return (
           <Stack>
-            <PlanPerEmployeeRow name="Иван Петров" state={state} hint={hint} value={v.ivan} onValueChange={(ivan) => set({ ...v, ivan })} />
-            <PlanPerEmployeeRow name="Анна Смирнова" state={state} hint={null} value={v.anna} onValueChange={(anna) => set({ ...v, anna })} />
-            <PlanPerEmployeeRow name="Олег Кузнецов" state={state} hint={null} value={v.oleg} onValueChange={(oleg) => set({ ...v, oleg })} />
+            <PlanPerEmployeeRow name="Петров Иван А." state={state} hint={hint} value={v.ivan} onValueChange={(ivan) => set({ ...v, ivan })} />
+            <PlanPerEmployeeRow name="Смирнова Анна М." state={state} hint={null} value={v.anna} onValueChange={(anna) => set({ ...v, anna })} />
+            <PlanPerEmployeeRow name="Кузнецов Олег В." state={state} hint={null} value={v.oleg} onValueChange={(oleg) => set({ ...v, oleg })} />
           </Stack>
         )
       }}
@@ -78,14 +78,14 @@ export const AllVariants: Story = {
         <Width size="md">
           <Stack>
             <Labeled label="default">
-              <PlanPerEmployeeRow state="default" name="Иван Петров" value="20" />
+              <PlanPerEmployeeRow state="default" name="Петров Иван А." value="20" />
             </Labeled>
             <Labeled label="error">
-              <PlanPerEmployeeRow state="error" name="Анна Смирнова" value="10" />
+              <PlanPerEmployeeRow state="error" name="Смирнова Анна М." value="10" />
             </Labeled>
             <Labeled label="длинное имя">
               <Stateful initial="25">
-                {(v, set) => <PlanPerEmployeeRow name="Константин Константинопольский-Задунайский" value={v} onValueChange={set} />}
+                {(v, set) => <PlanPerEmployeeRow name="Константинопольский-Задунайский Константин А." value={v} onValueChange={set} />}
               </Stateful>
             </Labeled>
           </Stack>

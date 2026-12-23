@@ -23,7 +23,7 @@ const meta = {
     selectable: false,
     selected: false,
     title: 'Согласовать план на декабрь',
-    meta: 'Иван Петров · план 1 200 000 ₽ · отправлена 26 ноября',
+    meta: 'Петров Иван А. · план 1 200 000 ₽ · отправлена 26 ноября',
     status: 'on-approval',
     primaryAction: { label: 'Согласовать', onClick: fn() },
     secondaryAction: { label: 'Отклонить', onClick: fn() },
@@ -61,7 +61,7 @@ export const Selectable: Story = { args: { selectable: true } }
 export const Selected: Story = { args: { selectable: true, selected: true } }
 /** Одна кнопка — задача выполнена, ждёт закрытия. */
 export const OneAction: Story = {
-  args: { status: 'done', title: 'Провести 20 встреч с клиентами', meta: 'Анна Смирнова · план 20 · факт 22', primaryAction: { label: 'Закрыть' }, secondaryAction: null },
+  args: { status: 'done', title: 'Провести 20 встреч с клиентами', meta: 'Смирнова Анна М. · план 20 · факт 22', primaryAction: { label: 'Закрыть' }, secondaryAction: null },
 }
 /** Без кнопок — задача закрыта. */
 export const NoActions: Story = { args: { status: 'closed-fact', primaryAction: null, secondaryAction: null } }
@@ -82,7 +82,7 @@ export const AllVariants: Story = {
           <Stack>
             {(['default', 'hover', 'focus'] as const).map((st) => (
               <Labeled key={st} label={st}>
-                <TaskRow state={st} title="Согласовать план на декабрь" meta="Иван Петров · план 1 200 000 ₽" />
+                <TaskRow state={st} title="Согласовать план на декабрь" meta="Петров Иван А. · план 1 200 000 ₽" />
               </Labeled>
             ))}
           </Stack>
@@ -93,7 +93,7 @@ export const AllVariants: Story = {
           <Stack>
             {STATES.map((st) => (
               <Labeled key={st} label={st}>
-                <TaskRow selectable state={st} selected={st === 'selected'} title="Согласовать план на декабрь" meta="Иван Петров · план 1 200 000 ₽" />
+                <TaskRow selectable state={st} selected={st === 'selected'} title="Согласовать план на декабрь" meta="Петров Иван А. · план 1 200 000 ₽" />
               </Labeled>
             ))}
           </Stack>
@@ -106,7 +106,7 @@ export const AllVariants: Story = {
               <Labeled key={status} label={status}>
                 <Stateful initial={false}>
                   {(v, set) => (
-                    <TaskRow selectable status={status} selected={v} onSelectedChange={set} title="Провести 20 встреч с клиентами" meta="Анна Смирнова · план 20" />
+                    <TaskRow selectable status={status} selected={v} onSelectedChange={set} title="Провести 20 встреч с клиентами" meta="Смирнова Анна М. · план 20" />
                   )}
                 </Stateful>
               </Labeled>

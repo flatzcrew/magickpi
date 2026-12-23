@@ -77,8 +77,8 @@ export function PanelPerson({ avatar, name, role }: { avatar: ReactNode; name: R
     <div className={s.person}>
       {avatar}
       <div className={s.personText}>
-        <span className="ui-body-2-medium">{name}</span>
-        {role && <span className={`${s.personRole} ui-caption-2-normal`}>{role}</span>}
+        <span className="matrix-person-name">{name}</span>
+        {role && <span className={`${s.personRole} matrix-person-role`}>{role}</span>}
       </div>
     </div>
   )

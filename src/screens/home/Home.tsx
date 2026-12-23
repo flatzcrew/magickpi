@@ -1,3 +1,4 @@
+import { personDescription } from '../../data/person'
 /*
  * SCR-13 · Ассистент Кипи (главная) — Screen/Home (95:2136). Чат слева, сводки справа.
  * Живой: Кипи отвечает по мок-данным на подсказки и свободный вопрос (думает ~1 с), находит сотрудника по имени,
@@ -83,7 +84,7 @@ export function answer(q: string, personId: string, role: 'manager' | 'employee'
   if (found.length) {
     return (
       <>
-        Нашёл: {found.map((p) => `${p.name}, ${p.role} — ${fmtPct(result(p.id)?.result)}`).join('; ')}. {go(`/team/${found[0].id}`, 'Открыть матрицу')}
+        Нашёл: {found.map((p) => `${p.name}, ${personDescription(p)} — ${fmtPct(result(p.id)?.result)}`).join('; ')}. {go(`/team/${found[0].id}`, 'Открыть матрицу')}
       </>
     )
   }
