@@ -47,3 +47,10 @@
 - `ModalHeader` — `align`: заголовок и описание по центру (модалки экранов по 234:7802: заголовок UI/heading-3/bold, под шапкой Space/7xl).
 - `KipiMessage` — `avatarInitials`: у сообщения пользователя аватар с инициалами, если нет фото (чат Кипи).
 - `EmployeeHeader` — `infoIcon`: иконка справа вместо Info (на экране «Сотрудники» — chevron-right).
+
+## Веб-версия · декабрь 2026
+
+- [Состояния матрицы в Figma](https://www.figma.com/design/g7J26Px38QrCpxkS043gXB/?node-id=415-14098). В Storybook сверять EmployeeCard / Hierarchy, KpiStatus / Percent Only, MatrixRow / Web Matrix, TaskRow / Smart.
+- Пример третьего уровня открывается по /team/zakharov под руководителем. Разворачиваются Белова и Зубенко. При восстановлении старой сессии добавляются недостающие матрицы без сброса задач.
+- Стили Matrix Web в файле макетов проекта соответствуют src/tokens/matrix-type.css и Foundation / Typography / Моя матрица · веб. Базовые стили Pitonize остаются в typography.css.
+- [Мини-чат](https://www.figma.com/design/g7J26Px38QrCpxkS043gXB/?node-id=423-5). В Storybook KipiWidget / Open использует изолированные примеры. В прототипе ответы формируются в shell/matrixAnswer.ts по данным и роли сессии.

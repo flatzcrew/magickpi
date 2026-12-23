@@ -1,17 +1,4 @@
-/*
- * EmployeeCard — Figma kpi-bro · web `171:1455` (Footer × State = 8 ячеек), сверено get_design_context 2026-11-26
- * по 171:1252 (false/default), 171:1360 (true/hover), 171:1422 (true/selected).
- * Card: V, gap Space/xl, padding Space/xl, fill Surface/s0, обводка Surface/s3 1px, Radius/5xl, clip; ширина 432.
- * Row: H, center, gap Space/xl — Avatar md (40) · Content V FILL, gap Space/xxs, clip (Name UI/body-2/medium Text/high-em,
- * Role UI/caption-2/normal Text/med-em) · Icon-button tertiary md.
- * Footer=true: корень Surface/s2, обводка Surface/s3 1px, Radius/5xl, clip; Footer padding Space/md × Space/xl,
- * UI/caption-2/normal Text/med-em, 1 строка.
- * Состояния (patterns.md): hover — Card Surface/s1; focus — FocusRing 2px Outline/primary-high-em;
- * selected — Card Surface/s2 + SelectRing 1px Outline/primary-high-em. Кольца — ::after поверх обводки, высота не меняется.
- * Упрощено: в Figma default собран иначе (› снаружи колонки, снизу справа) — в коде одна раскладка для всех State,
- * › не «прыгает» на hover (замечание аудита 2026-11-21). У Footer=true focus кольцо на Card, а не на корне.
- * Без токена: ширина 432 (--employee-card-width), обводка 1px, кольца 1 / 2 px.
- */
+/* EmployeeCard · декабрьский макет 415:14119. Карточка 60 px, статус слева, подвал для руководителя. */
 .root {
   --employee-card-width: 432px;
 
@@ -37,11 +24,10 @@
   transition: background 0.15s ease, box-shadow 0.15s ease;
   position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   box-sizing: border-box;
   width: 100%;
-  padding: var(--space-xl);
+  padding: var(--space-md);
   gap: var(--space-xl);
   border: 1px solid var(--surface-s3);
   border-radius: var(--radius-5xl);
@@ -70,6 +56,8 @@
 }
 
 .row {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   width: 100%;
@@ -84,11 +72,20 @@
   gap: var(--space-xxs);
   overflow: hidden;
 }
+.name, .role {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: var(--matrix-text-tracking);
+}
 .name {
   width: 100%;
   color: var(--text-high-em);
 }
+.role > :first-child { overflow: hidden; text-overflow: ellipsis; }
+.company { flex: none; white-space: pre; }
 .role {
+  display: flex;
   width: 100%;
   color: var(--text-med-em);
 }
@@ -114,4 +111,13 @@
   background: none;
   border: none;
 }
-.root[data-expanded='true'] .card { background: var(--surface-s2); }
+.root[data-expanded='true'] .card {
+  background: var(--surface-s2);
+  border-color: var(--surface-s4);
+}
+.root { container-type: inline-size; }
+@container (max-width: 320px) {
+  .role { display: block; }
+  .card, .row { gap: var(--space-sm); }
+  .name, .role { white-space: normal; overflow-wrap: anywhere; }
+}

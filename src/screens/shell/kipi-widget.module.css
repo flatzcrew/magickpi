@@ -61,3 +61,20 @@
   .panel { max-height: calc(100dvh - var(--space-22xl)); }
   .chips { display: none; }
 }
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .panel {
+    background:
+      linear-gradient(150deg, color-mix(in srgb, var(--outline-primary-high-em) 9%, transparent), transparent 44%),
+      linear-gradient(125deg, var(--elevation-highlight-med), transparent 35%, transparent 76%, var(--elevation-highlight-med)),
+      color-mix(in srgb, var(--surface-s0) 64%, transparent);
+    -webkit-backdrop-filter: blur(var(--space-5xl)) saturate(155%);
+    backdrop-filter: blur(var(--space-5xl)) saturate(155%);
+    border-color: color-mix(in srgb, var(--surface-s3) 68%, transparent);
+    box-shadow: inset 1px 1px 1px var(--elevation-highlight-med),
+      inset -1px -1px 2px var(--elevation-shadow-low), var(--elevation-e3);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .panel { background: var(--surface-s0); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

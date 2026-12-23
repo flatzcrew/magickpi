@@ -13,16 +13,19 @@ export const ACCOUNTS: Account[] = [
 ]
 
 export const PEOPLE: Person[] = [
-  { id: 'smirnov', name: 'Смирнов Андрей В.', role: 'Руководитель отдела продаж', initials: 'СА' },
-  { id: 'sidorov', name: 'Сидоров Пётр С.', role: 'Торговый представитель', initials: 'СП', managerId: 'smirnov' },
-  { id: 'orlov', name: 'Орлов Денис А.', role: 'Торговый представитель', initials: 'ОД', managerId: 'smirnov' },
-  { id: 'belova', name: 'Белова Мария Н.', role: 'Руководитель группы мерчендайзеров', initials: 'БМ', managerId: 'smirnov' },
-  { id: 'bezumnov', name: 'Безумнов Павел М.', role: 'Водитель-экспедитор', initials: 'БП', managerId: 'smirnov' },
-  { id: 'osidorova', name: 'Сидорова Ольга И.', role: 'Торговый представитель', initials: 'СО', managerId: 'smirnov' },
-  { id: 'bezurokova', name: 'Безурокова Алиса П.', role: 'Мерчендайзер', initials: 'БА', managerId: 'smirnov' },
-  { id: 'mongolov', name: 'Монголов Олег Е.', role: 'Мерчендайзер', initials: 'МО', managerId: 'belova' },
-  { id: 'chipinkosova', name: 'Чипинкосова Ирина Д.', role: 'Мерчендайзер', initials: 'ЧИ', managerId: 'belova' },
-  { id: 'zubenko', name: 'Зубенко Михаил А.', role: 'Мерчендайзер', initials: 'ЗМ', managerId: 'belova' },
+  { id: 'smirnov', name: 'Смирнов Андрей В.', role: 'Руководитель отдела продаж', company: 'P&G', initials: 'СА' },
+  { id: 'sidorov', name: 'Сидоров Пётр С.', role: 'Торговый представитель', company: 'P&G', initials: 'СП', managerId: 'smirnov' },
+  { id: 'orlov', name: 'Орлов Денис А.', role: 'Торговый представитель', company: 'Mars', initials: 'ОД', managerId: 'smirnov' },
+  { id: 'belova', name: 'Белова Мария Н.', role: 'Руководитель группы мерчендайзеров', company: 'P&G', initials: 'БМ', managerId: 'smirnov' },
+  { id: 'bezumnov', name: 'Безумнов Павел М.', role: 'Водитель-экспедитор', company: 'Mondelez', initials: 'БП', managerId: 'smirnov' },
+  { id: 'osidorova', name: 'Сидорова Ольга И.', role: 'Торговый представитель', company: 'P&G', initials: 'СО', managerId: 'smirnov' },
+  { id: 'bezurokova', name: 'Безурокова Алиса П.', role: 'Мерчендайзер', company: 'Mars', initials: 'БА', managerId: 'smirnov' },
+  { id: 'mongolov', name: 'Монголов Олег Е.', role: 'Мерчендайзер', company: 'Mondelez', initials: 'МО', managerId: 'belova' },
+  { id: 'chipinkosova', name: 'Чипинкосова Ирина Д.', role: 'Мерчендайзер', company: 'P&G', initials: 'ЧИ', managerId: 'belova' },
+  { id: 'zubenko', name: 'Зубенко Михаил А.', role: 'Супервайзер', company: 'P&G', initials: 'ЗМ', managerId: 'belova' },
+  { id: 'zakharov', name: 'Захаров Виктор Р.', role: 'Мерчендайзер', company: 'Mars', initials: 'ЗВ', managerId: 'zubenko' },
+  { id: 'velikoborets', name: 'Великоборец Ратибор М.', role: 'Мерчендайзер', company: 'Mondelez', initials: 'ВР', managerId: 'zubenko' },
+  { id: 'chiknikova', name: 'Чикникова Ирина Д.', role: 'Мерчендайзер', company: 'P&G', initials: 'ЧИ', managerId: 'zubenko' },
 ]
 
 /** Множители факта к плану по людям: выполнение по показателям. */
@@ -36,6 +39,9 @@ const PACE: Record<string, number[]> = {
   bezurokova: [0.95, 1, 1.05, 0.9, 1, 1],
   mongolov: [0.9, 0.95, 0.88, 1, 1, 0.9],
   chipinkosova: [0.55, 0.6, 0.4, 0.5, 0.7, 0.3],
+  zakharov: [0.85, 1, 0.95, 1, 0.8, 1],
+  velikoborets: [1.1, 1, 1.12, 1, 1.2, 1.15],
+  chiknikova: [0.45, 0.7, 0.96, 0.8, 0.97, 0.55],
   zubenko: [1.05, 1.1, 1, 1.2, 1, 1.05],
 }
 

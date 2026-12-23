@@ -136,6 +136,7 @@ export function TeamTree({ selected }: { selected?: string }) {
             className={s.card}
             name={p.name}
             role={p.role}
+            company={p.company}
             avatar={<PersonAvatar person={p} size="md" />}
             selected={selected === p.id}
             status={result?.status ?? 'nodata'}
@@ -164,12 +165,12 @@ export function TeamTree({ selected }: { selected?: string }) {
     return (
       <aside className={s.panels} data-tour="team-list" aria-label="Все матрицы">
         <section>
-          <h2 className="ui-heading-3-bold">Моя матрица</h2>
+          <h2 className="matrix-manrope-32-40-bold">Моя матрица</h2>
           <ul>{card(me, true)}</ul>
         </section>
         <section>
           <header>
-            <h2 className="ui-heading-3-bold">Сотрудники</h2>
+            <h2 className="matrix-manrope-32-40-bold">Сотрудники</h2>
             <span className="ui-body-2-normal">{plural(reports.length, 'сотрудник', 'сотрудника', 'сотрудников')}</span>
           </header>
           <InputCell size="lg" leftIcon="search" placeholder="Поиск сотрудника" aria-label="Поиск сотрудника"

@@ -27,7 +27,7 @@ export function Panel({ title, summary, width, header, children, className, tour
         <header className={s.header}>
           {title && (
             <div className={s.titles}>
-              <h1 className={`${s.title} ui-heading-3-bold`}>{title}</h1>
+              <h1 className={`${s.title} matrix-manrope-32-40-bold`}>{title}</h1>
               {summary && <p className={`${s.summary} ui-body-2-normal`}>{summary}</p>}
             </div>
           )}

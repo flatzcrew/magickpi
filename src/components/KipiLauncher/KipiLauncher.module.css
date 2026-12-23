@@ -43,3 +43,7 @@
     transform: none;
   }
 }
+
+.root[data-attention] > span { --kipi-jump: calc(-1 * var(--space-sm)); }
+.root[data-attention]:hover > span { --kipi-jump: calc(-1 * var(--space-md)); }
+.root[aria-expanded="true"] > span { animation: none; }

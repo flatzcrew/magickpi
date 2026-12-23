@@ -8,7 +8,12 @@ import { usePeriod, useSession } from './session'
 import { kipiAnswer } from './matrixAnswer'
 import s from './kipi-widget.module.css'
 
-export function KipiWidget() {
+interface WidgetProps {
+  initiallyOpen?: boolean
+  respond?: typeof kipiAnswer
+}
+
+export function KipiWidget({ initiallyOpen = false, respond = kipiAnswer }: WidgetProps = {}) {
   const { person, role } = useSession()
   const { path, query } = useRoute()
   const period = usePeriod()
@@ -19,7 +24,7 @@ export function KipiWidget() {
   const selected = query.get('sel')?.split(',')[0]
   const selectedOwner = tasks.find(t => t.id === selected)?.ownerId
   const [picked, setPicked] = useState<string>()
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(initiallyOpen)
   const launcher = useRef<HTMLDivElement>(null)
   const allowed = people.filter(p => p.id === person.id || (role === 'manager' && (!taskPage || p.managerId === person.id)))
   const id = taskPage ? picked ?? selectedOwner : matrixOwner
@@ -53,15 +58,15 @@ export function KipiWidget() {
               {allowed.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
           )}
-          <Conversation key={(owner?.id ?? "team") + period.id} owner={owner?.id} />
+          <Conversation respond={respond} key={(owner?.id ?? "team") + period.id} owner={owner?.id} />
         </aside>
       </div>
-      <KipiLauncher aria-expanded={open} aria-label={open ? 'Свернуть Кипи' : 'Открыть Кипи'} onClick={() => setOpen(!open)} />
+      <KipiLauncher attention aria-expanded={open} aria-label={open ? 'Свернуть Кипи' : 'Открыть Кипи'} onClick={() => setOpen(!open)} />
     </div>
   )
 }
 
-function Conversation({ owner }: { owner?: string }) {
+function Conversation({ owner, respond }: { owner?: string; respond: typeof kipiAnswer }) {
   const { person, role } = useSession()
   const period = usePeriod()
   const [lines, setLines] = useState<{ author: 'user' | 'kipi'; text: string }[]>([])
@@ -73,7 +78,7 @@ function Conversation({ owner }: { owner?: string }) {
   function ask(value: string) {
     const text = value.trim()
     if (!text) return
-    const reply = kipiAnswer(text, owner, period.id)
+    const reply = respond(text, owner, period.id)
     setLines(old => [...old, { author: 'user', text }, { author: 'kipi', text: reply }])
     setDraft('')
   }

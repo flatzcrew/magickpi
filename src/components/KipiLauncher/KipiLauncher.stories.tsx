@@ -18,6 +18,7 @@ const meta = {
   tags: ['autodocs'],
   args: {
     state: 'idle',
+    attention: true,
     onClick: fn(),
   },
   argTypes: {

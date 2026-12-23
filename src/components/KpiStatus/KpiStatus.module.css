@@ -75,3 +75,11 @@
   color: var(--kpis-text);
   white-space: nowrap;
 }
+
+.badge.score {
+  justify-content: center;
+  min-width: var(--space-14xl);
+  height: calc(var(--space-12xl) + var(--space-xxs));
+  border-radius: var(--radius-small-component-lg);
+  font-variant-numeric: tabular-nums;
+}

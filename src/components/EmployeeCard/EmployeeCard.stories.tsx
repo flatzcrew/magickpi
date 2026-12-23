@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import tree from '../../screens/team/team.module.css'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
 import { Block, Labeled, Matrix, Stack, Stateful, Width } from '../../catalog/Catalog'
@@ -11,7 +13,7 @@ const KPI_STATUSES = ['done', 'progress', 'fail', 'nodata'] as const
  * Карточка сотрудника в списках «Сотрудники» / «Подчинённые». Figma: kpi-bro · web, ext `EmployeeCard` `171:1455` —
  * Footer: false · true × State: default · hover · focus · selected = 8 ячеек; тексты name, role, footer; showStatus, showExpand.
  *
- * `KpiStatus` 1+1, аватар, имя и должность, кнопка › справа; с `footer` — подложка с подвалом.
+ * `KpiStatus` с процентом, аватар, имя и должность, кнопка › справа; с `footer` — подложка с подвалом.
  * Корень фокусируемый. Наведение и фокус — нативные; проп `state` только фиксирует состояние для сверки с Figma.
  * Выбор — булев `selected`.
  */
@@ -20,11 +22,12 @@ const meta = {
   component: EmployeeCard,
   tags: ['autodocs'],
   args: {
-    name: 'Иван Петров',
+    name: 'Петров Иван А.',
     role: 'Менеджер по продажам',
+    company: 'Mars',
     showStatus: true,
     status: 'done',
-    statusValue: '98%',
+    statusValue: '100%',
     showExpand: true,
     selected: false,
     onExpand: fn(),
@@ -60,7 +63,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 /** С подвалом: число подчинённых и открытых заданий. */
 export const WithFooter: Story = {
-  args: { name: 'Анна Смирнова', role: 'Руководитель отдела продаж', footer: DEMO_EMPLOYEE_CARD_FOOTER, status: 'progress', statusValue: '79%' },
+  args: { name: 'Смирнова Анна М.', role: 'Руководитель отдела продаж', footer: DEMO_EMPLOYEE_CARD_FOOTER, status: 'progress', statusValue: '89%' },
 }
 /** Выбранный сотрудник — его матрица открыта справа. */
 export const Selected: Story = { args: { selected: true } }
@@ -91,9 +94,9 @@ export const AllVariants: Story = {
               <EmployeeCard
                 state={st}
                 selected={st === 'selected'}
-                name="Анна Смирнова"
+                name="Смирнова Анна М."
                 role="Руководитель отдела продаж"
-                statusValue="79%"
+                status="fail" statusValue="79%"
                 footer={f === 'footer=true' ? DEMO_EMPLOYEE_CARD_FOOTER : undefined}
               />
             </Width>
@@ -104,14 +107,38 @@ export const AllVariants: Story = {
         <Width size="md">
           <Stack>
             <Labeled label="footer=false">
-              <EmployeeCard name="Иван Петров" role="Менеджер по продажам" status="done" statusValue="98%" />
+              <EmployeeCard name="Петров Иван А." role="Менеджер по продажам" status="progress" statusValue="98%" />
             </Labeled>
             <Labeled label="footer=true">
-              <EmployeeCard name="Иван Петров" role="Менеджер по продажам" status="done" statusValue="98%" footer={DEMO_EMPLOYEE_CARD_FOOTER} />
+              <EmployeeCard name="Петров Иван А." role="Менеджер по продажам" status="progress" statusValue="98%" footer={DEMO_EMPLOYEE_CARD_FOOTER} />
             </Labeled>
           </Stack>
         </Width>
       </Block>
     </Stack>
   ),
+}
+
+/** Вложенные группы в колонке «Все матрицы». */
+export const Hierarchy: Story = {
+  render: function Hierarchy() {
+    const [outer, setOuter] = useState(true)
+    const [inner, setInner] = useState(true)
+    return (
+      <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        <li className={outer ? tree.branch : undefined}>
+          <EmployeeCard name="Белова Мария Н." role="Руководитель группы" company="P&G" status="progress" statusValue="96,4%"
+            footer="2 подчинённых · 3 открытые задачи" expanded={outer} onExpand={() => setOuter(!outer)} />
+          {outer && <ul>
+            <li><EmployeeCard name="Монголов Олег Е." role="Мерчендайзер" company="Mondelez" status="progress" statusValue="83,7%" showExpand={false} /></li>
+            <li className={inner ? tree.branch : undefined}>
+              <EmployeeCard name="Зубенко Михаил А." role="Супервайзер" company="P&G" status="progress" statusValue="96,1%"
+                footer="1 подчинённый · 0 открытых задач" expanded={inner} onExpand={() => setInner(!inner)} />
+              {inner && <ul><li><EmployeeCard selected name="Захаров Виктор Р." role="Мерчендайзер" company="Mars" status="progress" statusValue="82%" showExpand={false} /></li></ul>}
+            </li>
+          </ul>}
+        </li>
+      </ul>
+    )
+  },
 }

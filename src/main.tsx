@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import './tokens/primitives.css'
 import './tokens/semantics.css'
 import './tokens/typography.css'
+import './tokens/matrix-type.css'
 import './base.css'
 import App from './App.tsx'
 

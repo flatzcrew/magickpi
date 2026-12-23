@@ -1,0 +1,154 @@
+/* Matrix Web · проектные стили из my matrix · web, отдельный слой поверх Pitonize. */
+:root {
+  --matrix-text-tracking: calc(2 * var(--typeface-letter-spacing-xs));
+  --matrix-heading-tracking: calc(3 * var(--typeface-letter-spacing-xs));
+  --matrix-display-tracking: calc(8 * var(--typeface-letter-spacing-xs));
+}
+
+.matrix-geist-13-20-semibold {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-body-1);
+  font-weight: var(--font-weight-body-medium);
+  line-height: var(--space-5xl);
+  letter-spacing: var(--matrix-text-tracking);
+}
+.matrix-geist-12-16-medium {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-caption-2);
+  font-weight: var(--font-weight-body-normal);
+  line-height: var(--font-line-height-web-caption-2);
+  letter-spacing: var(--matrix-text-tracking);
+}
+.matrix-geist-13-24-semibold {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-body-1);
+  font-weight: var(--font-weight-body-medium);
+  line-height: var(--font-line-height-web-body-2);
+  letter-spacing: var(--matrix-text-tracking);
+}
+.matrix-geist-12-16-semibold {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-caption-2);
+  font-weight: var(--font-weight-body-medium);
+  line-height: var(--font-line-height-web-caption-2);
+  letter-spacing: var(--matrix-text-tracking);
+}
+.matrix-manrope-42-48-bold {
+  font-family: var(--font-family-display-1), sans-serif;
+  font-size: var(--font-size-web-heading-4);
+  font-weight: var(--font-weight-display-bold);
+  line-height: var(--font-line-height-web-heading-4);
+  letter-spacing: var(--matrix-heading-tracking);
+}
+.matrix-geist-18-24-semibold {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-title-2);
+  font-weight: var(--font-weight-body-medium);
+  line-height: var(--font-line-height-web-body-2);
+  letter-spacing: var(--matrix-text-tracking);
+}
+.matrix-geist-15-24-semibold {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-body-2);
+  font-weight: var(--font-weight-body-medium);
+  line-height: var(--font-line-height-web-body-2);
+  letter-spacing: var(--matrix-text-tracking);
+}
+.matrix-geist-15-24-bold {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-body-2);
+  font-weight: var(--font-weight-body-semibold);
+  line-height: var(--font-line-height-web-body-2);
+  letter-spacing: var(--matrix-text-tracking);
+}
+.matrix-geist-18-24-medium {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-title-2);
+  font-weight: var(--font-weight-body-normal);
+  line-height: var(--font-line-height-web-body-2);
+  letter-spacing: var(--matrix-text-tracking);
+}
+.matrix-geist-15-24-medium {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-body-2);
+  font-weight: var(--font-weight-body-normal);
+  line-height: var(--font-line-height-web-body-2);
+  letter-spacing: var(--matrix-text-tracking);
+}
+.matrix-manrope-32-40-bold {
+  font-family: var(--font-family-display-1), sans-serif;
+  font-size: var(--font-size-web-heading-3);
+  font-weight: var(--font-weight-display-bold);
+  line-height: var(--font-line-height-web-heading-3);
+  letter-spacing: var(--matrix-heading-tracking);
+}
+.matrix-geist-22-28-semibold {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-heading-1);
+  font-weight: var(--font-weight-body-medium);
+  line-height: var(--font-line-height-web-heading-1);
+  letter-spacing: var(--matrix-heading-tracking);
+}
+.matrix-manrope-32-40-medium {
+  font-family: var(--font-family-display-1), sans-serif;
+  font-size: var(--font-size-web-heading-3);
+  font-weight: var(--font-weight-display-medium);
+  line-height: var(--font-line-height-web-heading-3);
+  letter-spacing: var(--matrix-heading-tracking);
+}
+.matrix-geist-13-24-bold {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-body-1);
+  font-weight: var(--font-weight-body-semibold);
+  line-height: var(--font-line-height-web-body-2);
+  letter-spacing: var(--matrix-text-tracking);
+}
+.matrix-manrope-76-80-bold {
+  font-family: var(--font-family-display-1), sans-serif;
+  font-size: var(--font-size-web-display-1);
+  font-weight: var(--font-weight-display-bold);
+  line-height: var(--font-line-height-web-display-1);
+  letter-spacing: var(--matrix-display-tracking);
+}
+.matrix-geist-22-28-medium {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-heading-1);
+  font-weight: var(--font-weight-body-normal);
+  line-height: var(--font-line-height-web-heading-1);
+  letter-spacing: var(--matrix-heading-tracking);
+}
+.matrix-manrope-32-40-semibold {
+  font-family: var(--font-family-display-1), sans-serif;
+  font-size: var(--font-size-web-heading-3);
+  font-weight: var(--font-weight-display-semibold);
+  line-height: var(--font-line-height-web-heading-3);
+  letter-spacing: var(--matrix-heading-tracking);
+}
+.matrix-geist-18-24-bold {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-title-2);
+  font-weight: var(--font-weight-body-semibold);
+  line-height: var(--font-line-height-web-body-2);
+  letter-spacing: var(--matrix-text-tracking);
+}
+.matrix-geist-13-24-medium {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-body-1);
+  font-weight: var(--font-weight-body-normal);
+  line-height: var(--font-line-height-web-body-2);
+  letter-spacing: var(--matrix-text-tracking);
+}
+.matrix-geist-25-36-semibold {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--font-size-web-heading-2);
+  font-weight: var(--font-weight-body-medium);
+  line-height: var(--font-line-height-web-heading-2);
+  letter-spacing: var(--matrix-heading-tracking);
+}
+.matrix-geist-20-24-semibold {
+  font-family: var(--font-family-body-1), sans-serif;
+  font-size: var(--space-5xl);
+  font-weight: var(--font-weight-body-medium);
+  line-height: var(--font-line-height-web-body-2);
+  letter-spacing: var(--matrix-text-tracking);
+}

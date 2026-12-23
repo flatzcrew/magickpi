@@ -9,7 +9,7 @@ import styles from './EmployeeCard.module.css'
 /**
  * EmployeeCard — строка сотрудника в списках «Сотрудники» / «Подчинённые».
  * Figma: kpi-bro · web, ext `EmployeeCard` `171:1455` (Footer 2 × State 4 = 8 ячеек), сверено 2026-11-26.
- * Card [KpiStatus 1+1 · Avatar text md · Name / Role · Icon-button tertiary md ›]; Footer=true — подложка Surface/s2 с подвалом.
+ * Card [KpiStatus value · Avatar text md · Name / Role · Icon-button tertiary md ›]; Footer=true — подложка Surface/s2 с подвалом.
  */
 export type EmployeeCardState = 'default' | 'hover' | 'focus' | 'selected'
 
@@ -25,9 +25,10 @@ export interface EmployeeCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 
   name?: ReactNode
   /** role — должность (Figma TEXT; ARIA-атрибут role у корня не пробрасывается). */
   role?: ReactNode
+  company?: string
   /** footer — текст подвала; передан → Footer=true (в Figma по умолчанию Footer=false). */
   footer?: ReactNode
-  /** showStatus — KpiStatus Type=1+1 (в Figma не привязан, статус виден всегда). */
+  /** showStatus — KpiStatus Type=value (в Figma не привязан, статус виден всегда). */
   showStatus?: boolean
   /** Статус и значение вложенного KpiStatus. */
   status?: KpiStatusStatus
@@ -48,6 +49,7 @@ export function EmployeeCard({
   selected,
   name = 'Пётр Сидоров',
   role = 'торговый представитель',
+  company,
   footer,
   showStatus = true,
   status = 'progress',
@@ -74,7 +76,7 @@ export function EmployeeCard({
       className={[styles.root, hasFooter && styles.withFooter, className].filter(Boolean).join(' ')}
     >
       <div className={styles.card}>
-        {showStatus && <KpiStatus status={status} type="1+1" value={statusValue} />}
+        {showStatus && <KpiStatus status={status} type="value" value={statusValue} />}
         <div className={styles.row}>
           {avatar ?? <Avatar
             type={avatarSrc ? 'image' : 'text'}
@@ -82,9 +84,12 @@ export function EmployeeCard({
             src={avatarSrc}
             initials={initials ?? initialsOf(name)}
           />}
-          <div className={styles.content}>
-            <span className={[styles.name, 'ui-body-2-medium'].join(' ')}>{name}</span>
-            <span className={[styles.role, 'ui-caption-2-normal'].join(' ')}>{role}</span>
+          <div className={styles.content} title={typeof name === 'string' && typeof role === 'string' ? [name, role, company].filter(Boolean).join(' · ') : undefined}>
+            <span className={[styles.name, 'matrix-geist-15-24-semibold'].join(' ')}>{name}</span>
+            <span className={[styles.role, 'matrix-geist-12-16-medium'].join(' ')}>
+              <span>{role}</span>
+              {company && <span className={styles.company}> · {company}</span>}
+            </span>
           </div>
           {showExpand && (
             <IconButton type="tertiary" size="md"

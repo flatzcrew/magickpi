@@ -179,3 +179,10 @@ export const AllVariants: Story = {
     </Stack>
   ),
 }
+
+export const WebMatrix: Story = {
+  render: () => <>
+    <MatrixRow compact level="group" expanded status="progress" statusLabel={96} values={SALES} />
+    <MatrixRow compact level="item" name="Выручка" status="progress" statusLabel={98} values={REVENUE} />
+  </>,
+}

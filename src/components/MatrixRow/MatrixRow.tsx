@@ -155,7 +155,7 @@ export function MatrixRow({
       </div>
 
       <div className={styles.nameCell}>
-        <span className={[styles.name, compact && isGroup ? 'ui-title-1-semibold' : valueClass].join(' ')}>
+        <span className={[styles.name, compact ? (isGroup ? 'matrix-geist-15-24-bold' : 'matrix-geist-13-24-medium') : valueClass].join(' ')}>
           {name ?? (isGroup ? 'Продажи' : 'Активная клиентская база')}
         </span>
         {isGroup && tasksLink != null && (

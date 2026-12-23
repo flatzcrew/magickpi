@@ -23,7 +23,12 @@ const initial = (): State => ({
 function load(): State {
   try {
     const raw = sessionStorage.getItem(KEY)
-    if (raw) return { ...initial(), ...JSON.parse(raw), people: PEOPLE, toasts: [] }
+    if (raw) {
+      const saved = JSON.parse(raw) as Partial<State>
+      const matrices = saved.matrices ?? []
+      const added = MATRICES.filter(m => !matrices.some(x => x.personId === m.personId && x.period === m.period))
+      return { ...initial(), ...saved, matrices: [...matrices, ...added], people: PEOPLE, toasts: [] }
+    }
   } catch {
     /* хранилище недоступно — работаем в памяти */
   }

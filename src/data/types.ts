@@ -8,6 +8,7 @@ export interface Person {
   id: string
   name: string
   role: string
+  company?: string
   initials: string
   /** Руководитель (id). У Андрея Смирнова — нет. */
   managerId?: string

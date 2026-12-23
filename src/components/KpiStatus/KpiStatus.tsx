@@ -4,7 +4,7 @@ import styles from './KpiStatus.module.css'
 
 /** KpiStatus — статус выполнения KPI-показателя. Figma: kpi-bro · web, ext `KpiStatus` `164:663`. */
 export type KpiStatusStatus = 'done' | 'progress' | 'fail' | 'nodata'
-export type KpiStatusType = '1' | '1+1'
+export type KpiStatusType = '1' | '1+1' | 'value'
 
 /** Подпись и иконка (Icons / Check · History · Cross · Minus) по Status — из Figma. */
 const STATUS: Record<KpiStatusStatus, { label: string; icon: string; value: string }> = {
@@ -27,6 +27,8 @@ export interface KpiStatusProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'c
 
 export function KpiStatus({ status = 'done', type = '1', showLabel = true, value, className, ...rest }: KpiStatusProps) {
   const meta = STATUS[status]
+  const compact = type === 'value'
+  const score = status === 'nodata' ? '—' : value ?? meta.value
   const pair = type === '1+1' && status !== 'nodata'
   const label = <span className={[styles.label, 'ui-caption-2-medium'].join(' ')}>{meta.label}</span>
   const badge = (
@@ -41,10 +43,10 @@ export function KpiStatus({ status = 'done', type = '1', showLabel = true, value
     <span
       {...rest}
       role="status"
-      aria-label={rest['aria-label'] ?? meta.label}
+      aria-label={rest['aria-label'] ?? (compact ? meta.label + ', ' + score : meta.label)}
       className={[styles.root, styles[status], className].filter(Boolean).join(' ')}
     >
-      {badge}
+      {compact ? <span className={[styles.badge, styles.score, styles.label, 'ui-caption-2-medium'].join(' ')}>{score}</span> : badge}
       {pair && (
         <span className={[styles.badge, styles.valueBadge].join(' ')}>
           <span className={[styles.label, 'ui-caption-2-medium'].join(' ')}>{value ?? meta.value}</span>

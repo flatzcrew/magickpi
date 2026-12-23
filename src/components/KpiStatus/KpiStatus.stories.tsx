@@ -3,7 +3,7 @@ import { Block, Matrix, Row, Stack } from '../../catalog/Catalog'
 import { KpiStatus } from './KpiStatus'
 
 const STATUSES = ['done', 'progress', 'fail', 'nodata'] as const
-const TYPES = ['1', '1+1'] as const
+const TYPES = ['1', '1+1', 'value'] as const
 
 /**
  * Статус выполнения KPI-показателя. Figma: kpi-bro · web, ext `KpiStatus` `164:663` —
@@ -40,6 +40,7 @@ export const Fail: Story = { args: { status: 'fail' } }
 /** Нет данных за период. */
 export const NoData: Story = { args: { status: 'nodata' } }
 /** Статус + значение: «Выполнение плана 98%». */
+export const PercentOnly: Story = { args: { status: 'progress', type: 'value', value: '87,5%' } }
 export const WithValue: Story = { args: { status: 'progress', type: '1+1', value: '98%' } }
 /** Только иконка, без подписи. */
 export const IconOnly: Story = { args: { showLabel: false } }

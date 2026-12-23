@@ -8,7 +8,7 @@ const STATES = ['default', 'hover', 'focus', 'selected'] as const
 
 /**
  * Строка SMART-задачи в таблице задач. Figma: kpi-bro · web, ext `TaskRow` `176:2263` —
- * Selectable: false · true × State: default · hover · focus · selected (selected только при Selectable=true) — 7 ячеек;
+ * Selectable: false · true × State: default · hover · focus · selected (selected только при Selectable=true) × StatusFirst — 14 вариантов;
  * тексты title, meta; showAction1, showAction2 (в React — `primaryAction` / `secondaryAction`, `null` скрывает кнопку).
  *
  * Корень фокусируемый. Наведение и фокус — нативные; `state` только фиксирует состояние для сверки с Figma.
@@ -19,6 +19,7 @@ const meta = {
   component: TaskRow,
   tags: ['autodocs'],
   args: {
+    statusFirst: false,
     selectable: false,
     selected: false,
     title: 'Согласовать план на декабрь',
@@ -116,3 +117,5 @@ export const AllVariants: Story = {
     </Stack>
   ),
 }
+
+export const Smart: Story = { args: { statusFirst: true, selectable: true, title: 'Ввести 5 новых торговых точек' } }

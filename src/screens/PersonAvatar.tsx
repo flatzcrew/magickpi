@@ -15,6 +15,9 @@ const colors: Record<string, string> = {
   bezurokova: s.amber,
   mongolov: s.coral,
   zubenko: s.blue,
+  zakharov: s.coral,
+  velikoborets: s.teal,
+  chiknikova: s.amber,
 }
 
 export function portraitFor(person: Person) {
