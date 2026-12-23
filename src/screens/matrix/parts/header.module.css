@@ -65,7 +65,7 @@
 .popover {
   position: absolute;
   top: calc(100% + var(--space-md));
-  right: var(--space-zero);
+  inset-inline: var(--space-zero);
   z-index: 10;
 }
 
@@ -93,6 +93,8 @@
 }
 .pickerGrid {
   display: grid;
-  grid-template-columns: repeat(4, var(--space-18xl));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-xs);
 }
+
+.pickerGrid > * { width: 100%; min-width: 0; }

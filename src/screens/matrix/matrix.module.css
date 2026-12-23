@@ -55,7 +55,7 @@
   container-type: inline-size;
 }
 .layout .page { --page-gutter: var(--space-3xl); }
-.content > [data-tour] { scroll-margin-top: var(--space-24xl); }
+:is(.content, .summary) > [data-tour] { scroll-margin-top: var(--space-24xl); }
 @media (max-height: 560px) {
   .page > header { position: relative; }
 }
@@ -64,11 +64,11 @@
 
 /* Свет на верхнем крае стекла. Фильтр вынесен из секции, чтобы не смещать
    фиксированную панель массовой смены статуса SMART. */
-.content > [data-tour], .layout aside li:has(> ul) {
+:is(.content, .summary) > [data-tour], .layout aside li:has(> ul) {
   position: relative;
   isolation: isolate;
 }
-.content > [data-tour]::before, .layout aside li:has(> ul)::before {
+:is(.content, .summary) > [data-tour]::before, .layout aside li:has(> ul)::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -88,4 +88,63 @@
 @container (max-width: 920px) {
   .layout > aside, .layout > .page { grid-column: 1 / -1; }
   .layout > aside { position: static; height: min(calc(100dvh - var(--space-10xl)), calc(var(--space-26xl) * 4 + var(--space-3xl))); }
+}
+
+.personal {
+  flex: 1;
+  min-width: 0;
+  margin-right: var(--space-3xl);
+  container-type: inline-size;
+}
+.summary, .panes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding: var(--space-3xl);
+  border-radius: var(--radius-8xl);
+  background: var(--surface-s0);
+}
+.summary > h1 { margin: 0; padding: var(--space-md); color: var(--text-high-em); }
+.summary > header { align-items: center; position: relative; z-index: 3; }
+.summary > section > span { white-space: normal; }
+.panes { margin-top: var(--space-md); min-height: 60vh; padding-bottom: var(--space-24xl); }
+.panes > .content { min-width: 0; padding: 0; }
+@container (min-width: 1420px) {
+  [data-sidebar-open="false"] .panes:has(> :nth-child(2)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+    padding: 0;
+    background: none;
+  }
+  [data-sidebar-open="false"] .panes > .content {
+    padding: var(--space-3xl) var(--space-3xl) var(--space-24xl);
+  }
+}
+@keyframes enterMatrix {
+  from { opacity: 0; transform: translateY(var(--space-md)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page > header, .page .content > [data-tour], .personal > .summary, .personal .content > [data-tour] {
+    animation: enterMatrix 260ms ease-out backwards;
+  }
+  :is(.page, .personal) .content > [data-tour="matrix-result"] { animation-delay: 35ms; }
+  :is(.page, .personal) .content > [data-tour="matrix-kpi"] { animation-delay: 65ms; }
+  :is(.page, .personal) .content > [data-tour="matrix-smart"] { animation-delay: 95ms; }
+}
+
+.personal .content { container-type: inline-size; }
+.personal .content [data-tour="matrix-kpi"] {
+  --employee-column: var(--space-22xl);
+  --employee-table-min: calc(6 * var(--space-24xl) + var(--space-18xl));
+}
+.personal .summary > header { padding-inline: var(--space-md); }
+.personal .summary > section { padding-block: var(--space-3xl); }
+.personal [data-tour="matrix-smart"] > header { padding-right: var(--space-12xl); }
+@container (max-width: 840px) {
+  .personal .content [data-tour="matrix-kpi"] {
+    --employee-column: var(--space-20xl);
+    --employee-table-min: calc(5 * var(--space-24xl) + var(--space-18xl));
+    padding-inline: var(--space-xl);
+  }
 }

@@ -25,7 +25,7 @@ const webStyles = [
   ['matrix-person-subheading', 'Должность и компания в матрице · Geist Medium · 15/24 · −0,5 px'],
   ['matrix-person-name', 'ФИО · Geist SemiBold · 15/24 · −0,5 px'],
   ['matrix-person-compact', 'ФИО в меню · Geist SemiBold · 13/20 · −0,5 px'],
-  ['matrix-person-role', 'Должность и компания · Geist Medium · 12/16 · −0,5 px'],
+  ['matrix-person-role', 'Должность и компания · Geist Medium · 13/20 · −0,5 px'],
   [
     "matrix-geist-13-20-semibold",
     "Geist SemiBold · 13/20 · -1 px"

@@ -46,18 +46,22 @@ export function MatrixKpi({ personId }: { personId: string }) {
   const { views } = matrixResult(matrix.groups, tasks, personId, period.id)
   // Оценка руководителя — у каждой группы KPI своя (правки 2026-11-29, как в кадре 83:729)
   const assessmentOf = (groupId: string) => assessments.find((a) => a.personId === personId && a.period === period.id && assessmentGroup(a) === groupId)
+  const personal = role === 'employee'
+  const formatWeight = personal ? fmtPct : weight
+  const formatPercent = personal ? fmtPct : percentage
   const canAssess = role === 'manager' && personId !== person.id && !period.closed
 
   return (
     <Section tour="matrix-kpi" title={period.closed ? `Матрица · ${period.short}` : 'Матрица'}>
       <div className={`${p.list} ${p.scroll}`}>
-        <MatrixColumns />
+        <MatrixColumns personal={personal} />
         <div className={p.stack}>
           {views.map((g, gi) => {
             const open = !collapsed.includes(g.group.id)
             return (
               <MatrixGroup key={g.group.id} tone={gi === 0 ? 'default' : 'muted'}>
                 <MatrixRow
+                  data-feedback=""
                   compact
                   level="group"
                   statusLabel={Math.round(g.score)}
@@ -65,11 +69,12 @@ export function MatrixKpi({ personId }: { personId: string }) {
                   onExpandedChange={() => setCollapsed((c) => (open ? [...c, g.group.id] : c.filter((x) => x !== g.group.id)))}
                   name={g.group.name}
                   status={rowStatus(g.status)}
-                  values={{ weight: weight(g.group.weight), plan: '—', fact: '—', completion: '—', score: percentage(g.score), weighted: percentage(g.weighted) }}
+                  values={{ weight: formatWeight(g.group.weight), plan: '—', fact: '—', completion: '—', score: formatPercent(g.score), weighted: formatPercent(g.weighted) }}
                 />
                 {open &&
                   g.items.map((v) => (
                     <MatrixRow
+                      data-feedback=""
                       key={v.item.id}
                       compact
                       level="item"
@@ -81,12 +86,12 @@ export function MatrixKpi({ personId }: { personId: string }) {
                       noData={v.status === 'nodata'}
                       statusLabel={v.completion == null ? '—' : Math.round(v.completion)}
                       values={{
-                        weight: weight(v.item.weight),
+                        weight: formatWeight(v.item.weight),
                         plan: fmtNum(v.item.plan),
                         fact: fmtNum(v.fact),
-                        completion: percentage(v.completion),
-                        score: percentage(v.score),
-                        weighted: percentage(v.weighted),
+                        completion: formatPercent(v.completion),
+                        score: formatPercent(v.score),
+                        weighted: formatPercent(v.weighted),
                       }}
                     />
                   ))}
@@ -177,6 +182,7 @@ export function MatrixSmart({ personId }: { personId: string }) {
         <div className={p.list}>
           {list.map((t) => (
             <TaskRow
+              data-feedback=""
               statusFirst
               key={t.id}
               className={p.clickable}
@@ -226,36 +232,59 @@ export function MatrixPage({ personId }: { personId: string }) {
   const showTree = role === 'manager' && people.some(p => p.managerId === me.id)
   const result = matrix && matrixResult(matrix.groups, tasks, personId, period.id)
 
+  const summary = (
+    <>
+      {period.closed && (
+        <InfoNote size="md" icon="lock">
+          Период закрыт — {period.short} только для просмотра, действия недоступны
+        </InfoNote>
+      )}
+      {result && (
+        <ResultBanner
+          data-tour="matrix-result"
+          className={p.fill}
+          type="month-result"
+          title={
+            /* В кадре 83:729 заголовок крупнее мастера: UI/heading-1/medium (оверрайд инстанса Summary 181:10) */
+            <span className="ui-heading-1-medium">Результат за {period.short}: <span data-status={result.status} className={s.percent}>{fmtPct(result.result).replace('%', ' %')}</span></span>
+          }
+          showStatus={false}
+        />
+      )}
+      {!matrix && <InfoNote size="md">Матрица за {period.short} ещё не поступила из 1С</InfoNote>}
+    </>
+  )
+  const header = owner && <MatrixHeader person={<PersonTitle person={owner} />} />
+
+  if (role === 'employee' && owner) {
+    return (
+      <AppShell layout="panels" active="matrix">
+        <div className={s.personal} data-tour="team-employee">
+          <div className={s.summary}>
+            <h1 className="matrix-manrope-32-40-bold">Моя матрица</h1>
+            {header}
+            {summary}
+          </div>
+          <div className={s.panes}>
+            {matrix && <div className={s.content}><MatrixKpi personId={personId} /></div>}
+            <div className={s.content}><MatrixSmart personId={personId} /></div>
+          </div>
+        </div>
+      </AppShell>
+    )
+  }
+
   return (
     <AppShell layout="panels" active={showTree ? 'team' : 'matrix'}>
       <div className={showTree ? s.layout : undefined}>
         {showTree && <TeamTree selected={personId} />}
-        <div className={s.page} data-tour="team-employee">
+        <div key={personId} className={s.page} data-tour="team-employee">
           {owner ? (
             <>
-              <MatrixHeader
-                person={<PersonTitle person={owner} />}
-              />
+              {header}
               <div className={s.content}>
-                {period.closed && (
-                  <InfoNote size="md" icon="lock">
-                    Период закрыт — {period.short} только для просмотра, действия недоступны
-                  </InfoNote>
-                )}
-                {result && (
-                  <ResultBanner
-                    data-tour="matrix-result"
-                    className={p.fill}
-                    type="month-result"
-                    title={
-                      /* В кадре 83:729 заголовок крупнее мастера: UI/heading-1/medium (оверрайд инстанса Summary 181:10) */
-                      <span className="ui-heading-1-medium">Результат за {period.short}: <span data-status={result.status} className={s.percent}>{fmtPct(result.result).replace('%', ' %')}</span></span>
-                    }
-                    showStatus={false}
-                  />
-                )}
-                {!matrix && <InfoNote size="md">Матрица за {period.short} ещё не поступила из 1С</InfoNote>}
-                <MatrixKpi key={personId} personId={personId} />
+                {summary}
+                <MatrixKpi personId={personId} />
                 <MatrixSmart personId={personId} />
               </div>
             </>

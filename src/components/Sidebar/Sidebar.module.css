@@ -330,16 +330,24 @@
   letter-spacing: var(--matrix-person-tracking);
 }
 .profile :global(.ui-caption-2-normal) { color: var(--text-med-em); }
-.navSlot :global(.ui-body-1-medium), .themeLabel, .bottomRow :global(.ui-para-medium) {
-  letter-spacing: var(--matrix-text-tracking);
-}
 .profile .profileAvatar { --avatar-size: var(--space-11xl); }
 .bottomRow[aria-disabled='true'], .cItem:disabled { cursor: default; }
 
 /* Красный счётчик остаётся заметным и на светлой активной строке тёмной темы. */
 [data-theme="dark"] .root [data-sidebar-count] {
-  --tag-bg: linear-gradient(var(--color-danger-600), var(--color-danger-700));
+  --tag-bg: var(--sidebar-danger);
   --tag-text: var(--text-white);
   --tag-shadow: none;
-  --tag-stroke-display: none;
+  --tag-stroke-display: block;
+  --tag-stroke-top: var(--outline-secondary-button-top);
+  --tag-stroke-bottom: var(--outline-secondary-button-bottom);
 }
+
+[data-theme="dark"] .root {
+  --sidebar-danger: linear-gradient(var(--surface-component-danger-gradient-top), var(--surface-danger-med-em) 56%, var(--surface-component-danger-gradient-bottom));
+}
+[data-theme="dark"] .cBadge > span {
+  background: var(--sidebar-danger);
+  box-shadow: 0 0 0 1.5px var(--outline-input-field-low-em);
+}
+.root[data-personal] .cProfile { order: -1; }

@@ -170,8 +170,8 @@
 }
 .matrix-person-subheading, .matrix-person-role { font-weight: var(--font-weight-body-normal); }
 .matrix-person-role {
-  font-size: var(--font-size-web-caption-2);
-  line-height: var(--font-line-height-web-caption-2);
+  font-size: var(--font-size-web-body-1);
+  line-height: var(--space-5xl);
 }
 .matrix-person-chip {
   font-family: var(--font-family-body-1), sans-serif;

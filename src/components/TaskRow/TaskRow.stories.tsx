@@ -19,7 +19,7 @@ const meta = {
   component: TaskRow,
   tags: ['autodocs'],
   args: {
-    statusFirst: false,
+    statusFirst: true,
     selectable: false,
     selected: false,
     title: 'Согласовать план на декабрь',

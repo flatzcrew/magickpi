@@ -143,9 +143,9 @@
 
 .root[data-compact] { padding-block: var(--space-xl); --mr-cell-pad: var(--space-xs); }
 .root[data-compact] .statusCell { width: var(--space-16xl); justify-content: center; padding-inline: var(--space-md); }
-.root[data-compact] .cell { width: var(--space-16xl); font-variant-numeric: tabular-nums; }
-.root[data-compact] .cell:nth-child(4), .root[data-compact] .cell:nth-child(5) { width: var(--space-21xl); }
-.root[data-compact] .cell:nth-child(n+6) { width: var(--space-18xl); }
+.root[data-compact] .cell { width: var(--employee-column, var(--space-16xl)); font-variant-numeric: tabular-nums; }
+.root[data-compact] .cell:nth-child(4), .root[data-compact] .cell:nth-child(5) { width: var(--employee-column, var(--space-21xl)); }
+.root[data-compact] .cell:nth-child(n+6) { width: var(--employee-column, var(--space-18xl)); }
 .item[data-compact] .value { background: var(--surface-s1); }
 .item[data-compact] .nameCell { padding-left: var(--space-3xl); }
 .root[data-compact] .name { overflow-wrap: break-word; line-height: var(--space-5xl); }

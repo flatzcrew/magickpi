@@ -44,6 +44,7 @@ function TaskGroup({ person, tasks, queue, sel, onSel, tour }: { person: Person;
   return (
     <section className={s.group} data-tour={tour}>
       <EmployeeGroupHeader
+        data-feedback=""
         className={s.fill}
         name={person.name}
         role={personDescription(person)}
@@ -59,6 +60,8 @@ function TaskGroup({ person, tasks, queue, sel, onSel, tour }: { person: Person;
       <div className={s.rows}>
         {tasks.map((t) => (
           <TaskRow
+            data-feedback=""
+            statusFirst
             key={t.id}
             className={`${s.fill} ${s.row}`}
             selectable

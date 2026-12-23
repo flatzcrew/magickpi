@@ -184,3 +184,22 @@ export const AsInMockupCollapsed: Story = {
     </Stateful>
   ),
 }
+
+const personalItems = [
+  { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai-filled' },
+  { value: 'matrix', label: 'Матрица', icon: 'pie-chart-filled' },
+]
+export const Employee: Story = {
+  ...Manager,
+  name: 'Матрица · сотрудник',
+  args: { ...Manager.args, personal: true, value: 'matrix', sections: [{ items: personalItems }] },
+}
+export const EmployeeCompact: Story = {
+  name: 'Матрица · сотрудник, меню свёрнуто',
+  args: {
+    ...Employee.args,
+    state: 'collapsed-compact',
+    headerAction: { 'aria-label': 'Закрепить меню открытым' },
+    sections: [{ items: [...personalItems, { value: 'smart', label: 'SMART-задачи', icon: 'list' }] }],
+  },
+}

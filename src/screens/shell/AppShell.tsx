@@ -8,6 +8,7 @@ import { personDescription } from '../../data/person'
  * Свёрнутое меню разворачивается по наведению и сдвигает контент, как закреплённое (плавно, по ширине колонки);
  * кнопка у логотипа закрепляет его открытым (правки 2026-11-29).
  */
+import { selectionFeedback } from './feedback'
 import { portraitFor } from '../PersonAvatar'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -77,7 +78,8 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
   const tasks = useStore((st) => st.tasks)
   const people = useStore((st) => st.people)
   const notifications = useStore((st) => st.notifications)
-  const [pref, setPref] = useState(readPref)
+  const personal = role === 'employee' && active === 'matrix'
+  const [pref, setPref] = useState(() => personal ? null : readPref())
   const [theme, setTheme] = useState(readTheme)
   // Событие scroll не всплывает. В фазе захвата видны и страница, и вложенные списки.
   useEffect(() => {
@@ -133,6 +135,7 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
   const toggle = (next: 'collapsed' | 'expanded') => {
     hoverOff()
     setPref(next)
+    if (personal) return
     try {
       localStorage.setItem(PREF, next)
     } catch {
@@ -146,6 +149,7 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
 
   const renderSidebar = (expanded: boolean, className: string) => (
       <Sidebar
+        personal={personal}
         className={className}
         state={expanded ? 'expanded' : 'collapsed-compact'}
         headerAction={
@@ -163,14 +167,16 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
           {
             items: [
               { value: 'kipi', label: 'Ассистент Кипи', icon: 'ai-filled' },
-              role === 'manager' ? { value: 'team', label: 'Все матрицы', icon: 'pie-chart-filled' } : { value: 'matrix', label: 'Моя матрица', icon: 'pie-chart-filled' },
+              role === 'manager' ? { value: 'team', label: 'Все матрицы', icon: 'pie-chart-filled' } : { value: 'matrix', label: 'Матрица', icon: 'pie-chart-filled' },
               ...(role === 'manager'
                 ? [
                     expanded
                       ? { value: 'tasks', label: 'Задачи', icon: 'list', tag: waiting ? String(waiting) : undefined }
                       : { value: 'tasks', label: 'Задачи', icon: 'list', badge: waiting ? <NavDot label={`Ждут решения: ${waiting}`} /> : undefined },
                   ]
-                : []),
+                : personal && !expanded
+                  ? [{ value: 'smart', label: 'SMART-задачи', icon: 'list', onClick: () => document.querySelector('[data-tour="matrix-smart"]')?.scrollIntoView({ block: 'start' }) }]
+                  : []),
             ],
           },
         ]}
@@ -195,8 +201,11 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
   )
 
   return (
-    <div className={`${s.root} ${layout === 'panels' ? s.panels : ''}`}>
-      <div className={s.nav} data-tour="menu" onMouseEnter={pinned ? undefined : hoverOn} onMouseLeave={pinned ? undefined : hoverOff}>
+    <div onClickCapture={selectionFeedback} className={`${s.root} ${layout === 'panels' ? s.panels : ''}`}>
+      <div className={s.nav} data-tour="menu" onMouseOver={pinned || open ? undefined : e => {
+        if (personal && (e.target as Element).closest('[data-nav-item="smart"]')) hoverOff()
+        else hoverOn()
+      }} onMouseLeave={pinned ? undefined : hoverOff}>
         <div
           className={`${s.navBox} ${open ? s.navBoxOpen : ''}`}
           onTransitionEnd={(e) => e.target === e.currentTarget && e.propertyName === 'width' && !open && setShowExpanded(false)}
@@ -204,7 +213,7 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
           {renderSidebar(showExpanded || open, s.sidebar)}
         </div>
       </div>
-      <main className={s.main}>{children}</main>
+      <main className={s.main} data-sidebar-open={open}>{children}</main>
       {launcher && <KipiWidget />}
       <Overlays />
       <Onboarding />

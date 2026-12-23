@@ -25,12 +25,13 @@ export function Section({ title, extra, actions, children, tour }: { title: Reac
 const COLUMNS = ['Вес', 'План', 'Факт', '%(x)', '%', '% вес']
 
 /** Шапка таблицы матрицы — Table-cell type=header (ColumnsHeader 83:979). */
-export function MatrixColumns() {
+export function MatrixColumns({ personal = false }: { personal?: boolean }) {
+  const columns = personal ? ['Вес', 'План', 'Факт', 'Выполнение', 'По шкале', 'С весом'] : COLUMNS
   return (
     <div className={s.columns}>
       <span className={s.colStatus} />
       <TableCell type="header" className={s.colName}>Показатель</TableCell>
-      {COLUMNS.map((label) => (
+      {columns.map((label) => (
         <TableCell key={label} type="header" className={s.colValue}>
           {label}
         </TableCell>

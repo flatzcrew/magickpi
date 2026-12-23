@@ -49,7 +49,7 @@
 
 .columns .colValue {
   flex: none;
-  width: var(--space-16xl);
+  width: var(--employee-column, var(--space-16xl));
   padding-inline: var(--space-xs);
   justify-content: center;
 }
@@ -113,7 +113,7 @@
 }
 
 .scroll > * {
-  min-width: calc(var(--space-24xl) * 5);
+  min-width: var(--employee-table-min, calc(var(--space-24xl) * 5));
 }
 
 .assessmentValue {
@@ -138,8 +138,8 @@
   transform: translateX(-50%);
 }
 
-.columns .colValue:nth-child(4), .columns .colValue:nth-child(5) { width: var(--space-21xl); }
-.columns .colValue:nth-child(n+6) { width: var(--space-18xl); }
+.columns .colValue:nth-child(4), .columns .colValue:nth-child(5) { width: var(--employee-column, var(--space-21xl)); }
+.columns .colValue:nth-child(n+6) { width: var(--employee-column, var(--space-18xl)); }
 .scroll .stack { gap: var(--space-md); }
 
 .columns .colValue > span { align-items: center; }

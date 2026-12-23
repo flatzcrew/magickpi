@@ -91,6 +91,8 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'onChang
   onChange?: (value: string) => void
   /** Тип текущего пункта: active-primary-light. */
   activeType?: SidebarItemType
+  /** В личной матрице аватар расположен над уведомлениями и выходом. */
+  personal?: boolean
   /** Нижние пункты (Уведомления, Выйти). Пункт с `tag` — Sidebar-item, остальные — строки List. */
   bottomItems?: SidebarNavOption[]
   /** ✅ Профиль: expanded — строка List сверху нижнего блока; collapsed — Avatar при showProfile. `false` скрывает. */
@@ -116,6 +118,7 @@ export function Sidebar({
   value,
   onChange,
   activeType,
+  personal = false,
   bottomItems = DEMO_BOTTOM,
   profile = DEMO_PROFILE,
   showProfile = true,
@@ -247,6 +250,7 @@ export function Sidebar({
         <button
           type="button"
           className={styles.cItem}
+          data-nav-item={item.value}
           data-active={active || undefined}
           aria-current={active ? 'page' : undefined}
           aria-label={typeof item.label === 'string' ? item.label : item.value}
@@ -261,7 +265,7 @@ export function Sidebar({
     )
     const brandLabel = headerAction ? (headerAction['aria-label'] ?? 'Развернуть меню') : undefined
     return (
-      <nav {...rest} className={[styles.root, styles[state], className].filter(Boolean).join(' ')}>
+      <nav {...rest} data-personal={personal || undefined} className={[styles.root, styles[state], className].filter(Boolean).join(' ')}>
         <div className={styles.top}>
           <div className={styles.cHeader}>
             {header ?? (
@@ -285,7 +289,7 @@ export function Sidebar({
         <div className={styles.cBottom}>
           {bottomItems.length > 0 && (
             <div className={styles.cSection}>
-              <div className={styles.cNav}>{bottomItems.filter(it => it.value !== 'logout').map(it => compactItem(it, false))}</div>
+              <div className={styles.cNav}>{bottomItems.filter(it => personal || it.value !== 'logout').map(it => compactItem(it, false))}</div>
             </div>
           )}
           {showProfile && profile && (
