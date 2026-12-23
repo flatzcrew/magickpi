@@ -5,7 +5,7 @@ import { useRoute } from '../../router'
 import { portraitFor } from '../PersonAvatar'
 import { useMatrixOwner } from '../matrix/owner'
 import { usePeriod, useSession } from './session'
-import { matrixAnswer } from './matrixAnswer'
+import { kipiAnswer } from './matrixAnswer'
 import s from './kipi-widget.module.css'
 
 export function KipiWidget() {
@@ -18,15 +18,15 @@ export function KipiWidget() {
   const taskPage = path === '/tasks'
   const selected = query.get('sel')?.split(',')[0]
   const selectedOwner = tasks.find(t => t.id === selected)?.ownerId
-  const [picked, setPicked] = useState('')
+  const [picked, setPicked] = useState<string>()
   const [open, setOpen] = useState(false)
   const launcher = useRef<HTMLDivElement>(null)
   const allowed = people.filter(p => p.id === person.id || (role === 'manager' && (!taskPage || p.managerId === person.id)))
-  const id = taskPage ? picked || selectedOwner : matrixOwner
+  const id = taskPage ? picked ?? selectedOwner : matrixOwner
   const owner = allowed.find(p => p.id === id)
 
   useEffect(() => {
-    if (open) launcher.current?.querySelector<HTMLElement>('input, select')?.focus({ preventScroll: true })
+    if (open) launcher.current?.querySelector<HTMLElement>('input')?.focus({ preventScroll: true })
   }, [open])
   function close() {
     setOpen(false)
@@ -49,12 +49,11 @@ export function KipiWidget() {
           </header>
           {taskPage && (
             <select className={s.select + ' ui-body-1-medium'} aria-label="Сотрудник для вопроса" value={owner?.id ?? ''} onChange={e => setPicked(e.target.value)}>
-              <option value="" disabled>Выберите сотрудника</option>
+              <option value="">Вся команда</option>
               {allowed.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
           )}
-          {owner ? <Conversation key={owner.id + period.id} owner={owner.id} /> :
-            <KipiMessage text={taskPage ? 'Выберите сотрудника выше, и я разберу его матрицу и задачи.' : 'Матрица недоступна.'} />}
+          <Conversation key={(owner?.id ?? "team") + period.id} owner={owner?.id} />
         </aside>
       </div>
       <KipiLauncher aria-expanded={open} aria-label={open ? 'Свернуть Кипи' : 'Открыть Кипи'} onClick={() => setOpen(!open)} />
@@ -62,8 +61,8 @@ export function KipiWidget() {
   )
 }
 
-function Conversation({ owner }: { owner: string }) {
-  const { person } = useSession()
+function Conversation({ owner }: { owner?: string }) {
+  const { person, role } = useSession()
   const period = usePeriod()
   const [lines, setLines] = useState<{ author: 'user' | 'kipi'; text: string }[]>([])
   const [draft, setDraft] = useState('')
@@ -74,20 +73,20 @@ function Conversation({ owner }: { owner: string }) {
   function ask(value: string) {
     const text = value.trim()
     if (!text) return
-    const reply = matrixAnswer(text, owner, period.id)
+    const reply = kipiAnswer(text, owner, period.id)
     setLines(old => [...old, { author: 'user', text }, { author: 'kipi', text: reply }])
     setDraft('')
   }
   return (
     <>
       <div className={s.feed} ref={feed} role="log" aria-label="Сообщения Кипи">
-        <KipiMessage text={'Помогу разобраться в матрице за ' + period.short + '. Что подсказать?'} />
+        <KipiMessage text={role === 'manager' ? 'Спросите про команду, задачи, показатели или работу портала.' : 'Спросите про свои задачи, показатели или работу портала.'} />
         {lines.map((l, i) => <KipiMessage key={i} author={l.author} text={l.text} avatarSrc={portraitFor(person)} avatarInitials={person.initials} />)}
       </div>
       <div className={s.chips}>
-        {['Какой итог?', 'Что ниже плана?', 'SMART-задачи'].map(q => <Chip key={q} size="sm" onClick={() => ask(q)}>{q}</Chip>)}
+        {(role === 'manager' ? [owner ? 'Какой итог?' : 'Команда', 'На согласовании', 'Уведомления'] : ['Какой итог?', 'Мои задачи', 'Уведомления']).map(q => <Chip key={q} size="sm" onClick={() => ask(q)}>{q}</Chip>)}
       </div>
-      <InputField type="default-with-button" size="md" placeholder="Спросите про KPI" aria-label="Вопрос Кипи"
+      <InputField type="default-with-button" size="md" placeholder="Задайте вопрос" aria-label="Вопрос Кипи"
         value={draft} onChange={e => setDraft(e.target.value.slice(0, 300))}
         onKeyDown={e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) ask(draft) }}
         buttonText="Отправить" onButtonClick={() => ask(draft)} />
