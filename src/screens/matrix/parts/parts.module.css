@@ -34,6 +34,7 @@
 .columns {
   display: flex;
   align-items: stretch;
+  border-inline: 1px solid transparent;
 }
 
 .colStatus {
@@ -75,7 +76,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-xl);
-  padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-3xl);
+  padding: var(--space-3xl) var(--space-xl) var(--space-3xl) var(--space-3xl);
   background: var(--surface-s1);
   border-radius: var(--radius-5xl);
 }
@@ -138,6 +139,7 @@
 }
 
 .columns .colValue:nth-child(4), .columns .colValue:nth-child(5) { width: var(--space-21xl); }
+.columns .colValue:nth-child(n+6) { width: var(--space-18xl); }
 .scroll .stack { gap: var(--space-md); }
 
 .columns .colValue > span { align-items: center; }
