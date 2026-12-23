@@ -32,6 +32,7 @@ export interface TaskRowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chil
   meta?: ReactNode
   /** Статус — вариант вложенного TaskStatus. */
   status?: TaskStatusStatus
+  statusFirst?: boolean
   /** showAction1 — Button primary-gradient sm (null — скрыть). */
   primaryAction?: TaskRowAction | null
   /** showAction2 — Button quaternary sm (null — скрыть). */
@@ -46,6 +47,7 @@ export function TaskRow({
   title = 'Ввести 5 новых торговых точек в Заречном районе',
   meta = 'план 25 · отправлена 3 ноября',
   status = 'on-approval',
+  statusFirst = false,
   primaryAction = { label: 'Согласовать' },
   secondaryAction = { label: 'Отклонить' },
   className,
@@ -71,11 +73,12 @@ export function TaskRow({
             aria-label="Выбрать задачу"
           />
         )}
+        {statusFirst && <TaskStatus status={status} />}
         <div className={styles.content}>
           <span className={[styles.title, 'ui-body-2-medium'].join(' ')}>{title}</span>
           <span className={[styles.meta, 'ui-caption-2-normal'].join(' ')}>{meta}</span>
         </div>
-        <TaskStatus status={status} />
+        {!statusFirst && <TaskStatus status={status} />}
       </div>
       {(primaryAction || secondaryAction) && (
         <div className={styles.actions}>

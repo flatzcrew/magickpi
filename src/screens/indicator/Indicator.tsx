@@ -36,7 +36,13 @@ export function IndicatorPanel({ personId, itemId }: { personId: string; itemId:
   const v = itemView(item, tasks, personId, period.id)
 
   return (
-    <OverlayPanel title={item.name} width={PANEL_WIDE} onClose={close}>
+    <OverlayPanel title={item.name} width={PANEL_WIDE} onClose={close}
+      footer={item.smart && canEdit && (
+        <Button type="primary-gradient" size="lg" leftIcon="edit" className={s.editButton} onClick={() => setQuery({ kedit: item.id, kpi: null, ktab: null })}>
+          Внести показатели
+        </Button>
+      )}
+    >
       <PanelSection title="О показателе">
         <PanelStack>
           <PanelText>{item.description}</PanelText>
@@ -111,11 +117,6 @@ export function IndicatorPanel({ personId, itemId }: { personId: string; itemId:
             ))}
           </PanelStack>
         </PanelSection>
-      )}
-      {item.smart && canEdit && (
-        <Button type="secondary" size="lg" leftIcon="edit" className={s.editButton} onClick={() => setQuery({ kedit: item.id, kpi: null, ktab: null })}>
-          Внести показатели
-        </Button>
       )}
     </OverlayPanel>
   )

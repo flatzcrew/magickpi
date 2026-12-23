@@ -177,6 +177,7 @@ export function MatrixSmart({ personId }: { personId: string }) {
         <div className={p.list}>
           {list.map((t) => (
             <TaskRow
+              statusFirst
               key={t.id}
               className={p.clickable}
               selectable={manage}

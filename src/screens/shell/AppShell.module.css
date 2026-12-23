@@ -43,12 +43,6 @@
   border-radius: 0;
 }
 
-.launcher {
-  position: fixed;
-  right: var(--space-12xl);
-  bottom: var(--space-12xl);
-}
-
 /* Стопка тостов: снизу по центру над контентом, шаг Space/md. */
 .toasts {
   position: fixed;

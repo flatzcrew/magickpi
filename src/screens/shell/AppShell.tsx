@@ -10,7 +10,8 @@
 import { portraitFor } from '../PersonAvatar'
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { KipiLauncher, NavDot, Sidebar } from '../../components'
+import { KipiWidget } from './KipiWidget'
+import { NavDot, Sidebar } from '../../components'
 import { logout, useStore } from '../../data/store'
 import { navigate, setQuery } from '../../router'
 import { useSession } from './session'
@@ -203,7 +204,7 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
         </div>
       </div>
       <main className={s.main}>{children}</main>
-      {launcher && <KipiLauncher className={s.launcher} onClick={() => navigate('/kipi')} />}
+      {launcher && <KipiWidget />}
       <Overlays />
       <Onboarding />
       <Toasts />

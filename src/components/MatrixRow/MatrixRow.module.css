@@ -141,7 +141,7 @@
   padding-right: var(--space-3xl);
 }
 
-.root[data-compact] { padding-block: var(--space-3xl); --mr-cell-pad: var(--space-xs); }
+.root[data-compact] { padding-block: var(--space-xl); --mr-cell-pad: var(--space-xs); }
 .root[data-compact] .statusCell { width: var(--space-16xl); justify-content: center; padding-inline: var(--space-md); }
 .root[data-compact] .cell { width: var(--space-16xl); font-variant-numeric: tabular-nums; }
 .root[data-compact] .cell:nth-child(4), .root[data-compact] .cell:nth-child(5) { width: var(--space-21xl); }
@@ -149,18 +149,18 @@
 .item[data-compact] .value { background: var(--surface-s1); }
 .item[data-compact] .nameCell { padding-left: var(--space-3xl); }
 .root[data-compact] .name { overflow-wrap: break-word; line-height: var(--space-5xl); }
-.root .circle {
+.root .scoreBadge {
   align-items: center;
   justify-content: center;
   width: var(--space-10xl);
   height: var(--space-10xl);
   background: var(--kpis-bg);
   color: var(--kpis-text);
-  border-radius: var(--radius-round);
+  border-radius: var(--radius-small-component-sm);
   font-variant-numeric: tabular-nums;
 }
 
-.group .circle {
+.group .scoreBadge {
   width: var(--space-12xl);
   height: var(--space-12xl);
 }

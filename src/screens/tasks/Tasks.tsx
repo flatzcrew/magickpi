@@ -107,7 +107,7 @@ export function Tasks() {
     <AppShell active="tasks" sidebar="expanded">
       <div className={s.page}>
         <header className={s.header}>
-          <h1 className={`${s.title} ui-heading-4-bold`}>Задачи</h1>
+          <h1 className={`${s.title} ui-heading-3-bold`}>Задачи</h1>
           <Button type="secondary" size="lg" data-tour="tasks-create" onClick={() => setQuery({ create: '1', to: 'one' })}>
             Создать задачу
           </Button>

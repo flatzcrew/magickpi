@@ -137,7 +137,7 @@ export function MatrixRow({
           aria-label="Выбрать показатель"
         />}
         {compact ? (
-          <span className={[isGroup ? 'ui-body-2-semibold' : 'ui-caption-2-medium', kpiStyles.root, kpiStyles[noData ? "nodata" : rowStatus], styles.circle].join(" ")}>
+          <span className={[isGroup ? 'ui-body-2-semibold' : 'ui-caption-2-medium', kpiStyles.root, kpiStyles[noData ? "nodata" : rowStatus], styles.scoreBadge].join(" ")}>
             {noData ? "—" : label}
           </span>
         ) : noData ? (

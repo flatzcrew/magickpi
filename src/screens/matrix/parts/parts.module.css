@@ -76,7 +76,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-xl);
-  padding: var(--space-3xl) var(--space-xl) var(--space-3xl) var(--space-3xl);
+  padding: var(--space-xl) var(--space-xl) var(--space-xl) var(--space-3xl);
   background: var(--surface-s1);
   border-radius: var(--radius-5xl);
 }
