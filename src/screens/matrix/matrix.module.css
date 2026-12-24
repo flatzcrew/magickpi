@@ -111,6 +111,7 @@
 .panes > .content { min-width: 0; padding: 0; }
 @container (min-width: 1420px) {
   [data-sidebar-open="false"] .panes:has(> :nth-child(2)) {
+    --smart-header-clearance: var(--space-zero);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-md);
@@ -140,7 +141,9 @@
 }
 .personal .summary > header { padding-inline: var(--space-md); }
 .personal .summary > section { padding-block: var(--space-3xl); }
-.personal [data-tour="matrix-smart"] > header { padding-right: var(--space-12xl); }
+.personal [data-tour="matrix-smart"] > header {
+  padding-right: var(--smart-header-clearance, var(--space-12xl));
+}
 @container (max-width: 840px) {
   .personal .content [data-tour="matrix-kpi"] {
     --employee-column: var(--space-20xl);
