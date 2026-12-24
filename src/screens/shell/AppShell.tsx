@@ -174,9 +174,7 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
                       ? { value: 'tasks', label: 'Задачи', icon: 'list', tag: waiting ? String(waiting) : undefined }
                       : { value: 'tasks', label: 'Задачи', icon: 'list', badge: waiting ? <NavDot label={`Ждут решения: ${waiting}`} /> : undefined },
                   ]
-                : personal && !expanded
-                  ? [{ value: 'smart', label: 'SMART-задачи', icon: 'list', onClick: () => document.querySelector('[data-tour="matrix-smart"]')?.scrollIntoView({ block: 'start' }) }]
-                  : []),
+                : []),
             ],
           },
         ]}
@@ -202,10 +200,7 @@ function DesktopShell({ active, launcher = true, layout = 'card', sidebar = 'col
 
   return (
     <div onClickCapture={selectionFeedback} className={`${s.root} ${layout === 'panels' ? s.panels : ''}`}>
-      <div className={s.nav} data-tour="menu" onMouseOver={pinned || open ? undefined : e => {
-        if (personal && (e.target as Element).closest('[data-nav-item="smart"]')) hoverOff()
-        else hoverOn()
-      }} onMouseLeave={pinned ? undefined : hoverOff}>
+      <div className={s.nav} data-tour="menu" onMouseEnter={pinned ? undefined : hoverOn} onMouseLeave={pinned ? undefined : hoverOff}>
         <div
           className={`${s.navBox} ${open ? s.navBoxOpen : ''}`}
           onTransitionEnd={(e) => e.target === e.currentTarget && e.propertyName === 'width' && !open && setShowExpanded(false)}

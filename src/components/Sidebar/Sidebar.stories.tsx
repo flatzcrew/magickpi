@@ -200,6 +200,5 @@ export const EmployeeCompact: Story = {
     ...Employee.args,
     state: 'collapsed-compact',
     headerAction: { 'aria-label': 'Закрепить меню открытым' },
-    sections: [{ items: [...personalItems, { value: 'smart', label: 'SMART-задачи', icon: 'list' }] }],
   },
 }
